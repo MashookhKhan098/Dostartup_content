@@ -63,7 +63,7 @@ export default function BookkeepingPage(): React.ReactElement {
  <Navbar />
 
  {/* Breadcrumb */}
- <div className="bg-gradient-to-r from-white to-slate-50 py-3 border-b border-gray-200">
+ <div className="bg-[#F4F3EE] py-3 border-b border-gray-200">
  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-sm text-gray-500">
  Home / Services /{" "}
  <span className="text-[#C15F3C] font-medium">Bookkeeping</span>

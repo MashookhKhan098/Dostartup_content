@@ -39,7 +39,7 @@ const POPULAR_SEARCHES: { label: string; href: string }[] = [
 
 export default function PopularSearches() {
   return (
-    <section className="bg-[#F4F3EE] py-12 border-t border-[#E5E2DA]">
+    <section className="bg-[#F4F3EE] py-6 border-t border-[#E5E2DA]">
       <div className="max-w-7xl mx-auto px-6">
         <div className="bg-white rounded-xl p-8 border border-gray-200">
           <div className="flex items-center gap-2 mb-6">

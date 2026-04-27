@@ -67,7 +67,7 @@ export default function DynamicPricingSection({ category: propCategory }: Pricin
   if (cards.length === 0) return null;
 
   return (
-    <section className="bg-[#F4F3EE] py-20 relative overflow-hidden font-sans">
+    <section className="bg-[#F4F3EE] py-8 relative overflow-hidden font-sans">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
 
         {/* Header */}

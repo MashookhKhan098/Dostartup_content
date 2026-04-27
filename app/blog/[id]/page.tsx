@@ -19,8 +19,8 @@ interface Blog {
   writer_name: string;
 }
 
-const TOKEN = "API-d969d00908e5d49261dc97c71fdd75794712b377";
-const CMS_URL = "https://cms.dostartup.in";
+const TOKEN = process.env.NEXT_PUBLIC_COCKPIT_API_KEY || "API-217623942d11b9d6bc4576ea8b24b3809bea14eb";
+const CMS_URL = process.env.NEXT_PUBLIC_COCKPIT_URL || "https://cms.dostartup.in";
 
 export default function BlogDetails() {
   const { id } = useParams();
@@ -29,21 +29,21 @@ export default function BlogDetails() {
 
   const getImageUrl = (image: any) => {
     if (!image) return null;
-    
+
     let path = "";
-    
+
     if (typeof image === "string") {
       path = image;
     } else if (image && typeof image === "object") {
       path = image.path || image.url || "";
     }
-    
+
     if (!path) return null;
-    if (path.startsWith("http")) return path;
+    if (path.startsWith("data:") || path.startsWith("http")) return path;
 
     const base = CMS_URL.endsWith("/") ? CMS_URL.slice(0, -1) : CMS_URL;
     const cleanPath = path.startsWith("/") ? path : `/${path}`;
-    
+
     // Check if it's already a full storage path
     if (cleanPath.includes("/storage/uploads")) {
       return `${base}${cleanPath}`;
@@ -54,20 +54,26 @@ export default function BlogDetails() {
   useEffect(() => {
     async function fetchBlog() {
       try {
-        const res = await fetch(`${CMS_URL}/api/content/items/blogs?token=${TOKEN}`);
-        const data = await res.json();
-        if (Array.isArray(data)) {
-          const found = data.find((b: any) => b._id === id);
-          setBlog(found || null);
+        // Use our internal API proxy to avoid browser limits on large base64 responses
+        const res = await fetch(`/api/blogs/${id}`, { cache: 'no-store' });
+        
+        if (res.ok) {
+          const data = await res.json();
+          setBlog(data || null);
+        } else {
+          console.error("Blog proxy returned:", res.status);
+          setBlog(null);
         }
       } catch (error) {
-        console.error("Single blog fetch error:", error);
+        console.error("Blog fetch error:", error);
       } finally {
         setLoading(false);
       }
     }
     if (id) fetchBlog();
   }, [id]);
+
+
 
   if (loading) {
     return (
@@ -93,10 +99,10 @@ export default function BlogDetails() {
   return (
     <>
       <Navbar />
-      
+
       <main className="bg-[#F4F3EE] min-h-screen pb-24">
         <div className="max-w-4xl mx-auto px-6 pt-12 md:pt-20">
-          
+
           {/* Header Segment */}
           <div className="mb-10 text-left">
             <h1 className="text-3xl md:text-6xl font-bold text-[#C15F3C] leading-[1.1] tracking-tight mb-8" style={{ fontFamily: "'Sora', sans-serif" }}>
@@ -126,9 +132,9 @@ export default function BlogDetails() {
           {/* Main Hero Image */}
           <div className="relative w-full rounded-[2.5rem] overflow-hidden shadow-2xl shadow-black/5 mb-16 bg-white border border-[#E5E2DA]">
             {mainImageUrl ? (
-              <img 
-                src={mainImageUrl} 
-                alt={blog.title} 
+              <img
+                src={mainImageUrl}
+                alt={blog.title}
                 className="w-full h-auto object-cover max-h-[700px]"
               />
             ) : (
@@ -140,8 +146,8 @@ export default function BlogDetails() {
           <div className="max-w-2xl mx-auto">
             <article className="prose prose-stone prose-lg max-w-none text-[#2F2E2B] leading-[1.85]">
               {typeof blog.content === "string" ? (
-                <div 
-                  dangerouslySetInnerHTML={{ __html: blog.content }} 
+                <div
+                  dangerouslySetInnerHTML={{ __html: blog.content }}
                   className="blog-inner-html-render"
                 />
               ) : Array.isArray(blog.content) ? (
@@ -149,8 +155,8 @@ export default function BlogDetails() {
                   {blog.content.map((block: any, idx: number) => {
                     const contentValue = typeof block === 'string' ? block : (block.value || block.settings?.text || block.content || "");
                     return contentValue ? (
-                      <div 
-                        key={idx} 
+                      <div
+                        key={idx}
                         className="text-[#4A463F] text-lg leading-relaxed"
                         dangerouslySetInnerHTML={{ __html: contentValue }}
                       />
@@ -159,27 +165,27 @@ export default function BlogDetails() {
                 </div>
               ) : (
                 <div className="p-12 text-center rounded-3xl bg-white border border-[#E5E2DA]">
-                   <p className="text-[#6F6B63] font-medium italic">Article body is being finalized.</p>
+                  <p className="text-[#6F6B63] font-medium italic">Article body is being finalized.</p>
                 </div>
               )}
             </article>
 
             {/* Newsletter Integration */}
             <div className="mt-24 p-12 bg-[#1a1714] rounded-[3rem] text-white relative overflow-hidden group shadow-2xl shadow-black/10">
-               <div className="relative z-10 flex flex-col items-center text-center">
-                  <h3 className="text-2xl md:text-3xl font-bold mb-4" style={{ fontFamily: "'Sora', sans-serif" }}>Dostartup Weekly Brief</h3>
-                  <p className="text-white/60 text-base max-w-md mb-8">Join 15k+ business leaders getting expert legal insights to their inbox every Tuesday.</p>
-                  <form className="flex flex-col sm:flex-row w-full gap-4 max-w-md" onSubmit={(e) => e.preventDefault()}>
-                     <input 
-                      type="email" 
-                      placeholder="founder@company.com" 
-                      className="flex-1 bg-white/10 border border-white/20 rounded-2xl px-6 py-4 outline-none focus:ring-2 focus:ring-[#C15F3C] transition-all text-sm"
-                     />
-                     <button className="px-8 py-4 bg-[#C15F3C] text-white rounded-2xl font-bold uppercase tracking-widest text-[11px] hover:bg-[#A94E30] transition-all shadow-xl shadow-[#C15F3C]/40">
-                        Join Briefing
-                     </button>
-                  </form>
-               </div>
+              <div className="relative z-10 flex flex-col items-center text-center">
+                <h3 className="text-2xl md:text-3xl font-bold mb-4" style={{ fontFamily: "'Sora', sans-serif" }}>Dostartup Weekly Brief</h3>
+                <p className="text-white/60 text-base max-w-md mb-8">Join 15k+ business leaders getting expert legal insights to their inbox every Tuesday.</p>
+                <form className="flex flex-col sm:flex-row w-full gap-4 max-w-md" onSubmit={(e) => e.preventDefault()}>
+                  <input
+                    type="email"
+                    placeholder="founder@company.com"
+                    className="flex-1 bg-white/10 border border-white/20 rounded-2xl px-6 py-4 outline-none focus:ring-2 focus:ring-[#C15F3C] transition-all text-sm"
+                  />
+                  <button className="px-8 py-4 bg-[#C15F3C] text-white rounded-2xl font-bold uppercase tracking-widest text-[11px] hover:bg-[#A94E30] transition-all shadow-xl shadow-[#C15F3C]/40">
+                    Join Briefing
+                  </button>
+                </form>
+              </div>
             </div>
           </div>
         </div>

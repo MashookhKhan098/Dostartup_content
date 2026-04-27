@@ -67,7 +67,7 @@ export default function FAQAccordion({ category: propCategory, blogCategory, tra
   const visibleFaqs = faqs.slice(0, visibleCount);
 
   return (
-    <div className={`${transparent ? "bg-transparent" : "bg-[#F4F3EE]"} py-16 border-t border-[#E5E2DA]`}>
+    <div className={`${transparent ? "bg-transparent" : "bg-[#F4F3EE]"} py-8 border-t border-[#E5E2DA]`}>
       <div className="max-w-7xl mx-auto px-6">
         <div className="mb-10">
           <h2 className="text-3xl font-bold text-[#0B2545]">

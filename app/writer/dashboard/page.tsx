@@ -37,6 +37,9 @@ const SERVICE_PAGES = [
   "udyam-registration", "virtual-office", "winding-up-llp", "windup-company"
 ];
 
+const CMS_URL = process.env.NEXT_PUBLIC_COCKPIT_URL || "https://cms.dostartup.in";
+const TOKEN = process.env.NEXT_PUBLIC_COCKPIT_API_KEY || "";
+
 export default function WriterDashboard() {
   const [activeTab, setActiveTab] = useState('create');
   const [category, setCategory] = useState('');
@@ -44,10 +47,11 @@ export default function WriterDashboard() {
   const [content, setContent] = useState('');
   const [authorName, setAuthorName] = useState('Writer');
   
-  React.useEffect(() => {
+  useEffect(() => {
     const storedName = localStorage.getItem('writerName');
     if (storedName) setAuthorName(storedName);
   }, []);
+
   const [postImageFile, setPostImageFile] = useState<File | null>(null);
   const [authorImageFile, setAuthorImageFile] = useState<File | null>(null);
   const router = useRouter();
@@ -63,7 +67,6 @@ export default function WriterDashboard() {
       const data = await res.json();
       const allBlogs = Array.isArray(data) ? data : (data.entries || []);
       
-      // Filter blogs by this writer's name
       const filtered = allBlogs.filter((b: any) => 
         (b.writer_name === authorName || b.author_name === authorName)
       ).sort((a: any, b: any) => new Date(b._created * 1000).getTime() - new Date(a._created * 1000).getTime());
@@ -103,29 +106,6 @@ export default function WriterDashboard() {
     }
   };
 
-  const CMS_URL = process.env.NEXT_PUBLIC_COCKPIT_URL || "https://cms.dostartup.in";
-  const TOKEN = process.env.NEXT_PUBLIC_COCKPIT_API_KEY || "";
-
-  const uploadAsset = async (file: File) => {
-    const formData = new FormData();
-    formData.append('files[]', file);
-
-    try {
-      const res = await fetch(`${CMS_URL}/api/assets/upload?token=${TOKEN}`, {
-        method: 'POST',
-        body: formData,
-      });
-      const data = await res.json();
-      if (data && data.assets && data.assets.length > 0) {
-        return data.assets[0];
-      }
-      return null;
-    } catch (error) {
-      console.error("Asset upload error details:", error);
-      return null;
-    }
-  };
-
   const handleSubmit = async () => {
     if (!title || !content || !category) {
       alert("Please fill all required fields (Category, Title, Content)");
@@ -134,27 +114,30 @@ export default function WriterDashboard() {
 
     setSubmitLoading(true);
     try {
+      // Reverting to sending File to our API Proxy (more reliable for CORS)
       const formData = new FormData();
       formData.append('title', title);
       formData.append('content', content);
       formData.append('category', category);
       formData.append('authorName', authorName);
-      if (postImageFile) formData.append('postImage', postImageFile);
-      if (authorImageFile) formData.append('authorImage', authorImageFile);
+      
+      if (postImageFile) {
+        // Log file info for debugging
+        console.log("Adding post image:", postImageFile.name, postImageFile.size);
+        formData.append('postImage', postImageFile);
+      }
+      
+      if (authorImageFile) {
+        formData.append('authorImage', authorImageFile);
+      }
 
       const res = await fetch('/api/blogs/create', {
         method: "POST",
+        // Do NOT set Content-Type header when sending FormData, fetch does it with boundary
         body: formData,
       });
 
-      let responseData;
-      const contentType = res.headers.get("content-type");
-      if (contentType && contentType.includes("application/json")) {
-        responseData = await res.json();
-      } else {
-        const text = await res.text();
-        throw new Error(`Server returned non-JSON: ${text.slice(0, 100)}`);
-      }
+      const responseData = await res.json();
 
       if (res.ok && responseData.success) {
         setSubmitSuccess(true);
@@ -307,7 +290,6 @@ export default function WriterDashboard() {
                             {post.category}
                           </span>
                           
-                          {/* Status Badges */}
                           {post.post_status === 'approved' || post.post_status === 'published' ? (
                             <span className="flex items-center gap-1 text-[9px] font-bold text-green-600 uppercase tracking-wider">
                               <CheckCircle size={10} /> Published
@@ -323,8 +305,33 @@ export default function WriterDashboard() {
                           )}
                         </div>
 
-                        <h3 className="font-bold text-gray-900 group-hover:text-blue-600 transition-colors line-clamp-1">{post.title}</h3>
-                        <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">{post.upload_date}</p>
+                        <div className="flex gap-4">
+                          {post.image_url && (
+                            <div className="w-16 h-16 rounded-lg overflow-hidden bg-gray-50 border border-gray-100 flex-shrink-0">
+                              <img 
+                                src={(() => {
+                                  const img = post.image_url;
+                                  const path = typeof img === 'string' ? img : (img.path || img.url || "");
+                                  if (!path) return "";
+                                  if (path.startsWith("http")) return path;
+                                  const base = CMS_URL.endsWith("/") ? CMS_URL.slice(0, -1) : CMS_URL;
+                                  const cleanPath = path.startsWith("/") ? path : `/${path}`;
+                                  if (cleanPath.includes("/storage/uploads")) return `${base}${cleanPath}`;
+                                  return `${base}/storage/uploads${cleanPath}`;
+                                })()} 
+                                alt="" 
+                                className="w-full h-full object-cover" 
+                              />
+                            </div>
+                          )}
+                          <div className="flex-1 space-y-1">
+                            <h3 className="font-bold text-gray-900 group-hover:text-blue-600 transition-colors line-clamp-1">{post.title}</h3>
+                            <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">{post.upload_date}</p>
+                            <div className="flex items-center gap-2 pt-1">
+                              <span className="text-[10px] text-gray-500 font-medium italic">By {post.writer_name || post.author_name}</span>
+                            </div>
+                          </div>
+                        </div>
                       </div>
 
                       <div className="flex items-center gap-2">

@@ -38,15 +38,20 @@ export default function BlogSidebar({ category, isMainFeed = false, maxItems, co
     let path = "";
     if (typeof image === "string") {
       path = image;
-    } else if (image && typeof image === "object" && image.path) {
-      path = image.path;
-    } else {
-      return null;
+    } else if (image && typeof image === "object") {
+      path = image.path || image.url || "";
     }
+    
     if (!path) return null;
-    if (path.startsWith("http")) return path;
+    // Pass through data URIs (base64) and http URLs directly
+    if (path.startsWith("data:") || path.startsWith("http")) return path;
+
     const base = CMS_URL.endsWith("/") ? CMS_URL.slice(0, -1) : CMS_URL;
     const cleanPath = path.startsWith("/") ? path : `/${path}`;
+    
+    if (cleanPath.includes("/storage/uploads")) {
+      return `${base}${cleanPath}`;
+    }
     return `${base}/storage/uploads${cleanPath}`;
   };
 

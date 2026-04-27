@@ -5,6 +5,7 @@ import { Search, Plus, ShoppingBag, CheckCircle } from "lucide-react";
 import Navbar from "../components/Navbar";
 import SidebarCart from "../components/SidebarCart";
 import BlogSidebar from "../components/BlogSidebar";
+import FAQAccordion from "../components/Faq";
 import Footer from "../components/Footer";
 
 const ASSETS = {
@@ -76,19 +77,7 @@ export default function DoStartupCA() {
   const [faqOpen, setFaqOpen] = useState<number | null>(null);
   const [gstChecked, setGstChecked] = useState(false);
 
-  const faqQuestions = [
-    "How is Fractional CA different from a regular accountant?",
-    "Is LEDGERS software included?",
-    "Can I add HR/Payroll or upgrade later?",
-    "Do you handle tax notices and assessments?",
-  ];
 
-  const faqAnswers: Record<number, string> = {
-    0: "Fractional CA offers dedicated Chartered Accountant oversight on a part-time/fractional basis with SLAs and CA reviews, whereas a regular accountant is typically an in-house or outsourced bookkeeper handling day-to-day entries.",
-    1: "LEDGERS is included as part of the software-enabled service offering; specifics depend on the chosen plan and onboarding conversation.",
-    2: "Yes. You can add HR/Payroll, upgrade services, and scale from bookkeeping to comprehensive CA oversight.",
-    3: "Yes. We provide support and representation for tax notices and assessments, including response preparation and coordination with authorities.",
-  };
 
   return (
     <div className="min-h-screen bg-[#F4F3EE] font-sans text-gray-800">
@@ -449,60 +438,8 @@ export default function DoStartupCA() {
           </div>
         </section>
 
-        {/* Combined FAQs and Blog Updates */}
-        <section className="bg-[#F4F3EE] py-16 scroll-mt-20 border-t border-[#E5E2DA] -mx-6 px-6">
-          <div className="max-w-[1180px] mx-auto">
-            {/* Section Heading */}
-            <div className="mb-12">
-              <h2 className="text-4xl font-bold text-[#0B2545]">
-                FAQs for DoStartup CA
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
-              {/* FAQ - 40% (2/5 columns) */}
-              <div className="lg:col-span-2 space-y-6">
-                <div className="flex items-center justify-between h-[30px]">
-                  <h3 className="text-lg md:text-xl font-bold text-[#0B2545]" style={{ fontFamily: "'Sora', sans-serif" }}>
-                    Expert Q&A
-                  </h3>
-                </div>
-                <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden divide-y divide-gray-100">
-                  {faqQuestions.map((q, i) => (
-                    <div key={i} className="group">
-                      <button
-                        className="w-full text-left px-6 py-5 flex justify-between items-center text-sm hover:bg-gray-50 transition-colors"
-                        onClick={() => setFaqOpen(faqOpen === i ? null : i)}
-                      >
-                        <span className={`font-bold leading-snug ${faqOpen === i ? "text-[#C15F3C]" : "text-[#201F1D]"}`}>
-                          {q}
-                        </span>
-                        <span className="text-[#C15F3C]">
-                          {faqOpen === i ? "−" : <Plus size={14} />}
-                        </span>
-                      </button>
-                      {faqOpen === i && (
-                        <div className="px-6 pb-6 text-sm text-gray-500 leading-relaxed">
-                          {faqAnswers[i]}
-                        </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Blogs - 60% (3/5 columns, each blog 20% of total) */}
-              <div className="lg:col-span-3 lg:border-l border-gray-100 lg:pl-12">
-                <BlogSidebar 
-                  isMainFeed={true} 
-                  columns={3} 
-                  maxItems={3} 
-                  category="DoStartup-CA" 
-                />
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* Dynamic FAQs and Blog Updates */}
+        <FAQAccordion category="DoStartup-CA" />
 
         {/* Cart Widget */}
         <div className="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
