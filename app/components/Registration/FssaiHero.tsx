@@ -5,6 +5,7 @@ import { handleNeedHelpWhatsApp } from "@/lib/form-utils";
 import { supabase } from "@/lib/supabase";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, MessageCircle, ExternalLink, X } from "lucide-react";
+import AuthGateModal from "@/app/components/AuthGateModal";
 
 export type Feature = { icon?: string; text: string };
 
@@ -33,6 +34,10 @@ export default function FssaiHero({
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [whatsappUrl, setWhatsappUrl] = useState("");
   const [countdown, setCountdown] = useState(0);
+
+  // Auth gate state
+  const [showAuthGate, setShowAuthGate] = useState(false)
+  const [pendingStep, setPendingStep] = useState<number | null>(null)
 
   const [formData, setFormData] = useState({
     name: "",
@@ -77,6 +82,16 @@ export default function FssaiHero({
     }
     return () => clearTimeout(timer);
   }, [showSuccessModal, countdown, whatsappUrl, paymentSuccess]);
+
+  const handleAuthSuccess = (user: any) => {
+    setIsLoggedIn(true)
+    setFormData(prev => ({ ...prev, email: user.email || prev.email }))
+    setShowAuthGate(false)
+    if (pendingStep !== null) {
+      setStep(pendingStep)
+      setPendingStep(null)
+    }
+  }
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     setFormData({
@@ -236,7 +251,7 @@ export default function FssaiHero({
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (step === 1) {
@@ -267,13 +282,21 @@ export default function FssaiHero({
 
       const panRegex = /^[A-Z]{5}[0-9]{4}[A-Z]{1}$/i;
       const gstinRegex = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/i;
-      
+
       const isPan = panRegex.test(formData.panGstin);
       const isGstin = gstinRegex.test(formData.panGstin);
 
       if (!isPan && !isGstin) {
         alert("Please enter a valid 10-character PAN or 15-character GSTIN number");
         return;
+      }
+
+      // Require login before proceeding to payment review
+      const { data: { user: currentUser } } = await supabase.auth.getUser()
+      if (!currentUser) {
+        setPendingStep(3)
+        setShowAuthGate(true)
+        return
       }
 
       setStep(3); // Go to reviewing/payment step
@@ -690,6 +713,14 @@ export default function FssaiHero({
           </div>
         )}
       </AnimatePresence>
+
+      <AuthGateModal
+        isOpen={showAuthGate}
+        onClose={() => setShowAuthGate(false)}
+        onSuccess={handleAuthSuccess}
+        prefillName={formData.name}
+        prefillPhone={formData.phone}
+      />
 
       {/* SUCCESS POPUP MODAL */}
       <AnimatePresence>

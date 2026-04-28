@@ -164,7 +164,8 @@ export default function ServiceModal({ isOpen, onClose, registrationId, packageN
 
       const { data: { user: currentUser } } = await supabase.auth.getUser()
       if (currentUser) {
-        await supabase.from('gst_registrations').update({ user_id: currentUser.id }).eq('id', registrationId)
+        const effectiveTable = tableName || 'gst_registrations'
+        await supabase.from(effectiveTable).update({ user_id: currentUser.id }).eq('id', registrationId)
       }
 
       setStep('documents')
@@ -355,10 +356,8 @@ export default function ServiceModal({ isOpen, onClose, registrationId, packageN
             // Update registration status
             if (user) {
               try {
-                await supabase.from('gst_registrations').update({ status: 'paid', user_id: user.id }).eq('id', registrationId);
-                if (serviceName === 'GST Return Filing') {
-                  await supabase.from('gst_returns').update({ status: 'paid', user_id: user.id }).eq('id', registrationId);
-                }
+                const effectiveTable = tableName || 'gst_registrations'
+                await supabase.from(effectiveTable).update({ status: 'paid', user_id: user.id }).eq('id', registrationId);
               } catch (err: any) {
                 console.error('Registration update error:', err.message);
               }

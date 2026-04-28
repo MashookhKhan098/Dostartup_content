@@ -4,6 +4,7 @@ import { handleNeedHelpWhatsApp } from "@/lib/form-utils";
 import { supabase } from "@/lib/supabase";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, MessageCircle, ExternalLink, X } from "lucide-react";
+import AuthGateModal from "@/app/components/AuthGateModal";
 
 export type Feature = { icon: string; text: string };
 
@@ -87,6 +88,7 @@ export default function TrademarkRegistrationHero({
   const [whatsappUrl, setWhatsappUrl] = useState("");
   const [countdown, setCountdown] = useState(0);
   const [pricingPackages, setPricingPackages] = useState(FALLBACK_PACKAGES);
+  const [showAuthGate, setShowAuthGate] = useState(false);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -268,7 +270,14 @@ export default function TrademarkRegistrationHero({
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleAuthSuccess = (user: any) => {
+    setIsLoggedIn(true)
+    setFormData((prev: any) => ({ ...prev, email: user.email || prev.email }))
+    setShowAuthGate(false)
+    setStep(2)
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (step === 1) {
       if (!formData.name || !formData.phone || (!isLoggedIn && !formData.email)) {
@@ -285,6 +294,8 @@ export default function TrademarkRegistrationHero({
           return;
         }
       }
+      const { data: { user: currentUser } } = await supabase.auth.getUser()
+      if (!currentUser) { setShowAuthGate(true); return }
       setStep(2);
     } else if (step === 2) {
       if (!formData.brand_name || !formData.trademark_class) {
@@ -535,6 +546,8 @@ export default function TrademarkRegistrationHero({
           </div>
         )}
       </AnimatePresence>
+
+      <AuthGateModal isOpen={showAuthGate} onClose={() => setShowAuthGate(false)} onSuccess={handleAuthSuccess} prefillName={formData.name || ''} prefillPhone={formData.phone || ''} />
 
       {/* SUCCESS MODAL */}
       <AnimatePresence>

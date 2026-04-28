@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { supabase } from "@/lib/supabase";
 import Script from "next/script";
+import AuthGateModal from "@/app/components/AuthGateModal";
 
 const FALLBACK_PACKAGES = [
   { label: "Literary/Dramatic Work – ₹4,999", amount: 4999 },
@@ -35,6 +36,7 @@ export default function CopyrightRegistrationHero({
   const [whatsappUrl, setWhatsappUrl] = useState("");
   const [countdown, setCountdown] = useState(0);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [showAuthGate, setShowAuthGate] = useState(false);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -73,6 +75,19 @@ export default function CopyrightRegistrationHero({
     };
     checkUser();
   }, []);
+
+  const handleAuthSuccess = (user: any) => {
+    setIsLoggedIn(true)
+    setFormData((prev: any) => ({ ...prev, email: user.email || prev.email }))
+    setShowAuthGate(false)
+    setStep(2)
+  }
+
+  const handleStep1Next = async () => {
+    const { data: { user: currentUser } } = await supabase.auth.getUser()
+    if (!currentUser) { setShowAuthGate(true); return }
+    setStep(2)
+  }
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -221,7 +236,7 @@ export default function CopyrightRegistrationHero({
                     <label className="block text-xs text-[#6F6B63] mb-1">Phone Number *</label>
                     <input type="tel" name="phone_no" value={formData.phone_no} onChange={handleInputChange} required maxLength={10} placeholder="10-digit mobile number" className="w-full border border-[#E5E2DA] rounded-lg px-4 py-3 text-sm text-[#2F2E2B] focus:ring-1 focus:ring-[#C15F3C] bg-white outline-none" />
                   </div>
-                  <button onClick={() => setStep(2)} className="w-full bg-[#C15F3C] text-white font-semibold py-3 rounded-lg text-sm hover:bg-[#A94E30] transition shadow-sm mt-2 flex items-center justify-center gap-2">
+                  <button onClick={handleStep1Next} className="w-full bg-[#C15F3C] text-white font-semibold py-3 rounded-lg text-sm hover:bg-[#A94E30] transition shadow-sm mt-2 flex items-center justify-center gap-2">
                     Next Step &rarr;
                   </button>
                 </motion.div>
@@ -283,6 +298,8 @@ export default function CopyrightRegistrationHero({
           </div>
         </motion.div>
       </div>
+
+      <AuthGateModal isOpen={showAuthGate} onClose={() => setShowAuthGate(false)} onSuccess={handleAuthSuccess} prefillName={formData.name || ''} prefillPhone={formData.phone_no || ''} />
 
       <AnimatePresence>
         {showSuccessModal && (

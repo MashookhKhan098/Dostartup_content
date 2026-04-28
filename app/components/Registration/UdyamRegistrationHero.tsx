@@ -4,6 +4,7 @@ import { handleNeedHelpWhatsApp } from "@/lib/form-utils";
 import { supabase } from "@/lib/supabase";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, MessageCircle, ExternalLink, X } from "lucide-react";
+import AuthGateModal from "@/app/components/AuthGateModal";
 
 export type Feature = { icon: string; text: string };
 
@@ -32,6 +33,7 @@ export default function UdyamRegistrationHero({
   buttonText,
 }: UdyamRegistrationHeroProps) {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [showAuthGate, setShowAuthGate] = useState(false);
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
   const [paymentSuccess, setPaymentSuccess] = useState(false);
@@ -216,7 +218,14 @@ export default function UdyamRegistrationHero({
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleAuthSuccess = (user: any) => {
+    setIsLoggedIn(true)
+    setFormData((prev: any) => ({ ...prev, email: user.email || prev.email }))
+    setShowAuthGate(false)
+    setStep(2)
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.phone || (!isLoggedIn && !formData.email)) {
       alert("Please fill in all required fields");
@@ -233,6 +242,8 @@ export default function UdyamRegistrationHero({
         return;
       }
     }
+    const { data: { user: currentUser } } = await supabase.auth.getUser()
+    if (!currentUser) { setShowAuthGate(true); return }
     setStep(2);
   };
 
@@ -504,6 +515,8 @@ export default function UdyamRegistrationHero({
           </div>
         )}
       </AnimatePresence>
+
+            <AuthGateModal isOpen={showAuthGate} onClose={() => setShowAuthGate(false)} onSuccess={handleAuthSuccess} prefillName={formData.name || ''} prefillPhone={formData.phone || ''} />
 
       {/* SUCCESS MODAL */}
       <AnimatePresence>

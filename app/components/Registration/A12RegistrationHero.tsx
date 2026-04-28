@@ -4,6 +4,7 @@ import { handleNeedHelpWhatsApp } from "@/lib/form-utils";
 import { supabase } from "@/lib/supabase";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, MessageCircle, ExternalLink, X } from "lucide-react";
+import AuthGateModal from "@/app/components/AuthGateModal";
 
 const COCKPIT_BASE = process.env.NEXT_PUBLIC_COCKPIT_URL;
 const COCKPIT_TOKEN = process.env.NEXT_PUBLIC_COCKPIT_API_KEY;
@@ -29,6 +30,7 @@ export default function A12RegistrationHero({
   buttonText,
 }: A12RegistrationHeroProps) {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [showAuthGate, setShowAuthGate] = useState(false);
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
   const [paymentSuccess, setPaymentSuccess] = useState(false);
@@ -227,7 +229,14 @@ export default function A12RegistrationHero({
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleAuthSuccess = (user: any) => {
+    setIsLoggedIn(true)
+    setFormData((prev: any) => ({ ...prev, email: user.email || prev.email }))
+    setShowAuthGate(false)
+    setStep(2)
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (step === 1) {
@@ -246,6 +255,8 @@ export default function A12RegistrationHero({
           return;
         }
       }
+      const { data: { user: currentUser } } = await supabase.auth.getUser()
+      if (!currentUser) { setShowAuthGate(true); return }
       setStep(2);
     } else if (step === 2) {
       if (!formData.pan_gstin || !formData.state) {
@@ -582,6 +593,8 @@ export default function A12RegistrationHero({
           </div>
         )}
       </AnimatePresence>
+
+            <AuthGateModal isOpen={showAuthGate} onClose={() => setShowAuthGate(false)} onSuccess={handleAuthSuccess} prefillName={formData.name || ''} prefillPhone={formData.phone || ''} />
 
       {/* SUCCESS MODAL */}
       <AnimatePresence>
