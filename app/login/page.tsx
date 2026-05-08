@@ -6,7 +6,7 @@ import Link from 'next/link'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 
-import { supabase } from '../../lib/supabase'
+import { supabase } from '@/lib/supabase'
 
 
 
@@ -16,32 +16,37 @@ export default function LoginPage() {
  const router = useRouter()
 
  const handleLogin = async () => {
- if (!email || !password) {
- alert("Please enter email and password")
- return
- }
+   if (!email || !password) {
+     alert("Please enter email and password")
+     return
+   }
 
-  const { data, error } = await supabase.auth.signInWithPassword({
-    email,
-    password,
-  })
+   try {
+     const { data, error } = await supabase.auth.signInWithPassword({
+       email,
+       password,
+     })
 
-  if (error) {
-    if (error.message === "Email not confirmed") {
-      alert("Please check your email and click the confirmation link to activate your account.")
-    } else {
-      alert(error.message)
-    }
-    return
-  }
+     if (error) {
+       console.error("Login error:", error)
+       if (error.message === "Email not confirmed") {
+         alert("Please check your email and click the confirmation link to activate your account.")
+       } else {
+         alert(error.message)
+       }
+       return
+     }
 
-  const user = data.user
+     const user = data.user
 
-  console.log("Logged in user:", user)
+     console.log("Logged in user:", user)
 
-  alert("Login successful!")
- // Authentication placeholder
- router.push('/')
+     alert("Login successful!")
+     router.push('/')
+   } catch (err: any) {
+     console.error("Unexpected login error:", err)
+     alert(`An unexpected error occurred: ${err.message || 'Check connection'}`)
+   }
  }
 
  return (

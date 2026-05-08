@@ -15,6 +15,12 @@ interface ServiceModalProps {
   packageName: string
   serviceName?: string
   tableName?: string
+  skipDocuments?: boolean
+  prefillName?: string
+  prefillEmail?: string
+  prefillPhone?: string
+  onSuccess?: (data: any) => void
+  onPaymentSuccess?: (paymentResponse: any, amount: number) => Promise<string | void>
 }
 
 // ─── Constants ───────────────────────────────────────────────────────────────
@@ -35,17 +41,19 @@ const PACKAGE_PRICES: Record<string, number> = {
 
 declare global { interface Window { Razorpay: any } }
 
-// ─── Main Component ───────────────────────────────────────────────────────────
-export default function ServiceModal({ isOpen, onClose, registrationId, packageName, serviceName = 'Service', tableName }: ServiceModalProps) {
+export default function ServiceModal({ 
+  isOpen, onClose, registrationId, packageName, serviceName = 'Service', tableName, skipDocuments = false,
+  prefillName = '', prefillEmail = '', prefillPhone = '', onSuccess, onPaymentSuccess
+}: ServiceModalProps) {
   const [step, setStep] = useState<Step>('auth')
-  const [authMode, setAuthMode] = useState<AuthMode>('login')
+  const [authMode, setAuthMode] = useState<AuthMode>('signup') // Default to signup for new registrations
   const [authChecking, setAuthChecking] = useState(false)
 
   // Auth state
-  const [email, setEmail] = useState('')
+  const [email, setEmail] = useState(prefillEmail)
   const [password, setPassword] = useState('')
-  const [name, setName] = useState('')
-  const [phone, setPhone] = useState('')
+  const [name, setName] = useState(prefillName)
+  const [phone, setPhone] = useState(prefillPhone)
   const [authLoading, setAuthLoading] = useState(false)
   const [authError, setAuthError] = useState('')
 
@@ -74,10 +82,17 @@ export default function ServiceModal({ isOpen, onClose, registrationId, packageN
     if (!isOpen) return
     setAuthChecking(true)
     supabase.auth.getUser().then(({ data: { user } }) => {
-      if (user) setStep('documents')
+      if (user) {
+        setStep(skipDocuments ? 'payment' : 'documents')
+      } else {
+        // Only reset to prefill if not logged in
+        setEmail(prefillEmail)
+        setName(prefillName)
+        setPhone(prefillPhone)
+      }
       setAuthChecking(false)
     })
-  }, [isOpen])
+  }, [isOpen, prefillEmail, prefillName, prefillPhone, skipDocuments])
 
   // Success redirect timer
   useEffect(() => {
@@ -107,7 +122,7 @@ export default function ServiceModal({ isOpen, onClose, registrationId, packageN
   // ─── Step Labels ──────────────────────────────────────────────────────────
   const steps = [
     { key: 'auth', label: 'Login', icon: <LogIn className="w-4 h-4" /> },
-    { key: 'documents', label: 'Documents', icon: <Upload className="w-4 h-4" /> },
+    ...(!skipDocuments ? [{ key: 'documents', label: 'Documents', icon: <Upload className="w-4 h-4" /> }] : []),
     { key: 'payment', label: 'Payment', icon: <CreditCard className="w-4 h-4" /> },
   ]
   const stepIndex = steps.findIndex(s => s.key === step)
@@ -143,22 +158,67 @@ export default function ServiceModal({ isOpen, onClose, registrationId, packageN
           }
         }
       } else {
-        const { data, error } = await supabase.auth.signUp({
-          email, password,
-          options: { data: { full_name: name || email.split('@')[0] } }
-        })
-        if (error) { setAuthError(error.message); return }
-        
-        const user = data.user
-        if (user) {
-          // Save user data to the profiles table so it shows up in your database
-          const { error: profileError } = await supabase
-            .from('profiles')
-            .insert([{ id: user.id, name: name || email.split('@')[0], email: email }])
-            
-          if (profileError && profileError.code !== '23505') { // Ignore unique constraint error if they signed up previously
-            console.error('Profile creation error:', profileError.message)
+        // ─── SMART SIGNUP: Try login first to avoid sending verification to existing users ───
+
+        // Step 1: Try to sign in first (handles already-registered users silently)
+        const { data: loginAttempt, error: loginAttemptError } = await supabase.auth.signInWithPassword({ email, password })
+
+        if (!loginAttemptError && loginAttempt.session) {
+          // ✅ User already exists and password is correct → just log them in
+          const loggedInUser = loginAttempt.session.user
+          if (loggedInUser) {
+            await supabase.from('profiles')
+              .upsert([{ id: loggedInUser.id, name: name || loggedInUser.user_metadata?.full_name || email.split('@')[0], email }])
           }
+          // Fall through to proceed to payment
+        } else if (loginAttemptError?.message?.toLowerCase().includes('email not confirmed')) {
+          // ✅ User exists but hasn't confirmed email yet
+          setAuthError('⚠️ This email is already registered but not yet verified. Please check your inbox for the confirmation email.')
+          setAuthMode('login')
+          setAuthLoading(false)
+          return
+        } else if (loginAttemptError?.message?.toLowerCase().includes('invalid login credentials')) {
+          // Could be: (a) wrong password for existing user, or (b) new user entirely
+          // Step 2: Try signup to determine which case this is
+          const { data: signupData, error: signupError } = await supabase.auth.signUp({
+            email, password,
+            options: { data: { full_name: name || email.split('@')[0] } }
+          })
+
+          if (signupError) {
+            setAuthError(signupError.message)
+            return
+          }
+
+          // Check Supabase's silent duplicate signal (identities: [])
+          const isAlreadyRegistered =
+            signupData.user?.identities !== undefined &&
+            signupData.user.identities.length === 0
+
+          if (isAlreadyRegistered) {
+            // Definitely an existing user with wrong password
+            setAuthMode('login')
+            setAuthError('⚠️ This email is already registered. Please enter your correct password to sign in.')
+            setAuthLoading(false)
+            return
+          }
+
+          // ✅ Genuine new user — verification email has been sent
+          if (signupData.session === null) {
+            setAuthError('✅ Account created! We\'ve sent a verification email. Please verify your email then come back and click "Sign In".')
+            setAuthMode('login')
+            setAuthLoading(false)
+            return
+          }
+
+          // No confirmation required — save profile and proceed
+          if (signupData.user) {
+            await supabase.from('profiles')
+              .upsert([{ id: signupData.user.id, name: name || email.split('@')[0], email }])
+          }
+        } else if (loginAttemptError) {
+          setAuthError(loginAttemptError.message)
+          return
         }
       }
 
@@ -168,7 +228,7 @@ export default function ServiceModal({ isOpen, onClose, registrationId, packageN
         await supabase.from(effectiveTable).update({ user_id: currentUser.id }).eq('id', registrationId)
       }
 
-      setStep('documents')
+      setStep(skipDocuments ? 'payment' : 'documents')
     } catch (err: any) {
       setAuthError(err.message)
     } finally {
@@ -235,14 +295,14 @@ export default function ServiceModal({ isOpen, onClose, registrationId, packageN
   }
 
   // ─── Notification Handler ──────────────────────────────────────────────────
-  const triggerNotifications = async (payUser: any, paymentId: string) => {
+  const triggerNotifications = async (payUser: any, paymentId: string, newId?: string) => {
     try {
       // 1. Fetch full registration data
       const effectiveTableName = tableName || (serviceName === 'GST Return Filing' ? 'gst_returns' : 'gst_registrations');
       const { data: regData, error: fetchError } = await supabase
         .from(effectiveTableName)
         .select('*')
-        .eq('id', registrationId)
+        .eq('id', newId || registrationId)
         .single();
 
       if (fetchError) throw fetchError;
@@ -302,7 +362,7 @@ export default function ServiceModal({ isOpen, onClose, registrationId, packageN
       const res = await fetch('/api/create-order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ amount, packageName }),
+        body: JSON.stringify({ amount: amount * 100, packageName }),
       })
       const { orderId } = await res.json()
 
@@ -353,8 +413,11 @@ export default function ServiceModal({ isOpen, onClose, registrationId, packageN
               }
             }
 
-            // Update registration status
-            if (user) {
+            let finalRegId = registrationId;
+            if (onPaymentSuccess) {
+              const newId = await onPaymentSuccess(response, amount);
+              if (newId) finalRegId = newId;
+            } else if (user && registrationId) {
               try {
                 const effectiveTable = tableName || 'gst_registrations'
                 await supabase.from(effectiveTable).update({ status: 'paid', user_id: user.id }).eq('id', registrationId);
@@ -364,7 +427,7 @@ export default function ServiceModal({ isOpen, onClose, registrationId, packageN
             }
 
             // Trigger Notifications
-            await triggerNotifications(payUser, response.razorpay_payment_id);
+            await triggerNotifications(payUser, response.razorpay_payment_id, finalRegId);
 
             setPayLoading(false);
             setStep('success');

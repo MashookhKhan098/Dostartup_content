@@ -128,7 +128,7 @@ export default function CopyrightRegistrationHero({
             const finalEmail = formData.email || "noemail@copyright.com";
             
             // Save to Supabase
-            const { error: dbError } = await supabase.from("copyright_registration").insert({
+            const { data: regData, error: dbError } = await supabase.from("copyright_registration").insert({
               name: formData.name,
               email: finalEmail,
               phone_no: formData.phone_no,
@@ -138,9 +138,20 @@ export default function CopyrightRegistrationHero({
               amount: amount,
               payment_id: response.razorpay_payment_id,
               payment_state: "paid",
-            });
+            }).select().single();
 
             if (dbError) console.error("Supabase Error:", dbError);
+
+            // NEW: Record payment in global payments table
+            await supabase.from('payments').insert([{
+              email: finalEmail,
+              amount: amount,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_order_id: response.razorpay_order_id || orderId,
+              status: 'paid',
+              service_name: 'Copyright Registration',
+              registration_id: regData?.id
+            }]);
 
             // WhatsApp Message
             const whatsappMsg = `🔔 *New Copyright Registration*\n\n👤 *Name:* ${formData.name}\n📞 *Phone:* ${formData.phone_no}\n📧 *Email:* ${finalEmail}\n📑 *Work Type:* ${selectedPackage.label}\n📝 *Title:* ${formData.title_of_work}\n💰 *Payment ID:* ${response.razorpay_payment_id}\n\nI have successfully completed the payment. Please proceed with my copyright filing.`;

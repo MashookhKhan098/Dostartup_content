@@ -165,15 +165,27 @@ export default function DigitalSignatureHero({
           // Save to Supabase
           try {
             const finalEmail = user?.email || formData.email || "noemail@dsc.com";
-            const { error: dbError } = await supabase.from("digital_signature").insert({
+            const { data: regData, error: dbError } = await supabase.from("digital_signature").insert({
               name: formData.name,
               email: finalEmail,
               phone_no: formData.phone,
               amount: amount,
               payment_id: response.razorpay_payment_id,
               payment_state: "paid",
-            });
+            }).select().single();
+
             if (dbError) console.error("DB insert error:", dbError);
+
+            // Also record in global payments table
+            await supabase.from('payments').insert([{
+              email: finalEmail,
+              amount: amount,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_order_id: response.razorpay_order_id || orderId,
+              status: 'paid',
+              service_name: 'Digital Signature Certificate',
+              registration_id: regData?.id
+            }]);
           } catch (dbErr) {
             console.error("Failed to insert Digital Signature record:", dbErr);
           }

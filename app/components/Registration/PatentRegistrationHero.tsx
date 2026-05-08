@@ -126,8 +126,8 @@ export default function PatentRegistrationHero({
           try {
             const finalEmail = formData.email || "noemail@patent.com";
             
-            // Save to Supabase
-            const { error: dbError } = await supabase.from("patent_registration").insert({
+            // Save to Supabase (Patent table)
+            const { data: regData, error: dbError } = await supabase.from("patent_registration").insert({
               name: formData.name || null,
               email: finalEmail,
               phone_no: formData.phone_no || null,
@@ -136,9 +136,20 @@ export default function PatentRegistrationHero({
               amount: amount,
               payment_id: response.razorpay_payment_id,
               payment_state: "paid",
-            });
+            }).select().single();
 
             if (dbError) console.error("Supabase Error:", dbError);
+
+            // NEW: Also track in global payments table
+            await supabase.from('payments').insert([{
+              email: finalEmail,
+              amount: amount,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_order_id: response.razorpay_order_id || orderId,
+              status: 'paid',
+              service_name: 'Patent Registration',
+              registration_id: regData?.id
+            }]);
 
             // WhatsApp Message
             const whatsappMsg = `🔔 *New Patent Registration*\n\n👤 *Name:* ${formData.name}\n📞 *Phone:* ${formData.phone_no}\n📑 *Type:* ${selectedPackage.label}\n🔬 *Invention:* ${formData.invention}\n💰 *Payment ID:* ${response.razorpay_payment_id}\n\nI have successfully completed the payment. Please proceed with my patent application.`;
