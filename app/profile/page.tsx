@@ -149,7 +149,18 @@ export default function ProfilePage() {
         fetchReg('tds_return_filing', 'TDS Return Filing', { useEmail: true }),
         fetchReg('income_tax_notic', 'Income Tax Notice Response', { useEmail: true }),
         fetchReg('bookkeeping', 'Bookkeeping Service', { useEmail: true }),
-        fetchReg('esi_return_filing', 'ESI Return Filing', { useEmail: true })
+        fetchReg('esi_return_filing', 'ESI Return Filing', { useEmail: true }),
+        fetchReg('fssai_renewal', 'FSSAI Renewal', { useEmail: true }),
+        fetchReg('partnership_compliance', 'Partnership Compliance', { useEmail: true }),
+        fetchReg('proprietorship_compliance', 'Proprietorship Compliance', { useEmail: true }),
+        fetchReg('bussiness_plan', 'Business Plan', { useEmail: true }),
+        fetchReg('fdi_filing_rbi', 'FDI Filing (RBI)', { useEmail: true }),
+        fetchReg('fssai_return_filing', 'FSSAI Return Filing', { useEmail: true }),
+        fetchReg('pf_return_filing', 'PF Return Filing', { useEmail: true }),
+        fetchReg('ca_support', 'CA Support', { useEmail: true }),
+        fetchReg('fla_return_filing', 'FLA Return Filing', { useEmail: true }),
+        fetchReg('hr_payroll', 'HR & Payroll', { useEmail: true }),
+        fetchReg('professional_tax_return_filing', 'PT Return Filing', { useEmail: true })
       ]);
 
       setPayments(results.flat().filter(Boolean))
@@ -248,11 +259,12 @@ export default function ProfilePage() {
                             
                             {/* 2. Contact & Location */}
                             {(reg.phone || reg.phone_no || reg.mobile) && <p className="text-[11px] font-medium text-[#6F6B63]">Phone: <span className="text-[#2F2E2B]">{reg.phone || reg.phone_no || reg.mobile}</span></p>}
-                            {(reg.state || reg.state_region || reg.location) && <p className="text-[11px] font-medium text-[#6F6B63]">State: <span className="text-[#2F2E2B]">{reg.state || reg.state_region || reg.location}</span></p>}
+                            {(reg.state || reg.state_region || reg.location || reg.state_ut) && <p className="text-[11px] font-medium text-[#6F6B63]">State: <span className="text-[#2F2E2B]">{reg.state || reg.state_region || reg.location || reg.state_ut}</span></p>}
                             
                             {/* 3. Business Details */}
                             {reg.brand_name && <p className="text-[11px] font-medium text-[#6F6B63]">Brand: <span className="text-[#2F2E2B]">{reg.brand_name}</span></p>}
                             {(reg.pan_gstin) && <p className="text-[11px] font-medium text-[#6F6B63]">PAN/GSTIN: <span className="text-[#2F2E2B] font-mono">{reg.pan_gstin}</span></p>}
+                            {reg.existing_license_number && <p className="text-[11px] font-medium text-[#6F6B63]">License: <span className="text-[#2F2E2B] font-mono">{reg.existing_license_number}</span></p>}
                             {reg.employees && <p className="text-[11px] font-medium text-[#6F6B63]">Employees: <span className="text-[#2F2E2B]">{reg.employees}</span></p>}
                             {reg.proposed_name1 && (
                               <div className="text-[11px] text-[#6F6B63]">
