@@ -263,7 +263,7 @@ export default function ProfilePage() {
                             <span className={`text-[10px] px-2 py-0.5 font-bold rounded-full uppercase tracking-wider ${reg.status?.toLowerCase() === 'paid' ? 'bg-green-100 text-green-700' : 'bg-orange-100 text-orange-700'}`}>
                               {reg.status || 'PAID'}
                             </span>
-                            <span className="text-[11px] text-[#B1ADA1] font-mono">Reg ID: {reg.id ? String(reg.id).slice(0, 8) : 'N/A'}</span>
+                            <span className="text-[11px] text-[#B1ADA1] font-mono">Reg ID: {reg.id ? String(reg.id).slice(0, 8) : ((reg.payment_id || reg.razorpay_payment_id || reg.razorpay_order_id) ? String(reg.payment_id || reg.razorpay_payment_id || reg.razorpay_order_id).replace('pay_', '').slice(0, 8) : 'N/A')}</span>
                           </div>
                           <p className="text-xs text-[#6F6B63] pt-0.5">Date: {reg.created_at ? new Date(reg.created_at).toLocaleDateString() : 'Confirmed'}</p>
                         </div>
