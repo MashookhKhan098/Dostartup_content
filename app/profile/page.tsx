@@ -160,7 +160,28 @@ export default function ProfilePage() {
         fetchReg('ca_support', 'CA Support', { useEmail: true }),
         fetchReg('fla_return_filing', 'FLA Return Filing', { useEmail: true }),
         fetchReg('hr_payroll', 'HR & Payroll', { useEmail: true }),
-        fetchReg('professional_tax_return_filing', 'PT Return Filing', { useEmail: true })
+        fetchReg('professional_tax_return_filing', 'PT Return Filing', { useEmail: true }),
+        fetchReg('adt_1_filing', 'ADT-1 Filing', { useEmail: true }),
+        fetchReg('commencment_inc_20a', 'INC-20A Filing', { useEmail: true }),
+        fetchReg('din_e_kyc', 'DIN e-KYC Filing', { useEmail: true }),
+        fetchReg('dormant_status_filing', 'Dormant Status Filing', { useEmail: true }),
+        fetchReg('llp_form_11_filing', 'LLP Form 11 Filing', { useEmail: true }),
+        fetchReg('opc_compliance', 'OPC Compliance', { useEmail: true }),
+        fetchReg('share_transfer', 'Share Transfer', { useEmail: true }),
+        fetchReg('aoa_amendment', 'AOA Amendment', { useEmail: true }),
+        fetchReg('company_compliance', 'Company Compliance', { useEmail: true }),
+        fetchReg('din_reactivation', 'DIN Reactivation', { useEmail: true }),
+        fetchReg('dpt_3_filing', 'DPT-3 Filing', { useEmail: true }),
+        fetchReg('moa_amendment', 'MOA Amendment', { useEmail: true }),
+        fetchReg('registered_office_change', 'Registered Office Change', { useEmail: true }),
+        fetchReg('winding_up_llp', 'Winding Up - LLP', { useEmail: true }),
+        fetchReg('authorized_capital_increase', 'Authorized Capital Increase', { useEmail: true }),
+        fetchReg('demat_of_shares', 'Demat of Shares', { useEmail: true }),
+        fetchReg('director_change', 'Director Change', { useEmail: true }),
+        fetchReg('llp_compliance', 'LLP Compliance', { useEmail: true }),
+        fetchReg('name_change_company', 'Name Change Company', { useEmail: true }),
+        fetchReg('remove_director', 'Remove Director', { useEmail: true }),
+        fetchReg('windup_company', 'Windup Company', { useEmail: true })
       ]);
 
       setPayments(results.flat().filter(Boolean))
@@ -262,10 +283,15 @@ export default function ProfilePage() {
                             {(reg.state || reg.state_region || reg.location || reg.state_ut) && <p className="text-[11px] font-medium text-[#6F6B63]">State: <span className="text-[#2F2E2B]">{reg.state || reg.state_region || reg.location || reg.state_ut}</span></p>}
                             
                             {/* 3. Business Details */}
-                            {reg.brand_name && <p className="text-[11px] font-medium text-[#6F6B63]">Brand: <span className="text-[#2F2E2B]">{reg.brand_name}</span></p>}
-                            {(reg.pan_gstin) && <p className="text-[11px] font-medium text-[#6F6B63]">PAN/GSTIN: <span className="text-[#2F2E2B] font-mono">{reg.pan_gstin}</span></p>}
+                            {(reg.brand_name || reg.company_name) && <p className="text-[11px] font-medium text-[#6F6B63]">Business/Company: <span className="text-[#2F2E2B]">{reg.brand_name || reg.company_name}</span></p>}
+                            {(reg.pan_gstin || reg.company_pan) && <p className="text-[11px] font-medium text-[#6F6B63]">Company PAN/GSTIN: <span className="text-[#2F2E2B] font-mono">{reg.pan_gstin || reg.company_pan}</span></p>}
                             {reg.existing_license_number && <p className="text-[11px] font-medium text-[#6F6B63]">License: <span className="text-[#2F2E2B] font-mono">{reg.existing_license_number}</span></p>}
                             {reg.employees && <p className="text-[11px] font-medium text-[#6F6B63]">Employees: <span className="text-[#2F2E2B]">{reg.employees}</span></p>}
+                            {reg.company_registered_office_address && <p className="text-[11px] font-medium text-[#6F6B63]">Old Address: <span className="text-[#2F2E2B]">{reg.company_registered_office_address}</span></p>}
+                            {reg.new_registered_office_address && <p className="text-[11px] font-medium text-[#6F6B63]">New Address: <span className="text-[#2F2E2B]">{reg.new_registered_office_address}</span></p>}
+                            {reg.existing_authorized_capital && <p className="text-[11px] font-medium text-[#6F6B63]">Existing Capital: <span className="text-[#2F2E2B]">{reg.existing_authorized_capital}</span></p>}
+                            {reg.proposed_new_authorized_capital && <p className="text-[11px] font-medium text-[#6F6B63]">Proposed Capital: <span className="text-[#2F2E2B]">{reg.proposed_new_authorized_capital}</span></p>}
+                            {reg.llp_name && <p className="text-[11px] font-medium text-[#6F6B63]">LLP Name: <span className="text-[#2F2E2B]">{reg.llp_name}</span></p>}
                             {reg.proposed_name1 && (
                               <div className="text-[11px] text-[#6F6B63]">
                                 <span className="block font-bold text-[#B1ADA1] uppercase text-[9px] mb-0.5">Proposed Names</span>

@@ -7,142 +7,26 @@ import FAQAccordion from "../components/Faq";
 import Footer from "../components/Footer";
 import PopularSearches from "../components/PopularSearches";
 
+import CommencementInc20aHero from "../components/Registration/CommencementInc20aHero";
+
 export default function CommencementInc20aPage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-
-  const faqItems = [
-    {
-      question: "What is the Commencement of Business (COB) Certificate?",
-      answer: "A mandatory declaration confirming subscribers have paid the share value and other statutory checks, filed via Form INC-20A."
-    },
-    {
-      question: "Who must obtain the COB Certificate?",
-      answer: "Companies with share capital incorporated after November 2, 2018 must file within 180 days of incorporation."
-    },
-    {
-      question: "Which companies are exempt?",
-      answer: "Companies incorporated before Nov 2, 2018 and companies without share capital are exempt."
-    },
-    {
-      question: "What documents are required for Form INC-20A?",
-      answer: "Bank statement for subscription money, registered office proof, directors' declaration, liquidator/CA certification where needed."
-    },
-    {
-      question: "What happens if COB is not filed?",
-      answer: "The company cannot commence business, may face penalties and directors can be penalised; RoC may strike off the company for non-compliance."
-    }
-  ];
-
-  const popularSearches = [
-    "Partnership",
-    "Limited Liability Partnership",
-    "Digital Signature",
-    "Copyright Registration",
-    "Unified Portal",
-    "PAN Card Download",
-    "Nadakacheri",
-    "Flipkart Seller",
-    "Caste Certificate",
-    "IAY",
-    "EPFO Passbook",
-    "Domicile Certificate",
-    "Udyog Aadhaar",
-    "PF Withdrawal",
-    "Karnataka One",
-    "Encumbrance Certificate",
-    "Bonafide Certificate",
-    "Instant PAN Card",
-    "E PAN Card",
-    "Income Certificate",
-    "Marriage Certificate",
-    "Passport Renewal",
-    "Nivesh Mitra",
-    "MSME Registration",
-    "Experience Certificate",
-    "Trademark Status",
-    "Trade License",
-    "Domicile",
-    "eMitra",
-    "UAN",
-    "PICME",
-  ];
 
   return (
     <div className="min-h-screen bg-[#F4F3EE] text-slate-800 antialiased">
       <Navbar />
 
       <main className="max-w-7xl mx-auto px-6 py-5">
-        {/* Hero Section */}
-        <section
-          className="relative rounded-2xl overflow-hidden"
-          style={{ minHeight: 420 }}
-        >
-          <div className="absolute inset-0 rounded-2xl overflow-hidden">
-            <img
-              src="/images/hero.png"
-              alt="hero-bg"
-              className="w-full h-full object-cover"
-            />
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  "radial-gradient(ellipse at center, rgba(0,0,0,0.6) 0%, rgba(2,6,23,0.7) 100%)",
-                opacity: 0.95,
-              }}
-            />
-          </div>
-
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full px-8">
-              <div className="mx-auto max-w-[1180px] flex items-center gap-8">
-                <div className="w-7/12">
-                  <div className="bg-[rgba(0,0,0,0.45)] border border-[rgba(255,255,255,0.06)] rounded-2xl p-10 backdrop-blur-sm shadow-[0_20px_50px_rgba(2,6,23,0.6)]">
-                    {/* Badge */}
-                    <div className="inline-flex items-center gap-1.5 bg-amber-500/20 border border-amber-400/30 rounded-full px-3 py-1 mb-4">
-                      <div className="w-1.5 h-1.5 bg-amber-400 rounded-full" />
-                      <span className="text-xs font-medium text-amber-300">MCA COMPLIANCE</span>
-                    </div>
-
-                    <h1 className="text-white text-[34px] leading-tight font-semibold mb-4">
-                      Obtain COB Certificate — Commencement of Business
-                    </h1>
-                    <p className="text-slate-200 text-[15px] leading-relaxed mb-6">
-                      Get your Business Commencement Certificate quickly and
-                      easily with our expert assistance. We handle the filing of
-                      Form INC-20A on the MCA portal for a smooth and compliant
-                      process.
-                    </p>
-
-                    <div className="flex items-center gap-4">
-                      <div className="relative flex items-center w-full">
-                        <input
-                          placeholder="ENTER COMPANY NAME"
-                          className="w-full max-w-[640px] px-6 py-4 rounded-full bg-transparent text-white placeholder:text-slate-300 border border-[rgba(255,255,255,0.12)] focus:outline-none focus:ring-1 focus:ring-amber-500"
-                        />
-                        <div className="absolute right-2 top-1/2 -translate-y-1/2">
-                          <button className="px-5 py-[10px] bg-gradient-to-r from-amber-600 to-amber-700 text-white rounded-full text-sm font-medium shadow-[0_6px_20px_rgba(0,0,0,0.25)] hover:from-amber-700 hover:to-amber-800 transition-all">
-                            Start Filing
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="w-5/12 flex justify-end pr-6">
-                  <div className="relative w-[340px]">
-                    <img
-                      src="/images/remove.png"
-                      alt="illustration"
-                      className="w-full h-auto rounded-2xl shadow-2xl"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <CommencementInc20aHero 
+          heading="Obtain COB Certificate"
+          headingHighlight="Commencement of Business"
+          description="Get your Business Commencement Certificate quickly and easily with our expert assistance. We handle the filing of Form INC-20A on the MCA portal for a smooth and compliant process."
+          features={[
+            { text: "Fast MCA Filing" },
+            { text: "Expert Certification" },
+            { text: "Compliance Verified" }
+          ]}
+        />
 
         {/* Features Cards */}
         <section className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">

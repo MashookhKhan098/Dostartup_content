@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Navbar from "../components/Navbar";
 import DynamicPricingSection from "../components/DynamicPricingSection";
 import FAQAccordion from "../components/Faq";
@@ -12,72 +12,25 @@ const ASSETS = {
   hero: "/images/company-compliance.jpg",
 };
 
-export default function OPCCompliancePage(): React.ReactElement {
-  const [companyInput, setCompanyInput] = useState("");
+import OpcComplianceHero from "../components/Registration/OpcComplianceHero";
 
+export default function OPCCompliancePage(): React.ReactElement {
   return (
-    <div className="page">
+    <div className="min-h-screen bg-[#F4F3EE] font-sans text-gray-900">
       <Navbar />
       
-      <main>
-        {/* Hero Section */}
-        <section className="site-banner">
-          <div className="banner-inner">
-            <div className="banner-cta">
-              <div className="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-200 rounded-full px-3 py-1 mb-4">
-                <div className="w-1.5 h-1.5 bg-amber-600 rounded-full" />
-                <span className="text-xs font-medium text-amber-700">OPC COMPLIANCE</span>
-              </div>
-              
-              <h1 className="lead-title">
-                Hassle-free bookkeeping, MCA and Income Tax compliance solutions
-              </h1>
-              <p className="lead-sub">
-                End-to-end compliance service for OPCs backed by LEDGERS
-                platform and expert accountants.
-              </p>
-              
-              <div className="flex items-center gap-3 mt-6">
-                <div className="flex -space-x-1.5">
-                  {[1, 2, 3].map((i) => (
-                    <div key={i} className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gradient-to-r from-amber-400 to-amber-600 border-2 border-white shadow-sm" />
-                  ))}
-                </div>
-                <span className="text-xs sm:text-sm text-gray-600">Trusted by 10,000+ businesses</span>
-              </div>
+      <OpcComplianceHero 
+        heading="OPC Compliance"
+        headingHighlight="Annual Compliance Solutions"
+        description="End-to-end compliance service for One Person Companies. We handle bookkeeping, MCA filings, and Income Tax returns to keep your business compliant."
+        features={[
+          { text: "Dedicated Compliance Advisor" },
+          { text: "Timely Filings & Zero Penalties" },
+          { text: "LEDGERS Powered Filing" }
+        ]}
+      />
 
-              <form
-                className="hero-form"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  alert(`OPC compliance demo requested for "${companyInput || "Unnamed OPC"}"`);
-                }}
-              >
-                <input
-                  id="opc-name"
-                  className="hero-input"
-                  placeholder="ENTER COMPANY NAME"
-                  aria-label="Enter company name"
-                  value={companyInput}
-                  onChange={(e) => setCompanyInput(e.target.value)}
-                />
-                <button type="submit" className="hero-button">
-                  Book Demo
-                </button>
-              </form>
-            </div>
-            <div className="banner-media">
-              <div className="media-frame">
-                <img
-                  src={ASSETS.hero}
-                  alt="OPC compliance"
-                  className="w-full h-[420px] object-contain"
-                />
-                <div className="media-badge bg-gradient-to-r from-amber-600 to-amber-700">OPC Compliance Simplified</div>
-              </div>
-            </div>
-          </div>
-        </section>
+      <main>
 
         {/* Original Benefits Section - Restored and Standardized */}
         <section className="benefits-section boxed" Aria-label="Benefits">
@@ -286,27 +239,6 @@ export default function OPCCompliancePage(): React.ReactElement {
       <PopularSearches />
       <Footer />
 
-      <style jsx>{`
-        :global(body) { background: #F4F3EE; margin: 0; font-family: system-ui, sans-serif; }
-        .page { min-height: 100vh; }
-        .site-banner { padding: 40px 16px; background: #F4F3EE; }
-        .banner-inner { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; }
-        .lead-title { font-size: 38px; font-weight: 800; color: #0b2545; line-height: 1.2; margin-bottom: 16px; }
-        .lead-sub { color: #475569; font-size: 16px; line-height: 1.6; }
-        .hero-form { margin-top: 24px; display: flex; gap: 12px; }
-        .hero-input { flex: 1; background: #fff; padding: 14px 24px; border-radius: 999px; border: 1px solid #e1e8f2; font-size: 14px; outline: none; }
-        .hero-button { background: #C15F3C; color: #fff; padding: 14px 28px; border-radius: 999px; font-weight: 700; border: none; cursor: pointer; transition: 0.3s; }
-        .hero-button:hover { background: #A94E30; }
-        .media-frame { position: relative; border-radius: 20px; overflow: hidden; background: #fff; padding: 10px; border: 2px solid white; box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
-        .media-badge { position: absolute; bottom: 20px; left: 20px; color: #fff; padding: 10px 20px; border-radius: 999px; font-size: 13px; font-weight: 700; }
-        .benefits-section.boxed { padding: 40px 16px; }
-        .benefits-inner { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-        .benefit-card { background: white; border-radius: 16px; padding: 32px; border: 1px solid #e1e8f2; text-align: center; }
-        .benefit-icon-wrap { width: 56px; height: 56px; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
-        .benefit-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
-        .benefit-card p { font-size: 14px; color: #64748b; line-height: 1.5; }
-        @media (max-width: 768px) { .banner-inner { grid-template-columns: 1fr; } .benefits-inner { grid-template-columns: 1fr; } .hero-form { flex-direction: column; } }
-      `}</style>
     </div>
   );
 }

@@ -11,6 +11,7 @@ import FAQAccordion from "../components/Faq";
 import Footer from "../components/Footer";
 import PopularSearches from "../components/PopularSearches";
 import SidebarCart from "../components/SidebarCart";
+import DematOfSharesHero from "../components/Registration/DematOfSharesHero";
 
 const ASSETS = {
   logo: "/images/india-logo.jpg",
@@ -28,75 +29,22 @@ export default function DematerialisationPage() {
     <div className="min-h-screen bg-[#F4F3EE] text-slate-800">
       <Navbar />
 
-      {/* Breadcrumb */}
-      <div className="py-4 text-slate-800">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 text-sm text-gray-500 font-bold uppercase tracking-widest text-[10px]">
-          Home / MCA Services / <span className="text-amber-700 font-medium">Dematerialisation of Shares</span>
-        </div>
-      </div>
+      <DematOfSharesHero
+        heading="Dematerialisation of Shares"
+        headingHighlight="(Rule 9B)"
+        description="Convert physical certificates into secure digital format. Mandatory for most private companies. Expert support for ISIN, RTA and conversion."
+        features={[
+          { text: "ISIN Setup & Depository Agreement" },
+          { text: "Application to RTA & Final Demat" },
+          { text: "Expert Compliance & Secure Process" }
+        ]}
+      />
 
       {/* Main Container: Persistent Sticky Sidebar */}
       <main className="max-w-[1240px] mx-auto px-4 sm:px-6 py-8 flex flex-col lg:flex-row gap-8 items-start">
         
         {/* Left Section: All main content */}
         <section className="flex-1 space-y-12 overflow-hidden">
-          
-          {/* Header Block: 2-Col Hero Area */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
-             {/* Col 1: Hero Image Card */}
-             <div className="bg-white rounded-2xl border border-gray-200 p-4 shadow-lg flex flex-col h-full overflow-hidden">
-               <div className="rounded-lg overflow-hidden border border-gray-200 flex-1 flex flex-col">
-                <div className="bg-[#9e4a2d] p-6 text-center">
-                  <h2 className="text-white text-xl font-bold uppercase">DEMATERIALISATION</h2>
-                  <div className="mt-2 text-sm text-amber-100 uppercase font-bold">Secure electronic shareholding</div>
-                </div>
-                <div className="bg-[rgb(243,246,249)] p-8 flex justify-center items-center flex-1">
-                   <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-white shadow-xl relative z-10 scale-110">
-                      <img src={ASSETS.man} alt="Demat Shares" className="w-full h-full object-cover" />
-                      <div className="absolute inset-0 bg-black/5" />
-                   </div>
-                </div>
-              </div>
-              <ul className="mt-4 text-[13px] space-y-2 text-gray-600 font-bold px-2 pb-2">
-                {["ISIN Activation", "RTA Appointment", "Depository Connectivity"].map(s => (
-                  <li key={s} className="hover:text-amber-700 transition-colors flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 bg-amber-600/30 rounded-full" /> {s}
-                  </li>
-                ))}
-                <li className="text-amber-700 underline hover:text-amber-800 cursor-pointer font-bold pl-3.5">Load More</li>
-              </ul>
-            </div>
-
-            {/* Col 2: Info Card */}
-            <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-lg flex flex-col h-full">
-               <div className="flex items-center gap-1.5 bg-amber-50 border border-amber-200 rounded-full px-3 py-1 mb-2 w-fit">
-                    <div className="w-1.5 h-1.5 bg-amber-600 rounded-full" />
-                    <span className="text-[10px] font-bold text-amber-700 uppercase tracking-widest">MCA COMPLIANCE</span>
-               </div>
-               <h1 className="text-2xl font-bold text-slate-900 mb-1 leading-tight">Dematerialisation of Shares (Rule 9B)</h1>
-               <div className="flex items-center gap-1 mb-4">
-                  {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 text-amber-500 fill-amber-500" />)}
-                  <span className="text-[11px] text-slate-400 ml-1">(2,709 reviews)</span>
-               </div>
-
-               <p className="text-[14px] text-slate-500 leading-relaxed mb-6 font-bold">
-                 Convert physical certificates into secure digital format. Mandatory for most private companies by Sep 2024. Expert support for ISIN, RTA and conversion.
-               </p>
-
-               <div className="border-2 border-dashed border-amber-200 rounded-xl p-5 bg-amber-50/10 relative mt-auto">
-                  <div className="absolute -top-3 left-4 bg-white px-2 text-[10px] uppercase font-bold text-amber-700 rounded border border-amber-200 tracking-wider">Expert Compliance</div>
-                  <ul className="space-y-4">
-                    <li className="flex items-start gap-2 text-[13px] text-slate-600 font-bold">
-                      <CheckCircle className="w-4 h-4 text-amber-600 mt-0.5 shrink-0" /> ISIN Setup & Depository Agreement
-                    </li>
-                    <li className="flex items-start gap-2 text-[13px] text-slate-600 font-bold">
-                      <CheckCircle className="w-4 h-4 text-amber-600 mt-0.5 shrink-0" /> Application to RTA & Final Demat
-                    </li>
-                  </ul>
-                  <button className="mt-5 w-full bg-[#9e4a2d] text-white py-3 rounded-lg font-bold hover:bg-[#8b4127] transition-all shadow-md uppercase text-sm tracking-wide">ADD TO CART</button>
-               </div>
-            </div>
-          </div>
 
           <div className="space-y-6">
             <article className="bg-white rounded-2xl border border-gray-100 p-8 shadow-sm">

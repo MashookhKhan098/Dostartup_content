@@ -6,6 +6,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import PopularSearches from "../components/PopularSearches";
 import SidebarCart from "../components/SidebarCart";
+import WindupCompanyHero from "../components/Registration/WindupCompanyHero";
 
 const ASSETS = {
   heroImage: "/images/windup.png",
@@ -21,74 +22,19 @@ export default function WindupCompanyPage() {
     <div className="min-h-screen bg-[#F4F3EE] font-sans text-gray-800">
       <Navbar />
 
+      <WindupCompanyHero
+        heading="Company Windup /"
+        headingHighlight="Voluntary Closure"
+        description="Close your company or LLP legally and efficiently. Get expert assistance for striking off your company name from the MCA register with complete documentation support."
+        features={[
+          { text: "Accurate & timely compliance" },
+          { text: "End-to-End MCA Compliance" },
+          { text: "Dedicated support, flexible cost" }
+        ]}
+      />
+
       {/* Main Content Container */}
       <main className="max-w-[1240px] mx-auto px-6 py-8">
-        
-        {/* Full-width Dark Hero Section */}
-        <div className="bg-[#0b101a] rounded-3xl overflow-hidden mb-8 flex flex-col md:flex-row relative shadow-xl">
-          <div className="flex-1 p-10 md:p-14 z-10 flex flex-col justify-center">
-            <h1 className="text-3xl md:text-4xl lg:text-[42px] font-bold text-white mb-4 leading-[1.2]">
-              Company Windup / Voluntary Closure
-            </h1>
-            <p className="text-[15px] md:text-base text-gray-300 mb-10 max-w-lg leading-relaxed">
-              Close your company or LLP legally and efficiently. Get expert assistance for
-              striking off your company name from the MCA register with complete documentation support.
-            </p>
-            
-            <div className="flex items-center gap-0 w-full max-w-md bg-transparent border border-gray-700/60 rounded-full p-1.5 focus-within:border-gray-500 transition-colors">
-              <input 
-                type="text" 
-                placeholder="ENTER LLP NAME" 
-                className="bg-transparent text-white px-5 py-3 outline-none flex-1 placeholder-gray-500 text-sm tracking-wide"
-                value={llpName}
-                onChange={(e) => setLlpName(e.target.value)}
-              />
-              <button className="bg-[#F4F3EE] text-gray-900 px-8 py-3 rounded-full text-sm font-bold hover:bg-[#F4F3EE] transition-colors">
-                Windup
-              </button>
-            </div>
-          </div>
-          
-          <div className="relative w-full md:w-5/12 min-h-[300px] md:min-h-full opacity-80 md:opacity-100">
-             {/* Scale of Justice Hero Image Placeholder */}
-             <div className="absolute inset-0 bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url(${ASSETS.heroImage})` }}>
-                <div className="absolute inset-0 bg-gradient-to-r from-[#0b101a] via-[#0b101a]/40 to-transparent md:hidden" />
-                <div className="hidden md:block absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#0b101a] to-transparent" />
-             </div>
-          </div>
-        </div>
-
-        {/* 3 Feature Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col items-start">
-             <div className="w-10 h-10 rounded-full bg-indigo-50 flex items-center justify-center mb-4 text-indigo-600">
-               <Users size={20} className="fill-indigo-600" />
-             </div>
-             <h3 className="font-bold text-gray-900 mb-2 text-base">Dedicated support, flexible cost</h3>
-             <p className="text-[13px] text-gray-500 leading-relaxed">
-               Get an experienced accountant to manage your ledgers, vendor & customer reconciliations, bank reconciliations, and monthly close with precision and reliability - all at a fraction of the cost of a full-time hire.
-             </p>
-          </div>
-          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col items-start">
-             <div className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center mb-4 text-blue-600">
-               <Check size={20} strokeWidth={3} />
-             </div>
-             <h3 className="font-bold text-gray-900 mb-2 text-base">Accurate & timely compliance</h3>
-             <p className="text-[13px] text-gray-500 leading-relaxed">
-               End-to-end MCA compliance for Pvt Ltd Companies & LLPs - filing of Annual Returns (AOC-4, MGT-7/7A), DIR-3 KYC, Director Disclosures, and Statutory Registers. Stay updated with MCA regulations, automatic due date reminders, proactive compliance management, and expert guidance—so your business avoids penalties and stays legally compliant, always.
-             </p>
-          </div>
-          <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col items-start">
-             <div className="w-10 h-10 rounded-full bg-orange-50 flex items-center justify-center mb-4 text-orange-500">
-               <Zap size={20} className="fill-orange-500 text-orange-500" />
-             </div>
-             <h3 className="font-bold text-gray-900 mb-2 text-base">Powered by LEDGERS</h3>
-             <p className="text-[13px] text-gray-500 leading-relaxed">
-               Experience seamless automation with real-time bank feeds, smart reconciliations, integrated e-invoice/e-way bill generation, secure document vault, and fully audit-ready financial reports all in one powerful, unified platform.
-             </p>
-          </div>
-        </div>
-
         {/* Split Layout: Content + Sidebar */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           

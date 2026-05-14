@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import React, { useMemo, useState } from "react";
-import { Star, ChevronDown } from "lucide-react";
+import { Star, ChevronDown, MessageCircle } from "lucide-react";
 import Navbar from "../components/Navbar";
 import DynamicPricingSection from "../components/DynamicPricingSection";
 import FAQAccordion from "../components/Faq";
@@ -306,638 +306,77 @@ const Rating: React.FC = () => (
 /* Standardization: Using global Footer and PopularSearches */
 
 
-/* ------------------------------
- Page
- ------------------------------ */
+
+import CompanyComplianceHero from "../components/Registration/CompanyComplianceHero";
 
 export default function CompanyCompliancePage(): React.ReactElement {
- const [companyInput, setCompanyInput] = useState("");
- const [gstChecked, setGstChecked] = useState(false);
+  return (
+    <div className="min-h-screen bg-[#F4F3EE] font-sans antialiased text-gray-800">
+      <Navbar />
 
- const basicBullets = useMemo(
- () => [
- "Accountant",
- "MCA Compliance",
- "ADT-1",
- "ITR-6 Filing",
- "DIN eKYC (for 2 Directors)",
- "Commencement of Business",
- "LEDGERS Accounting Software",
- ],
- []
- );
+      <CompanyComplianceHero 
+        heading="Professional Bookkeeping &"
+        headingHighlight="Company Compliance"
+        description="Stay worry-free with our dedicated compliance team. We handle AOC-4, MGT-7, ADT-1, and income tax filings while you focus on growing your business."
+        features={[
+          { text: "Dedicated Accountant Support" },
+          { text: "Annual Return Filing (MCA)" },
+          { text: "Income Tax Return (ITR-6)" },
+          { text: "LEDGERS Software Access" }
+        ]}
+      />
 
- const popularTags = [
- "Partnership",
- "Limited Liability Partnership",
- "Digital Signature",
- "Copyright Registration",
- "Unified Portal",
- "PAN Card Download",
- "Nadakacheri",
- "Flipkart Seller",
- "Caste Certificate",
- "IAY",
- "EPFO Passbook",
- "Domicile Certificate",
- "Udyog Aadhaar",
- "PF Withdrawal",
- "Karnataka One",
- "Encumbrance Certificate",
- "Bonafide Certificate",
- "Instant PAN Card",
- "E PAN Card",
- "Income Certificate",
- "Marriage Certificate",
- "Passport Renewal",
- "Nivesh Mitra",
- "MSME Registration",
- "Experience Certificate",
- "Trademark Status",
- "Trade License",
- "Domicile",
- "eMitra",
- "UAN",
- "PICME",
- "Resignation Letter Format",
- "Ration Card",
- "TNREGINET",
- "RAJSSP",
- "LLP Compliance",
- "Form 16",
- "Police Clearance Certificate",
- "OBC Certificate",
- "Jamabandi",
- "Mee Bhoomi",
- "SC Certificate",
- "UAN Login",
- "eAadhaar Download",
- "Linking Aadhaar To Bank Accounts",
- "mAadhaar",
- "Aadhaar Enrollment Centre",
- "UAN Passbook",
- "Amazon How to Sell",
- "PAN Card Apply",
- "EPFO Unified Portal",
- ];
+      <main>
+        <div className="max-w-[1240px] mx-auto px-6 py-12 flex flex-col gap-12">
+          {/* LONG-FORM CONTENT: FLOWS IMMEDIATELY BELOW */}
+          <div className="space-y-6">
+            <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-8 text-center lg:text-left hover:shadow-md transition-shadow">
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">Dedicated support, flexible cost</h2>
+              <p className="text-gray-500 text-[14px] leading-relaxed font-medium">
+                Get an experienced accountant to manage your ledgers, vendor &
+                customer reconciliations, bank reconciliations, and monthly
+                close with precision and reliability - all at a fraction of the
+                cost of a full-time hire.
+              </p>
+            </div>
 
- return (
- <div className="page">
- {/* Imported Navbar */}
- <Navbar />
+            <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-8 hover:shadow-md transition-shadow">
+              <h3 className="text-xl font-bold text-amber-800 mb-4">Accurate & timely compliance</h3>
+              <p className="text-gray-500 text-[14px] leading-relaxed font-medium">
+                End-to-end MCA compliance for Pvt Ltd Companies & LLPs – filing
+                of Annual Returns, DIR-3 KYC, director disclosures, and
+                statutory registers. Automatic reminders keep you compliant.
+              </p>
+            </div>
 
- <main>
- {/* Top hero banner */}
- <section className="site-banner">
- <div className="banner-inner">
- <div className="banner-cta">
- {/* Badge */}
- <div className="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-200 rounded-full px-3 py-1 mb-4">
- <div className="w-1.5 h-1.5 bg-amber-600 rounded-full" />
- <span className="text-xs font-medium text-amber-700">MCA COMPLIANCE</span>
- </div>
+            <div className="bg-white rounded-xl border border-gray-100 shadow-sm p-8 hover:shadow-md transition-shadow">
+              <h3 className="text-xl font-bold text-amber-800 mb-4">Powered by LEDGERS</h3>
+              <p className="text-gray-500 text-[14px] leading-relaxed font-medium">
+                Experience seamless automation with real-time bank feeds, smart
+                reconciliations, integrated e-invoice/e-way bill generation,
+                secure document vault, and audit-ready financial reports.
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
 
- <h1 className="lead-title">
- Hassle-free bookkeeping, MCA and Income Tax compliance
- </h1>
- <p className="lead-sub">
- Solutions for companies and LLPs managed with LEDGERS platform
- and dedicated compliance teams.
- </p>
+      <div className="mt-0">
+        <FAQAccordion category="company-compliance" title="FAQs on Company Compliance" />
+      </div>
 
- {/* Trust Badges */}
- <div className="flex items-center gap-3 mt-6">
- <div className="flex -space-x-1.5">
- {[1, 2, 3].map((i) => (
- <div key={i} className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gradient-to-r from-amber-400 to-amber-600 border-2 border-white shadow-sm" />
- ))}
- </div>
- <span className="text-xs sm:text-sm text-gray-600">Trusted by 10,000+ businesses</span>
- </div>
+      <div className="max-w-[1240px] mx-auto px-6 mb-4">
+        <DynamicPricingSection category="company-compliance" />
+      </div>
 
- <form
- className="hero-form"
- onSubmit={(e) => {
- e.preventDefault();
- alert(
- `Demo requested for "${companyInput || "Unnamed company"}"`
- );
- }}
- >
- <input
- id="company-name"
- className="hero-input"
- placeholder="ENTER COMPANY NAME"
- aria-label="Enter company name"
- value={companyInput}
- onChange={(e) => setCompanyInput(e.target.value)}
- />
- <button type="submit" className="hero-button">
- Book Demo
- </button>
- </form>
- </div>
+      <PopularSearches />
+      <Footer />
 
- <div className="banner-media">
- <div className="media-frame">
- <img src={ASSETS.hero} alt="MCA hero" />
- <div className="media-badge bg-gradient-to-r from-amber-600 to-amber-700">
- MCA Compliance Simplified
- </div>
- </div>
- </div>
- </div>
- </section>
-
- {/* Benefits boxed style matching screenshot */}
- <section className="benefits-section boxed" aria-label="Benefits">
- <div className="benefits-inner">
- <div className="benefit-card hover:border-amber-200 transition-colors">
- <div className="benefit-icon-wrap bg-amber-100">
- <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden>
- <path
- fill="#C15F3C"
- d="M12 12a3 3 0 100-6 3 3 0 000 6zm0 2c-3.866 0-7 1.79-7 4v1h14v-1c0-2.21-3.134-4-7-4z"
- />
- </svg>
- </div>
- <h3 className="text-amber-800">Dedicated support, flexible cost</h3>
- <p>
- Get an experienced accountant to manage your ledgers, vendor &
- customer reconciliations, bank reconciliations, and monthly
- close with precision and reliability - all at a fraction of the
- cost of a full-time hire.
- </p>
- </div>
-
- <div className="benefit-card hover:border-amber-200 transition-colors">
- <div className="benefit-icon-wrap bg-amber-100">
- <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden>
- <path
- fill="#C15F3C"
- d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zM10.6 14.6l-2.1-2.1 1.4-1.4 0.7 0.7 3.9-3.9 1.4 1.4-5.3 5.3z"
- />
- </svg>
- </div>
- <h3 className="text-amber-800">Accurate & timely compliance</h3>
- <p>
- End-to-end MCA compliance for Pvt Ltd Companies & LLPs – filing
- of Annual Returns, DIR-3 KYC, director disclosures, and
- statutory registers. Automatic reminders keep you compliant.
- </p>
- </div>
-
- <div className="benefit-card hover:border-amber-200 transition-colors">
- <div className="benefit-icon-wrap bg-amber-100">
- <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden>
- <path
- fill="#C15F3C"
- d="M13 3L11 3V13l8 4-1 1-7-3V4h2zM4 15v4h8v-4H4z"
- />
- </svg>
- </div>
- <h3 className="text-amber-800">Powered by LEDGERS</h3>
- <p>
- Experience seamless automation with real-time bank feeds, smart
- reconciliations, integrated e-invoice/e-way bill generation,
- secure document vault, and audit-ready financial reports.
- </p>
- </div>
- </div>
- </section>
-
- {/* Popular searches (rounded card with pills) */}
- <section
- className="tags-section popular-searches"
- aria-label="Popular searches"
- >
- <div className="tags-card">
- <h3 className="text-amber-800">Popular Searches</h3>
- <div className="tags-grid">
- {popularTags.slice(0, 20).map((t) => (
- <button
- key={t}
- type="button"
- suppressHydrationWarning
- className="tag-pill"
- onClick={() => alert(t)}
- >
- {t}
- </button>
- ))}
- </div>
- </div>
- </section>
-
- <div className="max-w-[1160px] mx-auto">
-   <DynamicPricingSection category="company-compliance" />
- </div>
-
- {/* FAQ SECTION */}
- <FAQAccordion />
-
- </main>
-
- <Footer />
-
- {/* Floating WhatsApp style CTA */}
- <div
- className="whatsapp-cta"
- role="button"
- aria-label="Live chat with experts"
- suppressHydrationWarning
- onClick={() => alert("Open WhatsApp chat")}
- >
- <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden>
- <path
- fill="#fff"
- d="M12 2a10 10 0 00-8.66 14.2L2 22l5.93-1.7A10 10 0 1012 2z"
- />
- </svg>
- <span>Live Chat with Experts</span>
- </div>
-
- {/* ---------- Styles (merged + updated) ---------- */}
- <style jsx>{`
- :global(body) {
- margin: 0;
- font-family: system-ui, -apple-system, "Segoe UI", Roboto,
- "Helvetica Neue", Arial;
- background: #F4F3EE;
- color: #0f172a;
- }
-
- .page {
- min-height: 100vh;
- }
-
- /* Hero */
- .site-banner {
- padding: 28px 16px 44px;
- }
- .banner-inner {
- max-width: 1160px;
- margin: 0 auto;
- display: grid;
- grid-template-columns: 1.4fr 1fr;
- gap: 32px;
- align-items: center;
- }
- .banner-cta {
- color: #0b2545;
- padding: 30px;
- }
- .lead-title {
- font-size: 36px;
- margin: 10px 0;
- color: #0b2545;
- line-height: 1.15;
- }
- .lead-sub {
- color: #475569;
- font-size: 15px;
- line-height: 1.6;
- }
- .hero-form {
- margin-top: 18px;
- display: flex;
- gap: 12px;
- align-items: center;
- }
- .hero-input {
- flex: 1;
- background: #fff;
- color: #0b2545;
- border-radius: 999px;
- padding: 12px 16px;
- border: 1px solid #e6eef8;
- font-size: 14px;
- box-shadow: 0 6px 18px rgba(11, 37, 85, 0.04);
- }
- .hero-button {
- border-radius: 999px;
- background: #C15F3C;
- color: white;
- border: none;
- padding: 12px 20px;
- font-weight: 700;
- cursor: pointer;
- box-shadow: 0 8px 20px rgba(193, 95, 60, 0.15);
- transition: all 0.3s ease;
- }
- .hero-button:hover {
- background: #A74A2F;
- }
-
- .banner-media .media-frame {
- position: relative;
- border-radius: 18px;
- overflow: hidden;
- background: #000;
- padding: 12px;
- }
- .media-frame img {
- width: 100%;
- height: 420px;
- object-fit: contain;
- display: block;
- }
- .media-badge {
- position: absolute;
- left: 20px;
- bottom: 20px;
- color: white;
- padding: 10px 16px;
- border-radius: 999px;
- font-weight: 600;
- }
-
- /* Pricing */
- .pricing-section {
- padding: 44px 16px;
- }
- .pricing-inner {
- max-width: 1160px;
- margin: 0 auto;
- }
- .pricing-header {
- text-align: center;
- margin-bottom: 20px;
- }
- .pricing-header h2 {
- font-size: 26px;
- margin-bottom: 6px;
- color: #0b2545;
- }
- .pricing-cards {
- display: grid;
- grid-template-columns: repeat(3, 1fr);
- gap: 18px;
- }
- .pricing-card {
- background: white;
- border-radius: 12px;
- border: 1px solid #eef2fb;
- padding: 22px;
- box-shadow: 0 12px 30px rgba(15, 23, 42, 0.04);
- position: relative;
- min-height: 360px;
- transition: all 0.3s ease;
- }
- .pricing-card:hover {
- border-color: #C15F3C;
- box-shadow: 0 12px 30px rgba(193, 95, 60, 0.1);
- }
- .pricing-card.popular {
- border-color: #C15F3C;
- box-shadow: 0 12px 40px rgba(193, 95, 60, 0.15);
- }
- .popular-chip {
- position: absolute;
- top: -12px;
- left: 50%;
- transform: translateX(-50%);
- color: white;
- padding: 6px 12px;
- border-radius: 999px;
- font-size: 12px;
- }
- .card-top {
- margin-bottom: 14px;
- }
- .card-title {
- font-weight: 700;
- font-size: 16px;
- }
- .card-price {
- font-size: 28px;
- font-weight: 800;
- margin-top: 8px;
- }
- .select-btn {
- margin-top: 12px;
- width: 100%;
- padding: 12px 0;
- border-radius: 999px;
- color: white;
- border: none;
- cursor: pointer;
- font-size: 14px;
- }
- .plan-features {
- margin-top: 14px;
- list-style: none;
- padding: 0;
- display: flex;
- flex-direction: column;
- gap: 10px;
- color: #475569;
- font-size: 13px;
- }
- .plan-features li {
- display: flex;
- gap: 10px;
- align-items: center;
- padding-bottom: 6px;
- border-bottom: 1px dashed #eef2fb;
- }
- .feat-check {
- font-weight: 700;
- }
-
- /* Benefits boxed */
- .benefits-section.boxed {
- padding: 26px 16px 18px;
- }
- .benefits-inner {
- max-width: 1160px;
- margin: 0 auto;
- display: grid;
- grid-template-columns: repeat(3, 1fr);
- gap: 18px;
- }
- .benefit-card {
- background: linear-gradient(
- 180deg,
- rgba(255, 255, 255, 0.9),
- rgba(255, 255, 255, 0.85)
- );
- border: 1px solid rgba(15, 23, 42, 0.04);
- border-radius: 12px;
- padding: 22px;
- box-shadow: 0 6px 22px rgba(11, 37, 85, 0.03);
- text-align: center;
- min-height: 160px;
- display: flex;
- flex-direction: column;
- gap: 10px;
- justify-content: center;
- }
- .benefit-icon-wrap {
- width: 48px;
- height: 48px;
- margin: 0 auto;
- display: flex;
- align-items: center;
- justify-content: center;
- border-radius: 999px;
- box-shadow: 0 6px 16px rgba(11, 37, 85, 0.04);
- }
- .benefit-card h3 {
- margin: 0;
- font-size: 18px;
- font-weight: 700;
- }
- .benefit-card p {
- margin: 0;
- color: #475569;
- font-size: 14px;
- line-height: 1.6;
- }
-
- /* Popular searches */
- .tags-section.popular-searches {
- padding: 22px 16px 36px;
- }
- .tags-card {
- max-width: 1160px;
- margin: 0 auto;
- background: linear-gradient(
- 180deg,
- rgba(255, 255, 255, 0.96),
- rgba(248, 250, 252, 0.96)
- );
- border-radius: 12px;
- padding: 18px;
- border: 1px solid rgba(14, 45, 92, 0.04);
- box-shadow: 0 10px 30px rgba(11, 37, 85, 0.03);
- }
- .tags-card h3 {
- margin: 0 0 12px 0;
- font-size: 16px;
- }
- .tags-grid {
- display: flex;
- flex-wrap: wrap;
- gap: 8px;
- }
- .tag-pill {
- background: #FDF1EC;
- color: #C15F3C;
- padding: 6px 10px;
- border-radius: 999px;
- font-size: 13px;
- border: 1px solid rgba(193, 95, 60, 0.15);
- box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.6);
- cursor: pointer;
- transition: all 0.2s ease;
- }
- .tag-pill:hover {
- background: #FAE5DC;
- transform: translateY(-1px);
- }
-
- /* Content + sidebar (minimal) */
- .content-section {
- padding: 18px 16px 36px;
- }
- .content-inner {
- max-width: 1160px;
- margin: 0 auto;
- display: grid;
- grid-template-columns: 2.1fr 1fr;
- gap: 24px;
- align-items: start;
- }
- .whatsapp-card {
- background: white;
- border-radius: 12px;
- padding: 20px;
- border: 1px solid #eef2fb;
- text-align: left;
- box-shadow: 0 6px 16px rgba(11, 37, 85, 0.03);
- }
- .whatsapp-title {
- font-weight: 700;
- margin-bottom: 8px;
- font-size: 16px;
- }
-
- /* WhatsApp CTA */
- .whatsapp-cta {
- position: fixed;
- right: 18px;
- bottom: 18px;
- background: #C15F3C;
- color: white;
- padding: 12px 18px;
- border-radius: 999px;
- display: flex;
- gap: 8px;
- align-items: center;
- box-shadow: 0 10px 30px rgba(193, 95, 60, 0.22);
- cursor: pointer;
- z-index: 100;
- transition: all 0.3s ease;
- }
- .whatsapp-cta:hover {
- background: #A74A2F;
- transform: scale(1.05);
- }
- .whatsapp-cta svg {
- flex: 0 0 auto;
- }
-
- /* helpers */
- .rating-inline {
- display: flex;
- align-items: center;
- gap: 6px;
- }
- .rating-inline .star {
- width: 16px;
- height: 16px;
- color: #f59e0b;
- }
- .rating-count {
- color: #64748b;
- font-size: 12px;
- }
-
- /* responsive adjustments */
- @media (max-width: 1024px) {
- .banner-inner {
- grid-template-columns: 1fr;
- padding: 20px;
- }
- .pricing-cards {
- grid-template-columns: repeat(2, 1fr);
- }
- .benefits-inner {
- grid-template-columns: repeat(2, 1fr);
- }
- .content-inner {
- grid-template-columns: 1fr;
- }
- }
- @media (max-width: 768px) {
- .pricing-cards {
- grid-template-columns: 1fr;
- }
- .hero-form {
- flex-direction: column;
- }
- .hero-button {
- width: 100%;
- }
- .benefits-inner {
- grid-template-columns: 1fr;
- }
- .tags-grid {
- gap: 6px;
- }
- }
- `}</style>
- </div>
- );
+      {/* WhatsApp CTA */}
+      <div className="fixed right-4 sm:right-6 bottom-4 sm:bottom-6 bg-gradient-to-r from-amber-600 to-amber-700 text-white px-4 py-3 rounded-full shadow-2xl flex items-center gap-3 z-50 hover:from-amber-700 hover:to-amber-800 transition-all cursor-pointer">
+        <MessageCircle className="w-5 h-5" />
+        <span className="font-semibold text-sm">Live Chat with Experts</span>
+      </div>
+    </div>
+  );
 }

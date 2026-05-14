@@ -8,6 +8,7 @@ import FAQAccordion from "../components/Faq";
 import SidebarCart from "../components/SidebarCart";
 import Footer from "../components/Footer";
 import PopularSearches from "../components/PopularSearches";
+import DirectorChangeHero from "../components/Registration/DirectorChangeHero";
 
 export default function AppointmentOfDirectorPage() {
   const [gstChecked, setGstChecked] = useState(false);
@@ -27,19 +28,18 @@ export default function AppointmentOfDirectorPage() {
     <div className="min-h-screen bg-[#F4F3EE] font-sans text-gray-800">
       <Navbar />
 
-      {/* Breadcrumb - Background matched to Navbar */}
-      <div className="bg-[#F4F3EE] py-4 font-bold border-b border-gray-100">
-        <div className="max-w-[1240px] mx-auto px-6 text-sm text-gray-500">
-          Home / MCA Services / <span className="text-amber-700 font-medium tracking-tight">Appointment of Director</span>
-        </div>
-      </div>
+      <DirectorChangeHero
+        heading="Director Change &"
+        headingHighlight="Appointment"
+        description="Add or remove directors with seamless MCA compliance. Our experts handle the documentation, DIN generation, and DIR-12 filing for you."
+        features={[
+          { text: "End-to-End DIR-12 Filing" },
+          { text: "DIN & DSC Assistance" },
+          { text: "Expert MCA Compliance Guidance" }
+        ]}
+      />
 
       <main className="max-w-[1240px] mx-auto px-6 py-6 font-bold">
-        
-        {/* Dynamic Pricing Integration - Pure White Box */}
-        <div className="mt-8 rounded-3xl overflow-hidden border border-gray-100 shadow-sm bg-white">
-           <DynamicPricingSection category="director-change" />
-        </div>
 
         {/* REORDERED GRID: Sidebar FIRST for mobile priority */}
         <div className="flex flex-col lg:flex-row gap-8 mt-12 items-start">
@@ -144,6 +144,11 @@ export default function AppointmentOfDirectorPage() {
         {/* Popular Searches Integration */}
         <div className="mt-12 overflow-hidden pb-16">
             <PopularSearches />
+        </div>
+
+        {/* Dynamic Pricing Integration */}
+        <div className="mt-8 rounded-3xl overflow-hidden border border-gray-100 shadow-sm bg-white">
+           <DynamicPricingSection category="director-change" />
         </div>
       </main>
 

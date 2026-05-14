@@ -20,6 +20,7 @@ import SidebarCart from "../components/SidebarCart";
 import Footer from "../components/Footer";
 import PopularSearches from "../components/PopularSearches";
 import BlogSidebar from "../components/BlogSidebar";
+import NameChangeCompanyHero from "../components/Registration/NameChangeCompanyHero";
 
 export default function CompanyNameChange() {
  const [gstChecked, setGstChecked] = useState(false);
@@ -40,169 +41,20 @@ export default function CompanyNameChange() {
  {/* Navbar - Imported */}
  <Navbar />
 
- {/* Breadcrumb */}
- <div className="py-5 bg-[#F4F3EE]">
- <div className="max-w-7xl mx-auto px-4 sm:px-6 text-sm text-gray-500 font-bold">
- Home / MCA Services /{" "}
- <span className="text-amber-700 font-medium">Company Name Change</span>
- </div>
- </div>
+  <NameChangeCompanyHero
+    heading="Company Name Change"
+    description="Change your company name seamlessly with our expert-assisted process. Get your new company name approved and incorporated with 100% digital and paperless filing."
+    features={[
+      { text: "AI-Powered Name Approval" },
+      { text: "Expert Guidance Throughout" },
+      { text: "Paperless & Digital Process" }
+    ]}
+  />
 
- {/* Main Content */}
- <main className="max-w-7xl mx-auto px-4 sm:px-6 py-3 grid grid-cols-1 lg:grid-cols-12 gap-8">
- {/* Left Column */}
- <section className="lg:col-span-8 space-y-6">
- {/* Top Card */}
- <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 sm:p-10 flex flex-col md:flex-row gap-8">
- {/* Left image card */}
- <div className="md:w-1/3 flex-shrink-0">
- <div className="rounded-xl overflow-hidden shadow-lg border border-gray-100">
- <div className="bg-gradient-to-r from-amber-700 to-amber-800 rounded-t-xl p-4 text-white text-center">
- <h2 className="text-xl font-bold">
- NAME CHANGE
- </h2>
- <div className="text-xs mt-1 opacity-90">
- Change your company name seamlessly
- </div>
- </div>
-
- <div className="bg-white px-4 py-8 flex justify-center">
- <div className="w-40 h-40 rounded-full overflow-hidden shadow-sm border-4 border-white flex items-center justify-center -mt-4">
- <img
- src={ASSETS.hero}
- alt="Name Change"
- className="w-full h-full object-cover"
- />
- </div>
- </div>
- </div>
-
- <ul className="mt-6 text-sm space-y-3 text-gray-600 font-bold">
- <li className="hover:text-amber-700 cursor-pointer transition-colors flex items-center gap-2">
-    <ChevronRight size={14} className="text-amber-600" /> Board Resolution for Name Change
- </li>
- <li className="hover:text-amber-700 cursor-pointer transition-colors flex items-center gap-2">
-    <ChevronRight size={14} className="text-amber-600" /> Special Resolution (MGT-14)
- </li>
- <li className="hover:text-amber-700 cursor-pointer transition-colors flex items-center gap-2">
-    <ChevronRight size={14} className="text-amber-600" /> Form INC-24 Filing
- </li>
- <li className="hover:text-amber-700 cursor-pointer transition-colors flex items-center gap-2">
-    <ChevronRight size={14} className="text-amber-600" /> Altered MOA & AOA
- </li>
- </ul>
- </div>
-
- {/* Right content */}
- <div className="md:w-2/3 flex-1">
- <div className="flex flex-col sm:flex-row justify-between gap-4">
- <div>
- <div className="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-200 rounded-full px-3 py-1 mb-3">
- <div className="w-1.5 h-1.5 bg-amber-600 rounded-full" />
- <span className="text-[10px] font-bold text-amber-700 uppercase tracking-widest">MCA COMPLIANCE</span>
- </div>
- <h2 className="text-3xl font-extrabold text-slate-900 mb-2">
- Company Name Change
- </h2>
- <div className="flex items-center gap-3 mt-2">
- <div className="flex items-center gap-1">
- {[...Array(4)].map((_, i) => (
- <Star key={i} size={14} className="fill-yellow-500 text-yellow-500" />
- ))}
- <Star size={14} className="text-gray-300" />
- </div>
- <span className="text-sm font-bold text-slate-500">(34 Reviews)</span>
- </div>
- </div>
- </div>
-
- <p className="text-sm text-gray-600 max-w-md font-bold leading-relaxed mt-4">
- Change your company name seamlessly with our expert-assisted
- process. Get your new company name approved and incorporated
- with 100% digital and paperless filing.
- </p>
-
- {/* Features List */}
- <div className="mt-6 space-y-3 font-bold">
- <div className="flex items-center gap-3">
- <div className="w-8 h-8 bg-amber-50 border border-amber-100 rounded-full flex items-center justify-center flex-shrink-0">
- <Search className="w-4 h-4 text-amber-600" />
- </div>
- <span className="text-sm text-gray-700">AI-Powered Name Approval</span>
- </div>
- <div className="flex items-center gap-3">
- <div className="w-8 h-8 bg-amber-50 border border-amber-100 rounded-full flex items-center justify-center flex-shrink-0">
- <MessageCircle className="w-4 h-4 text-amber-600" />
- </div>
- <span className="text-sm text-gray-700">Expert Guidance Throughout</span>
- </div>
- <div className="flex items-center gap-3">
- <div className="w-8 h-8 bg-amber-50 border border-amber-100 rounded-full flex items-center justify-center flex-shrink-0">
- <Grid className="w-4 h-4 text-amber-600" />
- </div>
- <span className="text-sm text-gray-700">Paperless & Digital Process</span>
- </div>
- <div className="flex items-center gap-3">
- <div className="w-8 h-8 bg-amber-50 border border-amber-100 rounded-full flex items-center justify-center flex-shrink-0">
- <Zap className="w-4 h-4 text-amber-600" />
- </div>
- <span className="text-sm text-gray-700">Fast & Reliable Service</span>
- </div>
- </div>
-
- {/* Offer box */}
- <div className="relative mt-8">
- <div className="absolute -top-3 left-6 bg-white px-2 rounded-md text-xs font-bold text-amber-700 border border-amber-200 uppercase tracking-widest">
- 2 Exclusive Offers
- </div>
- <div className="border-2 border-dashed rounded-xl border-amber-200 p-5 bg-amber-50/30">
- <div className="font-bold text-slate-900">Basic</div>
- <ul className="mt-3 text-sm text-gray-600 font-bold space-y-2">
- <li className="flex items-start gap-2">
- <ChevronRight size={16} className="text-amber-600 mt-0.5" /> Application Filing in MCA
- </li>
- <li className="flex items-start gap-2">
- <ChevronRight size={16} className="text-amber-600 mt-0.5" /> Provide Updated MOA & AOA
- </li>
- <li className="flex items-start gap-2">
- <ChevronRight size={16} className="text-amber-600 mt-0.5" /> New Incorporation Certificate
- </li>
- </ul>
- <div className="mt-5">
- <button className="bg-white border-2 border-amber-600 text-amber-700 px-6 py-2 rounded-lg hover:bg-amber-50 transition-colors text-sm font-bold uppercase tracking-wide">
- ADD TO CART
- </button>
- </div>
- </div>
- </div>
-
- <div className="mt-6 border-t border-gray-100 pt-4 text-sm flex justify-between items-center text-slate-600 font-bold">
- <a className="text-amber-700 hover:text-amber-800 cursor-pointer transition-colors">
- Terms and conditions
- </a>
- <a className="text-amber-700 hover:text-amber-800 cursor-pointer transition-colors">Refer a Friend</a>
- </div>
-
- <div className="mt-8 border border-gray-100 rounded-xl p-4 hover:border-amber-200 transition-colors shadow-sm">
- <h4 className="font-bold text-slate-900 mb-3 text-sm uppercase tracking-wide">Offers and discounts</h4>
- <div className="flex items-center gap-4">
- <img
- src={ASSETS.ledgers}
- alt="ledgers"
- className="h-10 w-10 object-contain rounded"
- />
- <div>
- <div className="text-amber-700 font-bold text-sm">
- LEDGERS - Compliance Platform
- </div>
- <div className="text-gray-500 font-bold text-xs mt-0.5">
- Invoicing, GST Filing, Banking and Payroll
- </div>
- </div>
- </div>
- </div>
- </div>
- </div>
+  {/* Main Content */}
+  <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+  {/* Left Column */}
+  <section className="lg:col-span-8 space-y-6">
 
  {/* Article */}
  <article className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 sm:p-10">
