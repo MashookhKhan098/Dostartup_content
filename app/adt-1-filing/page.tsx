@@ -10,6 +10,7 @@ import FAQAccordion from "../components/Faq";
 import Footer from "../components/Footer";
 import PopularSearches from "../components/PopularSearches";
 import SidebarCart from "../components/SidebarCart";
+import Adt1FilingHero from "../components/Registration/Adt1FilingHero";
 
 const ASSETS = {
   logo: "/logo2.png",
@@ -38,112 +39,23 @@ export default function ADT1FilingPage() {
     <div className="min-h-screen bg-[#F4F3EE] text-slate-800 font-sans antialiased">
       <Navbar />
 
-      {/* Breadcrumb */}
-      <div className="bg-[#F4F3EE] py-3">
-        <div className="max-w-[1240px] mx-auto px-6 text-[11px] font-bold text-gray-400 uppercase tracking-widest">
-          Home / MCA Services / <span className="text-gray-900">ADT-1 Filing</span>
-        </div>
-      </div>
+      <Adt1FilingHero
+        heading="Get Your "
+        headingHighlight="ADT-1 Filing"
+        description="Every company must appoint its first auditor within 30 days of incorporation. Form ADT-1 is used to notify the ROC about this appointment. Our experts ensure your ADT-1 is filed accurately and on time."
+        features={[
+          { text: "100% Online MCA filing process" },
+          { text: "Expert CA review of documents" },
+          { text: "Fast processing and ROC acknowledgement" },
+          { text: "Support for first auditor & re-appointments" },
+          { text: "Avoid heavy penalties for late filing" },
+        ]}
+        buttonText="Apply Now"
+      />
 
       <main className="max-w-[1240px] mx-auto px-6 py-6">
         <div className="flex flex-col lg:flex-row gap-8">
-        
-        {/* Left Section */}
-        <section className="flex-1 space-y-6">
-          
-          {/* PREMIUM PRODUCT CARD - Restored from Screenshot Content */}
-          <div className="bg-white rounded-[40px] border border-gray-100 shadow-sm overflow-hidden flex flex-col md:flex-row shadow-xl shadow-orange-900/5">
-            {/* Left Side: Orange Promo Box */}
-            <div className="md:w-[42%] p-8 flex flex-col">
-               <div className="bg-[#C15F3C] rounded-[32px] p-8 text-center relative overflow-hidden group mb-6">
-                  <div className="relative z-10">
-                    <h2 className="text-white text-3xl font-black uppercase tracking-tighter mb-2">ADT-1 FILING</h2>
-                    <p className="text-amber-100 text-[10px] font-black uppercase tracking-[0.2em] mb-8">ADT - 1: Notifies first auditor appointment to ROC</p>
-                    
-                    <div className="relative mx-auto w-48 h-48 rounded-full border-8 border-white/20 overflow-hidden shadow-2xl transition-transform duration-700 group-hover:scale-105 bg-black/10">
-                       <img src={ASSETS.hero} alt="ADT-1" className="w-full h-full object-cover" />
-                       <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
-                    </div>
-                  </div>
-                  <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-white/5 rounded-full blur-3xl" />
-               </div>
-
-               {/* Document Links */}
-               <div className="space-y-3 px-2">
-                  {DOCUMENTS_REQUIRED.map((doc, i) => (
-                    <div key={i} className="flex items-center justify-between text-[11px] font-black text-gray-400 hover:text-gray-900 cursor-pointer transition-colors group">
-                      <span className="flex-1">{doc.name}</span>
-                      <ChevronRight className="w-3 h-3 text-gray-300 group-hover:translate-x-1 transition-transform" />
-                    </div>
-                  ))}
-                  <div className="text-[11px] font-black text-[#C15F3C] cursor-pointer hover:underline uppercase tracking-widest mt-2">Load More</div>
-               </div>
-            </div>
-
-            {/* Right Side: Product Details */}
-            <div className="md:w-[58%] p-10 flex flex-col justify-between bg-gray-50/30">
-               <div>
-                  <div className="inline-flex items-center gap-2 bg-[#FDF1EC] border border-[#FAE5DC] rounded-full px-4 py-1.5 mb-6">
-                    <div className="w-2 h-2 bg-[#C15F3C] rounded-full" />
-                    <span className="text-[10px] font-black text-[#C15F3C] uppercase tracking-[0.2em]">MCA COMPLIANCE</span>
-                  </div>
-
-                  <h1 className="text-3xl font-black text-gray-900 mb-2 tracking-tight">ADT-1 Filing</h1>
-                  
-                  <div className="flex items-center gap-2 mb-6">
-                    <div className="flex text-amber-500">
-                      {[...Array(5)].map((_, i) => <Star key={i} className="w-4 h-4 fill-current transition-colors hover:scale-110" />)}
-                    </div>
-                    <span className="text-[11px] text-gray-400 font-bold tracking-wider uppercase">(2709)</span>
-                  </div>
-
-                  <p className="text-sm text-gray-500 font-bold leading-relaxed mb-8 italic">
-                    Auditor appointment services include help with discovering, engaging and appointing of Auditor for newly incorporated Private Limited Company (Audit fee will be extra based on the nature and volume of transaction).
-                  </p>
-
-                  {/* Pricing Box */}
-                  <div className="p-8 bg-white rounded-[32px] border-2 border-dashed border-amber-200/50 relative mb-6">
-                    <div className="text-[10px] font-black text-[#C15F3C] uppercase tracking-widest mb-6 text-center">1 Exclusive Offers</div>
-                    
-                    <h4 className="font-black text-gray-900 uppercase text-xs mb-4">Basic</h4>
-                    <ul className="space-y-4 mb-8">
-                       <li className="flex items-start gap-3">
-                          <ChevronRight className="w-4 h-4 text-[#C15F3C] shrink-0 mt-0.5" strokeWidth={4} />
-                          <span className="text-sm font-bold text-gray-600">Filed Form ADT-1</span>
-                       </li>
-                       <li className="flex items-start gap-3">
-                          <ChevronRight className="w-4 h-4 text-[#C15F3C] shrink-0 mt-0.5" strokeWidth={4} />
-                          <span className="text-sm font-bold text-gray-600">Acknowledgement Copy</span>
-                       </li>
-                    </ul>
-
-                    <button className="w-full bg-[#C15F3C] text-white py-4 rounded-xl font-black hover:bg-[#A74A2F] shadow-xl shadow-orange-900/10 uppercase text-xs tracking-widest transition-all">
-                      ADD TO CART
-                    </button>
-                  </div>
-               </div>
-
-               <div className="flex flex-col gap-6">
-                  <div className="flex items-center justify-between text-[10px] font-black text-[#C15F3C] uppercase tracking-widest border-t border-gray-100 pt-6">
-                    <span className="hover:underline cursor-pointer">Terms and conditions</span>
-                    <span className="hover:underline cursor-pointer">Refer a Friend</span>
-                  </div>
-
-                  {/* Ledgers Offer */}
-                  <div className="p-6 bg-white rounded-3xl border border-gray-100 flex items-center gap-5 group hover:shadow-lg transition-all">
-                    <div className="w-12 h-12 bg-gray-50 rounded-2xl flex items-center justify-center p-2 group-hover:scale-110 transition-transform">
-                      <img src={ASSETS.ledgers} alt="Ledgers" className="w-full h-full object-contain" />
-                    </div>
-                    <div>
-                      <div className="text-[9px] font-black text-gray-400 uppercase tracking-widest">Offers and discounts</div>
-                      <h6 className="text-[12px] font-black text-gray-900 uppercase leading-tight">LEDGERS - Compliance Platform</h6>
-                      <p className="text-[10px] text-gray-400 font-bold italic">Invoicing, GST Filing, Banking and Payroll</p>
-                    </div>
-                  </div>
-               </div>
-            </div>
-          </div>
-
+          <section className="flex-1 space-y-6">
           <div className="space-y-6">
              <article className="bg-white rounded-[40px] border border-gray-100 p-12 shadow-sm">
                 <h2 className="text-3xl font-black text-gray-900 mb-10 text-center uppercase tracking-tighter">

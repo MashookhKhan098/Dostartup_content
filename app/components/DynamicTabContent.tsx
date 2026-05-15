@@ -377,6 +377,375 @@ const FALLBACK_DATA: Record<string, any> = {
     ],
     author: { name: "DoStartup Expert", role: "Food Compliance Specialist", updatedDate: "Jan 2025" }
   },
+  "hr-payroll": {
+    title: "Comprehensive HR & Payroll Management – Scale Your Workforce 2025",
+    description: "Managing a growing workforce requires more than just salary processing. Our HR & Payroll services provide an end-to-end solution, covering salary structure design, statutory compliance (PF, ESI, TDS), and modern HR policy implementation to keep your team motivated and compliant.",
+    introduction: "At DoStartup, we take the administrative burden off your shoulders. Our HR experts manage your entire payroll lifecycle accurately and on time, ensuring your employees are paid correctly and your business meets all labor law obligations seamlessly.",
+    sections: [
+      {
+        heading: "What is HR & Payroll Management?",
+        content: "HR & Payroll management involves the systematic process of managing employee data, processing salaries, and ensuring all statutory deductions and contributions are handled as per Indian labor laws.",
+        points: [
+          "End-to-end Salary Processing & Disbursement",
+          "Statutory Compliances (PF, ESI, Professional Tax)",
+          "Employee Onboarding & Documentation",
+          "Leave and Attendance Management",
+          "Tax Deduction at Source (TDS) on Salaries"
+        ]
+      },
+      {
+        heading: "Why Outsource Your Payroll?",
+        content: "Outsourcing payroll allows you to focus on your core business while ensuring 100% accuracy and compliance in employee payments.",
+        points: [
+          "Zero risk of compliance penalties",
+          "Professional salary slip generation",
+          "Cost-effective compared to in-house HR",
+          "Confidentiality of salary data",
+          "Expert handling of complex labor laws"
+        ]
+      },
+      {
+        heading: "Our HR Policy Support",
+        content: "Beyond payroll, we help you build a professional workplace through structured HR policies and frameworks.",
+        points: [
+          "Drafting Offer Letters & Employment Contracts",
+          "Creation of Employee Handbooks (Leave, Code of Conduct)",
+          "Implementation of POSH (Prevention of Sexual Harassment) policies",
+          "Performance Appraisal Frameworks",
+          "Full and Final (F&F) Settlement Processing"
+        ]
+      },
+      {
+        heading: "Onboarding Checklist for Payroll",
+        content: "To set up your payroll system, we require the following basic information about your establishment and employees.",
+        points: [
+          "Establishment PF and ESI Registration details",
+          "Employee list with joining dates and CTC",
+          "Previous month's attendance records",
+          "PAN and Aadhaar details of all employees",
+          "Bank account details for salary disbursement",
+          "Company's authorized signatory information"
+        ]
+      }
+    ],
+    author: { name: "DoStartup HR Expert", role: "Workforce Management Lead", updatedDate: "Jan 2025" }
+  },
+  "fla-return-filing": {
+    title: "Annual FLA Return Filing – Foreign Investment Compliance 2025",
+    description: "Foreign Liabilities and Assets (FLA) return is a mandatory annual filing for Indian companies that have received Foreign Direct Investment (FDI) or made Overseas Direct Investment (ODI). This return is filed directly with the RBI to track the country's external financial position.",
+    introduction: "At DoStartup, we simplify the complex process of FLA return filing. Our FEMA experts assist you in accurately reporting your foreign assets and liabilities, ensuring your company remains compliant with RBI's mandatory reporting standards and avoids heavy non-compliance penalties.",
+    sections: [
+      {
+        heading: "Who Must File FLA Return?",
+        content: "Any Indian entity (Company, LLP, Partnership, etc.) that has either received FDI or made ODI and has outstanding foreign assets or liabilities in their balance sheet must file the FLA return.",
+        points: [
+          "Companies with outstanding FDI in their books",
+          "Companies with outstanding ODI in foreign entities",
+          "LLPs that have received foreign investment",
+          "Alternative Investment Funds (AIFs) with foreign capital",
+          "Entities with share application money pending allotment to non-residents"
+        ]
+      },
+      {
+        heading: "Key Filing Requirements",
+        content: "The FLA return is an annual requirement with specific formats and deadlines that must be strictly followed.",
+        points: [
+          "Due Date: July 15th every year",
+          "Basis: Audited financial statements of the previous year",
+          "Portal: Filed online on the RBI's FLAIR portal",
+          "Format: Web-based form (previously Excel-based)",
+          "Verification: Requires an authority letter from the company"
+        ]
+      },
+      {
+        heading: "Importance of Timely FLA Filing",
+        content: "RBI views FLA non-compliance as a violation of FEMA regulations, which can lead to serious consequences for the business.",
+        points: [
+          "Mandatory requirement under FEMA 1999",
+          "Condition for future FDI/ODI transactions",
+          "Required for repatriation of dividends/capital",
+          "Avoids compounding proceedings and penalties",
+          "Crucial for maintaining clean regulatory records"
+        ]
+      },
+      {
+        heading: "Documents Required for FLA Filing",
+        content: "To accurately prepare and file your FLA return, our team will require the following audited information.",
+        points: [
+          "Audited Balance Sheet and P&L account",
+          "Details of foreign equity/shareholding percentage",
+          "Details of overseas investments made by the company",
+          "Information on other capital receipts from abroad",
+          "CIN (Corporate Identity Number) of the Indian company",
+          "Contact details of the authorized person"
+        ]
+      }
+    ],
+    author: { name: "DoStartup FEMA Expert", role: "Regulatory Compliance Specialist", updatedDate: "Jan 2025" }
+  },
+  "ca-support": {
+    title: "Expert CA Support Services – Financial & Tax Consulting 2025",
+    description: "In the complex world of business finance and taxation, having expert guidance from a Chartered Accountant (CA) is invaluable. Our CA Support services provide you with direct access to professionals who can help you navigate audits, tax planning, and complex business transactions.",
+    introduction: "At DoStartup, we bridge the gap between businesses and expert financial advice. Our CA Support service connects you with certified professionals who understand the intricacies of Indian tax laws and corporate compliance, ensuring your business stays financially sound and fully compliant.",
+    sections: [
+      {
+        heading: "What is CA Support?",
+        content: "CA Support involves professional consulting services provided by Chartered Accountants to assist businesses with financial decision-making, tax optimization, and statutory compliance.",
+        points: [
+          "Expert Tax Planning and Optimization",
+          "Statutory and Internal Audit Support",
+          "Complex Business Valuation and Advisory",
+          "Representation before Tax Authorities",
+          "Financial Health Check-ups for Startups"
+        ]
+      },
+      {
+        heading: "Core Service Areas",
+        content: "Our CA network provides comprehensive support across various financial and legal domains.",
+        points: [
+          "Direct Tax (Income Tax) Advisory & Filing",
+          "Indirect Tax (GST) Strategic Consultation",
+          "Company Law & MCA Compliance support",
+          "FDI and FEMA Regulatory Advisory",
+          "Capital Gains and Investment Planning"
+        ]
+      },
+      {
+        heading: "Why Choose Professional CA Support?",
+        content: "Professional advice helps you avoid costly mistakes and ensures you take full advantage of available tax benefits.",
+        points: [
+          "Accurate interpretation of evolving tax laws",
+          "Proactive identification of financial risks",
+          "Tailored solutions for your specific business model",
+          "Assistance in handling complex tax notices",
+          "Reliable financial data for investors and banks"
+        ]
+      },
+      {
+        heading: "How to Avail CA Support?",
+        content: "Getting started with our expert CA team is simple and designed to provide you with immediate value.",
+        points: [
+          "Book a consultation session through our portal",
+          "Brief our experts on your specific financial query",
+          "Provide necessary financial documents for review",
+          "Receive a detailed advisory report or action plan",
+          "Ongoing support for implementation of recommendations"
+        ]
+      }
+    ],
+    author: { name: "DoStartup Expert", role: "Financial Advisor & CA", updatedDate: "Jan 2025" }
+  },
+  "professional-tax-return-filing": {
+    title: "Professional Tax Return Filing – State Compliance Solutions 2025",
+    description: "Professional Tax is a state-level tax levied on individuals who earn an income through any profession, trade, or employment. Compliance requirements, including the rate of tax and filing frequency, vary significantly from state to state across India.",
+    introduction: "At DoStartup, we take the complexity out of state-level compliances. Our experts help you manage Professional Tax (PT) filings across multiple states, ensuring your business and employees remain compliant with local labor laws and avoid unnecessary interest or penalties.",
+    sections: [
+      {
+        heading: "What is Professional Tax (PT)?",
+        content: "Professional Tax is a direct tax levied by state governments on persons earning income from salaries or practicing a profession.",
+        points: [
+          "Mandatory in states like Maharashtra, Karnataka, Tamil Nadu, West Bengal, etc.",
+          "Applicable to both Salaried and Self-employed individuals",
+          "Deducted by employers from employee salaries (P.T. Employee)",
+          "Paid by business owners for their establishment (P.T. Employer)",
+          "Rates and slabs vary according to state-specific laws"
+        ]
+      },
+      {
+        heading: "Who Needs to File PT Returns?",
+        content: "The responsibility to file returns depends on whether you are an employer or a self-employed professional.",
+        points: [
+          "Employers with a P.T. Registration (Enrolment Certificate)",
+          "Business entities holding a P.T. Registration (Registration Certificate)",
+          "Self-employed professionals like Doctors, CAs, Lawyers",
+          "Establishments with a significant number of employees in PT-levying states",
+          "Contractors and consultants earning above the threshold limit"
+        ]
+      },
+      {
+        heading: "Consequences of Non-Compliance",
+        content: "Delay or failure in PT filing can lead to accumulating penalties and legal hurdles for your business.",
+        points: [
+          "Monthly interest on delayed payment (varies by state)",
+          "Lump-sum penalties for non-filing of returns",
+          "Difficulties in obtaining other state-level licenses",
+          "Potential legal action from the state tax department",
+          "Inability to claim deductions for PT paid in Income Tax returns"
+        ]
+      },
+      {
+        heading: "Checklist for PT Filing",
+        content: "To process your Professional Tax returns efficiently, our team requires basic business and employee data.",
+        points: [
+          "Professional Tax Registration Number (PTRE/PTIC)",
+          "Employee salary register for the filing period",
+          "Count of employees falling under different PT slabs",
+          "Details of PT already deducted and paid",
+          "Company PAN and Authorized Signatory details",
+          "Previous return filing records (if any)"
+        ]
+      }
+    ],
+    author: { name: "DoStartup Tax Expert", role: "State Compliance Manager", updatedDate: "Jan 2025" }
+  },
+  "pf-return-filing": {
+    title: "Monthly PF Return Filing – Employer Compliance Guide 2025",
+    description: "Provident Fund (PF) compliance is mandatory for all establishments with 20 or more employees. Regular filing of monthly returns ensures your employees' social security benefits are protected and your business avoids heavy interest and penalties.",
+    introduction: "At DoStartup, we simplify the PF return filing process for employers. Our payroll experts manage your monthly ECR (Electronic Challan cum Return) filings accurately, ensuring timely contributions and full compliance with the Employees' Provident Fund Organisation (EPFO) regulations.",
+    sections: [
+      {
+        heading: "What is PF Return Filing?",
+        content: "PF return filing is the process through which an employer reports the monthly contributions made by both the employer and employees to the EPFO. This is done electronically via the Unified Portal.",
+        points: [
+          "Mandatory for businesses with 20+ employees",
+          "Includes monthly contribution reporting via ECR",
+          "Covers Pension Scheme (EPS) and Insurance Scheme (EDLI)",
+          "Ensures accurate credit to employee UAN accounts",
+          "Verification of monthly challan payments"
+        ]
+      },
+      {
+        heading: "Monthly Compliance Timelines",
+        content: "Staying on top of PF deadlines is critical to avoid financial penalties.",
+        points: [
+          "Due Date: 15th of every following month",
+          "Monthly ECR generation and uploading",
+          "Challan payment confirmation",
+          "KYC updates for new and existing employees",
+          "Annual return (Form 3A/6A) reconciliation"
+        ]
+      },
+      {
+        heading: "Benefits of Regular PF Compliance",
+        content: "Timely PF filings build trust with employees and keep your business safe from regulatory actions.",
+        points: [
+          "Protects employees' retirement and insurance benefits",
+          "Avoids high interest (12% p.a.) and damages (up to 25%)",
+          "Simplifies the process of claiming PF by employees",
+          "Required for government contracts and tenders",
+          "Improves company reputation as a compliant employer"
+        ]
+      },
+      {
+        heading: "Documents Required for PF Filing",
+        content: "To process your monthly PF returns, our team will need the following information.",
+        points: [
+          "Employee Salary Register (Basic + DA components)",
+          "List of active employees with their UAN",
+          "Attendance records for the month",
+          "PF Registration Certificate of the establishment",
+          "Digital Signature (DSC) of the authorized signatory",
+          "Bank account details for challan payment"
+        ]
+      }
+    ],
+    author: { name: "DoStartup Payroll Expert", role: "HR & Compliance Specialist", updatedDate: "Jan 2025" }
+  },
+  "fdi-filing-rbi": {
+    title: "FDI Filing with RBI – Foreign Investment Compliance Guide 2025",
+    description: "Foreign Direct Investment (FDI) in India is subject to strict reporting and compliance requirements mandated by the Reserve Bank of India (RBI). Ensuring timely filing of forms like FC-GPR and FC-TRS is essential for legal compliance and avoiding heavy penalties.",
+    introduction: "At DoStartup, we provide expert assistance for all your RBI reporting needs. Our team handles the end-to-end filing process on the FIRMS portal, ensuring your foreign investment is recorded correctly and compliantly with Indian regulatory standards.",
+    sections: [
+      {
+        heading: "What is FDI Filing (RBI)?",
+        content: "When an Indian company receives foreign investment, it must report the transaction to the Reserve Bank of India. This process, known as FDI filing, ensures that the investment follows the Foreign Exchange Management Act (FEMA) guidelines.",
+        points: [
+          "Reporting of foreign inward remittances",
+          "Issue of shares to foreign investors (FC-GPR)",
+          "Transfer of shares between residents and non-residents (FC-TRS)",
+          "Annual reporting of Foreign Liabilities and Assets (FLA Return)",
+          "Reporting through the FIRMS and Single Master Form (SMF) portal"
+        ]
+      },
+      {
+        heading: "Key Forms for RBI Reporting",
+        content: "Depending on the nature of the transaction, different forms must be filed within specific timelines.",
+        points: [
+          "Form FC-GPR: To be filed within 30 days of issuing shares",
+          "Form FC-TRS: To be filed within 60 days of share transfer or payment",
+          "Form FLA: Mandatory annual return to be filed by July 15th",
+          "Single Master Form (SMF): Centralized form for various types of FDI",
+          "Entity Master: Initial registration of the company on the FIRMS portal"
+        ]
+      },
+      {
+        heading: "Consequences of Non-Compliance",
+        content: "RBI takes FEMA violations seriously. Failing to file the required forms on time can lead to significant financial and legal repercussions.",
+        points: [
+          "Heavy compounding penalties from RBI",
+          "Difficulties in future repatriation of funds",
+          "Restrictions on future foreign investments",
+          "Increased scrutiny during statutory audits",
+          "Legal liability for the company's directors"
+        ]
+      },
+      {
+        heading: "Documents Required for FDI Filing",
+        content: "To process your FDI filing, our compliance team will need the following documents.",
+        points: [
+          "Foreign Inward Remittance Certificate (FIRC) and KYC from the bank",
+          "Board Resolution for allotment or transfer of shares",
+          "Valuation Certificate by a Chartered Accountant",
+          "Shareholders' Agreement or Letter of Intent",
+          "PAN and Certificate of Incorporation of the Indian entity",
+          "Passport/ID proof of the foreign investor"
+        ]
+      }
+    ],
+    author: { name: "DoStartup FEMA Expert", role: "Regulatory Compliance Specialist", updatedDate: "Jan 2025" }
+  },
+  "business-plan": {
+    title: "Professional Business Plan Services – Roadmap to Success 2025",
+    description: "A well-structured business plan is the foundation of any successful startup or business. Whether you are looking to secure funding, attract partners, or set a clear strategic direction, our expert business plans provide the clarity and data you need.",
+    introduction: "At DoStartup, we craft investor-ready business plans tailored to your unique vision. Our team of strategists and financial experts combine market research with robust financial projections to help you tell a compelling story to investors and stakeholders.",
+    sections: [
+      {
+        heading: "Why You Need a Professional Business Plan?",
+        content: "A business plan is more than just a document; it's a strategic tool that helps you navigate the complexities of starting and scaling a business.",
+        points: [
+          "Secure Funding: Crucial for bank loans and venture capital",
+          "Attract Investors: Professional Pitch Decks and Financials",
+          "Strategic Roadmap: Clear milestones and growth objectives",
+          "Risk Mitigation: Identify potential challenges before they arise",
+          "Resource Allocation: Efficiently plan your budget and manpower"
+        ]
+      },
+      {
+        heading: "What's Included in Our Business Plans?",
+        content: "Our comprehensive business plans cover every aspect of your business to ensure you are fully prepared for growth.",
+        points: [
+          "Executive Summary: A powerful overview of your business",
+          "Market Analysis: Deep dive into industry trends and competitors",
+          "Operational Plan: How your business will run day-to-day",
+          "Marketing Strategy: Your plan to acquire and retain customers",
+          "Financial Projections: 3-5 year P&L, Cash Flow, and Balance Sheet"
+        ]
+      },
+      {
+        heading: "Investor-Ready Deliverables",
+        content: "We provide you with the tools necessary to present your business professionally to high-value stakeholders.",
+        points: [
+          "Comprehensive PDF Business Plan Document",
+          "Dynamic Financial Model (Excel based)",
+          "Investor Pitch Deck (PowerPoint/PDF)",
+          "One-Page Business Summary",
+          "Market Research and Competitor Benchmarking"
+        ]
+      },
+      {
+        heading: "Our Process",
+        content: "We follow a collaborative approach to ensure your business plan accurately reflects your vision and goals.",
+        points: [
+          "Initial Consultation: Understanding your vision and objectives",
+          "Data Gathering: Collecting necessary business and market info",
+          "Strategy Development: Crafting your unique value proposition",
+          "Financial Modeling: Building realistic and robust projections",
+          "Review and Finalization: Polishing the plan for final delivery"
+        ]
+      }
+    ],
+    author: { name: "DoStartup Strategist", role: "Business Growth Expert", updatedDate: "Jan 2025" }
+  },
   "80g-registration": {
     title: "80G Registration for NGOs & Trusts – Complete Guide 2025",
     description: "80G registration under the Income Tax Act allows donors to claim tax deductions on donations made to eligible NGOs, trusts, and charitable institutions. Getting 80G certification significantly boosts your organization's fundraising ability and credibility with donors.",
@@ -453,6 +822,59 @@ const FALLBACK_DATA: Record<string, any> = {
     ],
     author: { name: "DoStartup Expert", role: "Export Compliance Specialist", updatedDate: "Jan 2025" }
   },
+  "partnership-compliance": {
+    title: "Partnership Compliance – Annual Filing & Legal Guide 2025",
+    description: "Partnership firms in India must comply with various statutory requirements, including income tax filings and GST compliance. Staying compliant ensures your business avoids penalties and maintains its legal standing.",
+    introduction: "At DoStartup, we simplify partnership compliance for firms across India. Our experts handle everything from income tax return filing to GST returns and annual statutory filings, so you can focus on growing your partnership business.",
+    sections: [
+      {
+        heading: "What is Partnership Compliance?",
+        content: "Partnership compliance involves fulfilling the legal and tax obligations required by the Government of India for firms registered under the Partnership Act 1932. Unlike companies, partnership firms have fewer but equally critical filings to maintain their operations.",
+        points: [
+          "Mandatory Income Tax Return (ITR-5) filing",
+          "GST Return filing (if registered)",
+          "Maintenance of proper Books of Accounts",
+          "Audit requirements (if turnover exceeds threshold)",
+          "TDS/TCS compliance (if applicable)"
+        ]
+      },
+      {
+        heading: "Key Compliance Requirements",
+        content: "Every partnership firm must adhere to a set of recurring compliance tasks throughout the financial year.",
+        points: [
+          "Annual Income Tax Filing: Due by July 31st (non-audit cases)",
+          "Tax Audit: Mandatory if turnover exceeds ₹1 Crore (Business)",
+          "GST Compliance: Monthly or Quarterly filings as per scheme",
+          "Professional Tax: Applicable in certain states",
+          "TDS Returns: Quarterly filing for payments made"
+        ]
+      },
+      {
+        heading: "Benefits of Timely Compliance",
+        content: "Staying compliant provides long-term benefits and stability to the partnership firm and its partners.",
+        points: [
+          "Avoidance of heavy interest and penalties",
+          "Easier access to business loans and credit",
+          "Builds credibility with vendors and clients",
+          "Legal protection for all partners",
+          "Smooth transition or dissolution if required"
+        ]
+      },
+      {
+        heading: "Documents Required for Compliance",
+        content: "To handle your partnership compliance, our team will require the following documents.",
+        points: [
+          "Partnership Deed and Firm PAN Card",
+          "Bank Statements of the Firm (Financial Year)",
+          "Purchase and Sale Invoices",
+          "GST Login Credentials (if applicable)",
+          "TDS Details and Form 26AS",
+          "Details of Expenses and Assets"
+        ]
+      }
+    ],
+    author: { name: "DoStartup Expert", role: "Tax & Compliance Specialist", updatedDate: "Jan 2025" }
+  },
   "halal-certificate": {
     title: "Halal Certification in India – Complete Guide 2025",
     description: "Halal Certification ensures that products and services targeted at the Muslim population meet the requirements of Islamic law. It is a mark of quality and safety that allows businesses to access global markets in the Middle East, Southeast Asia, and beyond.",
@@ -490,6 +912,163 @@ const FALLBACK_DATA: Record<string, any> = {
       }
     ],
     author: { name: "DoStartup Expert", role: "Global Compliance Specialist", updatedDate: "Jan 2025" }
+  },
+  "fssai-return-filing": {
+    title: "FSSAI Annual Return Filing – Compliance Guide 2025",
+    description: "Every food business operator (FBO) in India with a State or Central FSSAI License is required to file annual returns. This mandatory compliance ensures your license remains valid and helps you avoid hefty daily penalties for non-filing.",
+    introduction: "At DoStartup, we handle the complexities of FSSAI return filing for manufacturers, importers, and other food businesses. Our experts ensure your returns are filed accurately on the FoSCoS portal, keeping your business compliant with the latest FSSAI regulations.",
+    sections: [
+      {
+        heading: "Who Must File FSSAI Returns?",
+        content: "FSSAI return filing is not mandatory for all. It primarily applies to businesses holding State or Central Licenses, while basic registrations are currently exempt from annual returns.",
+        points: [
+          "Manufacturers and Processors",
+          "Importers of food products",
+          "Businesses with Central FSSAI License",
+          "Businesses with State FSSAI License",
+          "Milk collection/chilling centers"
+        ]
+      },
+      {
+        heading: "Types of FSSAI Returns",
+        content: "Depending on the nature of your food business, you may need to file different types of returns.",
+        points: [
+          "Form D1 (Annual Return): For manufacturers and importers, due by May 31st each year",
+          "Form D2 (Half-Yearly Return): Specifically for manufacturers and processors of milk and milk products",
+          "Quarterly Returns: Required for certain specific categories of food businesses",
+          "Online Filing: All returns must now be filed electronically through the FoSCoS portal"
+        ]
+      },
+      {
+        heading: "Penalties for Late Filing",
+        content: "FSSAI takes return filing seriously. Delays in filing can lead to significant financial penalties that accumulate daily.",
+        points: [
+          "Fine of ₹100 per day for delay beyond the due date",
+          "Maximum penalty can be substantial for long delays",
+          "Risk of suspension or cancellation of the FSSAI license",
+          "Difficulties in license renewal or modification",
+          "Legal scrutiny during food safety inspections"
+        ]
+      },
+      {
+        heading: "Documents Required for Return Filing",
+        content: "To file your FSSAI annual return, you will need to provide the following information from the previous financial year.",
+        points: [
+          "Copy of the FSSAI License (State or Central)",
+          "Details of food products manufactured/imported",
+          "Quantity of food products handled (in Metric Tonnes or Litres)",
+          "Purchase and sales records related to food items",
+          "FoSCoS portal login credentials",
+          "Authorized signatory details"
+        ]
+      }
+    ],
+    author: { name: "DoStartup Expert", role: "Food Safety Consultant", updatedDate: "Jan 2025" }
+  },
+  "fssai-renewal": {
+    title: "FSSAI Renewal – Registration and License Renewal",
+    description: "For food businesses, obtaining and renewing FSSAI licenses/registrations is essential for legal compliance and adherence to safety standards. Timely renewal is key to uninterrupted business operations.",
+    introduction: "DoStartup offers comprehensive assistance in renewing your FSSAI license/registration, simplifying the process and ensuring your food business fully complies with the necessary safety and quality regulations.",
+    sections: [
+      {
+        heading: "What is FSSAI License and Registration Renewal?",
+        content: "The renewal of FSSAI licenses, governed by the Food Safety and Standards Authority of India, is vital for any entity in the food sector to ensure ongoing compliance with safety regulations and quality benchmarks. With licenses usually valid for 1 to 5 years, timely renewal is mandatory.",
+        points: [
+          "Ensures continuous legal compliance",
+          "Prevents legal penalties and business closure",
+          "Maintains consumer trust and brand credibility",
+          "Allows uninterrupted business operations",
+          "Required for all food business operators (FBOs)"
+        ]
+      },
+      {
+        heading: "FSSAI Renewal Timeline",
+        content: "Timely submission of the renewal application is critical to avoid late fees and penalties.",
+        points: [
+          "Ideally begin 30 days before expiry",
+          "Can start as early as 180 days prior",
+          "Late fee of ₹100 per day if not initiated 30 days before expiry",
+          "Renewal after expiry attracts heavy penalties"
+        ]
+      },
+      {
+        heading: "Benefits of Renewing FSSAI License",
+        content: "Renewing your FSSAI license on time provides several advantages to your food business.",
+        points: [
+          "Continuous Legal Compliance",
+          "Uninterrupted Business Operations",
+          "Consumer Confidence & Brand Credibility",
+          "Avoidance of Heavy Penalties",
+          "Regulatory Updates & Risk Management",
+          "Market Expansion Opportunities"
+        ]
+      },
+      {
+        heading: "Documents Needed for FSSAI Renewal",
+        content: "The following documents are typically required for the renewal of an FSSAI license or registration.",
+        points: [
+          "FSMS Certificate (if applicable)",
+          "Updated nominee details",
+          "Documents supporting any modifications",
+          "Supporting documents on company letterhead",
+          "Any additional documents requested by authority"
+        ]
+      }
+    ],
+    author: { name: "DoStartup Expert", role: "Food Compliance Specialist", updatedDate: "Jan 2025" }
+  },
+  "proprietorship-compliance": {
+    title: "Proprietorship Compliance – Annual Filing & Tax Guide 2025",
+    description: "Sole proprietorships in India are required to manage various tax and legal compliances, primarily focused on income tax filings and GST returns. Ensuring timely compliance protects the business owner from personal liability and legal penalties.",
+    introduction: "At DoStartup, we offer specialized compliance services for sole proprietors. Our team handles everything from your personal Income Tax Return (ITR) including business income to GST filings and MSME updates, providing you with a hassle-free compliance experience.",
+    sections: [
+      {
+        heading: "What is Proprietorship Compliance?",
+        content: "Proprietorship compliance refers to the statutory requirements that a sole owner must fulfill to keep their business legally active. Since the business and the owner are considered a single legal entity, compliance is often integrated with the owner's personal tax obligations.",
+        points: [
+          "Mandatory Income Tax Return (ITR-3 or ITR-4) filing",
+          "GST Return filing (if turnover exceeds limit)",
+          "Maintaining accurate Records of Income and Expenses",
+          "Tax Audit (if turnover exceeds ₹1 Crore / ₹2 Crores)",
+          "Regular payment of Advance Tax"
+        ]
+      },
+      {
+        heading: "Key Compliance Tasks for Proprietors",
+        content: "Managing these recurring tasks is essential for the smooth operation of your sole proprietorship business.",
+        points: [
+          "Annual ITR Filing: Usually due by July 31st each year",
+          "GST Monthly/Quarterly Returns: Based on your registration type",
+          "TDS Compliance: If the proprietor is liable to deduct tax",
+          "MSME/Udyam Updates: Keeping your registration current",
+          "Professional Tax: Monthly/Annual payments as per state laws"
+        ]
+      },
+      {
+        heading: "Benefits of Maintaining Compliance",
+        content: "Proper compliance documentation is a valuable asset for any sole proprietor looking to grow their business.",
+        points: [
+          "Builds a strong Credit Profile for business loans",
+          "Avoids penalties and interest from tax authorities",
+          "Ensures continuous validity of business licenses",
+          "Simplifies the process of expanding to a Partnership or Pvt Ltd",
+          "Provides peace of mind to focus on business operations"
+        ]
+      },
+      {
+        heading: "Documents Required for Proprietor Compliance",
+        content: "Our experts will need the following information to manage your proprietorship compliance effectively.",
+        points: [
+          "Aadhar Card and PAN Card of the Proprietor",
+          "Personal and Business Bank Statements",
+          "Purchase and Sale invoices for the year",
+          "GST Registration Certificate and Login Details",
+          "Details of Business Expenses (Rent, Salary, Utilities)",
+          "Investment proofs for tax deductions (80C, etc.)"
+        ]
+      }
+    ],
+    author: { name: "DoStartup Expert", role: "Tax & Compliance Specialist", updatedDate: "Jan 2025" }
   },
   "udyam-registration": {
     title: "Udyam Registration – Complete MSME Guide 2025",

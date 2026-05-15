@@ -5,6 +5,7 @@ import { handleNeedHelpWhatsApp } from "@/lib/form-utils";
 import { supabase } from "@/lib/supabase";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, MessageCircle, ExternalLink, X } from "lucide-react";
+import AuthGateModal from "@/app/components/AuthGateModal";
 
 export type Feature = { icon: string; text: string };
 
@@ -25,6 +26,7 @@ export default function TradeLicenseHero({
 }: TradeLicenseHeroProps) {
   const router = useRouter();
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [showAuthGate, setShowAuthGate] = useState(false);
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
   const [paymentSuccess, setPaymentSuccess] = useState(false);
@@ -210,7 +212,14 @@ export default function TradeLicenseHero({
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleAuthSuccess = (user: any) => {
+    setIsLoggedIn(true)
+    setFormData((prev: any) => ({ ...prev, email: user.email || prev.email }))
+    setShowAuthGate(false)
+    setStep(2)
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (step === 1) {
@@ -232,6 +241,8 @@ export default function TradeLicenseHero({
         }
       }
 
+      const { data: { user: currentUser } } = await supabase.auth.getUser()
+      if (!currentUser) { setShowAuthGate(true); return }
       setStep(2);
     } else if (step === 2) {
       if (!formData.panGstin || !formData.state || !formData.natureOfTrade) {
@@ -624,6 +635,8 @@ export default function TradeLicenseHero({
       </AnimatePresence>
 
       {/* SUCCESS POPUP MODAL */}
+      <AuthGateModal isOpen={showAuthGate} onClose={() => setShowAuthGate(false)} onSuccess={handleAuthSuccess} prefillName={formData.name || ''} prefillPhone={formData.phone || ''} />
+
       <AnimatePresence>
         {showSuccessModal && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">

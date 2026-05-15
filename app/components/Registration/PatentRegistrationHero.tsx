@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { supabase } from "@/lib/supabase";
 import Script from "next/script";
+import AuthGateModal from "@/app/components/AuthGateModal";
 
 const FALLBACK_PACKAGES = [
   { label: "Patent Search – ₹4,999", amount: 4999 },
@@ -35,6 +36,7 @@ export default function PatentRegistrationHero({
   const [whatsappUrl, setWhatsappUrl] = useState("");
   const [countdown, setCountdown] = useState(0);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [showAuthGate, setShowAuthGate] = useState(false);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -72,6 +74,19 @@ export default function PatentRegistrationHero({
     };
     checkUser();
   }, []);
+
+  const handleAuthSuccess = (user: any) => {
+    setIsLoggedIn(true)
+    setFormData((prev: any) => ({ ...prev, email: user.email || prev.email }))
+    setShowAuthGate(false)
+    setStep(2)
+  }
+
+  const handleStep1Next = async () => {
+    const { data: { user: currentUser } } = await supabase.auth.getUser()
+    if (!currentUser) { setShowAuthGate(true); return }
+    setStep(2)
+  }
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -111,8 +126,8 @@ export default function PatentRegistrationHero({
           try {
             const finalEmail = formData.email || "noemail@patent.com";
             
-            // Save to Supabase
-            const { error: dbError } = await supabase.from("patent_registration").insert({
+            // Save to Supabase (Patent table)
+            const { data: regData, error: dbError } = await supabase.from("patent_registration").insert({
               name: formData.name || null,
               email: finalEmail,
               phone_no: formData.phone_no || null,
@@ -121,9 +136,20 @@ export default function PatentRegistrationHero({
               amount: amount,
               payment_id: response.razorpay_payment_id,
               payment_state: "paid",
-            });
+            }).select().single();
 
             if (dbError) console.error("Supabase Error:", dbError);
+
+            // NEW: Also track in global payments table
+            await supabase.from('payments').insert([{
+              email: finalEmail,
+              amount: amount,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_order_id: response.razorpay_order_id || orderId,
+              status: 'paid',
+              service_name: 'Patent Registration',
+              registration_id: regData?.id
+            }]);
 
             // WhatsApp Message
             const whatsappMsg = `🔔 *New Patent Registration*\n\n👤 *Name:* ${formData.name}\n📞 *Phone:* ${formData.phone_no}\n📑 *Type:* ${selectedPackage.label}\n🔬 *Invention:* ${formData.invention}\n💰 *Payment ID:* ${response.razorpay_payment_id}\n\nI have successfully completed the payment. Please proceed with my patent application.`;
@@ -219,7 +245,7 @@ export default function PatentRegistrationHero({
                     <label className="block text-xs text-[#6F6B63] mb-1">Phone Number *</label>
                     <input type="tel" name="phone_no" value={formData.phone_no} onChange={handleInputChange} required maxLength={10} placeholder="10-digit mobile number" className="w-full border border-[#E5E2DA] rounded-lg px-4 py-3 text-sm text-[#2F2E2B] focus:ring-1 focus:ring-[#C15F3C] bg-white outline-none" />
                   </div>
-                  <button onClick={() => setStep(2)} className="w-full bg-[#C15F3C] text-white font-semibold py-3 rounded-lg text-sm hover:bg-[#A94E30] transition shadow-sm mt-2 flex items-center justify-center gap-2">
+                  <button onClick={handleStep1Next} className="w-full bg-[#C15F3C] text-white font-semibold py-3 rounded-lg text-sm hover:bg-[#A94E30] transition shadow-sm mt-2 flex items-center justify-center gap-2">
                     Next Step &rarr;
                   </button>
                 </motion.div>
@@ -277,6 +303,8 @@ export default function PatentRegistrationHero({
           </div>
         </motion.div>
       </div>
+
+      <AuthGateModal isOpen={showAuthGate} onClose={() => setShowAuthGate(false)} onSuccess={handleAuthSuccess} prefillName={formData.name || ''} prefillPhone={formData.phone_no || ''} />
 
       <AnimatePresence>
         {showSuccessModal && (

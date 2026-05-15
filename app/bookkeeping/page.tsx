@@ -1,372 +1,277 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { Search, Plus } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Check, Shield, Clock } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import PopularSearches from "../components/PopularSearches";
 import DynamicPricingSection from "../components/DynamicPricingSection";
 import FAQAccordion from "../components/Faq";
-
-// Assets used (same as CA page, as requested)
-const ASSETS = {
- logo: "/logo2.png",
- heroBg: "/images/hero.png",
- whatsapp: "/images/whatsapp.png",
- hrPeople: "/images/hr-payroll.png",
-};
-
-// Detect click outside
-function useOnClickOutside<T extends HTMLElement = HTMLElement>(
- ref: React.RefObject<T | null>,
- handler: () => void
-) {
- useEffect(() => {
- const listener = (event: MouseEvent | TouchEvent) => {
- const el = ref?.current;
- if (!el || el.contains(event.target as Node)) return;
- handler();
- };
- document.addEventListener("mousedown", listener);
- document.addEventListener("touchstart", listener);
- return () => {
- document.removeEventListener("mousedown", listener);
- document.removeEventListener("touchstart", listener);
- };
- }, [handler, ref]);
-}
-
-// ------------------- MAIN PAGE -------------------
+import { supabase } from "@/lib/supabase";
+import ServiceModal from "../components/ServiceModal";
 
 export default function BookkeepingPage(): React.ReactElement {
- const [gstin, setGstin] = useState("");
- const [faqOpen, setFaqOpen] = useState<number | null>(null);
+  const [gstin, setGstin] = useState("");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [showModal, setShowModal] = useState(false);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
 
- // FAQ
- const faqQuestions = [
- "How is a Fractional Accountant different from a full-time hire?",
- "Is LEDGERS HR platform included?",
- "Can I add CA oversight or advisory later?",
- "Will my data remain secure?",
- ];
+  // Auto-fill user data if logged in
+  useEffect(() => {
+    const fetchUser = async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (user) {
+        setIsLoggedIn(true);
+        setEmail(user.email || "");
+        setName(user.user_metadata?.full_name || "");
+        
+        // Fetch phone from profile if available
+        const { data: profile } = await supabase
+          .from('profiles')
+          .select('phone, name')
+          .eq('id', user.id)
+          .single();
+          
+        if (profile) {
+          if (profile.phone) setPhone(profile.phone);
+          if (profile.name) setName(profile.name);
+        }
+      }
+    };
+    fetchUser();
+  }, []);
 
- const faqAnswers: Record<number, string> = {
- 0: "A Fractional Accountant gives you expert accounting support without the cost of a full-time hire. You get dedicated bookkeeping, reconciliations, and compliance handled each month under a structured process.",
- 1: "LEDGERS HR is not part of the standard plan, but it can be added separately depending on your business needs.",
- 2: "Yes. You can add Chartered Accountant oversight, tax advisory, payroll, or additional compliance services at any time.",
- 3: "Yes. All your financial data is stored securely within LEDGERS, with encrypted access and controlled permissions.",
- };
+  const validateGST = (gst: string) => {
+    const gstRegex = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[A-Z0-9]{1}Z[A-Z0-9]{1}$/;
+    return gstRegex.test(gst.toUpperCase());
+  };
 
- return (
- <div className="min-h-screen bg-[#F4F3EE] text-gray-800 font-sans antialiased">
- {/* Imported Navbar */}
- <Navbar />
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email || !name || !phone) {
+      alert("Please fill in all required fields.");
+      return;
+    }
 
- {/* Breadcrumb */}
- <div className="bg-[#F4F3EE] py-3 border-b border-gray-200">
- <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-sm text-gray-500">
- Home / Services /{" "}
- <span className="text-[#C15F3C] font-medium">Bookkeeping</span>
- </div>
- </div>
+    if (gstin) {
+      if (gstin.length !== 15) {
+        alert("GSTIN must be exactly 15 characters long.");
+        return;
+      }
+      if (!validateGST(gstin)) {
+        alert("Invalid GSTIN format. Example: 22AAAAA0000A1Z5");
+        return;
+      }
+    }
 
- {/* HERO */}
- <div className="py-3">
- <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
- <section
- className="relative rounded-2xl overflow-hidden shadow-lg"
- style={{ minHeight: 320 }}
- >
- {/* Background */}
- <div
- className="absolute inset-0 bg-center bg-no-repeat bg-cover"
- style={{ backgroundImage: `url(${ASSETS.heroBg})` }}
- >
- <div
- className="absolute inset-0"
- style={{
- background:
- "linear-gradient(90deg, rgba(2,6,23,0.85) 0%, rgba(2,6,23,0.55) 50%, rgba(0,0,0,0.12) 100%)",
- }}
- />
- </div>
+    // Now we JUST show the modal. Insertion happens after payment.
+    setShowModal(true);
+  };
 
- {/* HERO CONTENT */}
- <div className="relative z-10">
- <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row items-center gap-8">
- {/* Left */}
- <div className="flex-1 max-w-2xl">
- <div className="bg-[rgba(255,255,255,0.03)] border border-[rgba(255,255,255,0.06)] rounded-2xl p-8 md:p-10 backdrop-blur-sm">
- {/* Badge */}
- <div className="inline-flex items-center gap-1.5 bg-[#C15F3C]/20 border border-[#C15F3C]/30 rounded-full px-3 py-1 mb-4">
- <div className="w-1.5 h-1.5 bg-[#C15F3C] rounded-full" />
- <span className="text-xs font-medium text-white">ACCOUNTING SERVICES</span>
- </div>
+  const handlePaymentSuccess = async (response: any, paidAmount: number) => {
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      
+      const insertData: any = {
+        name,
+        email,
+        phone_no: phone,
+        gstin: gstin.toUpperCase(),
+        payment_state: "paid",
+        payment_id: response.razorpay_payment_id,
+        amount: paidAmount, // The modal passes the amount in Rupees
+      };
 
- <h1 className="text-white text-3xl md:text-[34px] font-semibold leading-tight mb-3">
- DoStartup Accountant
- </h1>
- <p className="text-slate-200 text-sm md:text-base mb-6 max-w-prose">
- A dedicated accountant to keep your books accurate,
- reconcile accounts, and handle statutory filings—GST,
- Income Tax, and ROC—without hiring full-time staff.
- </p>
+      if (user) insertData.user_id = user.id;
 
- {/* Form */}
- <form
- onSubmit={(e) => e.preventDefault()}
- className="flex flex-col sm:flex-row gap-4"
- >
- <input
- placeholder="ENTER GSTIN"
- aria-label="Enter GSTIN"
- value={gstin}
- onChange={(e) => setGstin(e.target.value)}
- className="w-full sm:w-[360px] bg-transparent border border-[rgba(255,255,255,0.12)] rounded-md px-4 py-3 text-white placeholder:text-slate-300 outline-none focus:ring-1 focus:ring-[#C15F3C]"
- />
- <button className="px-6 py-3 bg-gradient-to-r from-[#C15F3C] to-[#A74A2F] text-white rounded-md font-medium hover:from-[#A74A2F] hover:to-[#8F3F27] transition-all shadow-md hover:shadow-lg">
- Request Demo
- </button>
- </form>
+      const { data, error } = await supabase
+        .from("bookkeeping")
+        .insert(insertData)
+        .select()
+        .single();
 
- {/* Trust Badges */}
- <div className="flex items-center gap-3 mt-6">
- <div className="flex -space-x-1.5">
- {[1, 2, 3].map((i) => (
- <div key={i} className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gradient-to-r from-[#C15F3C] to-[#A74A2F] border-2 border-white shadow-sm" />
- ))}
- </div>
- <span className="text-xs text-gray-300">Trusted by 10,000+ businesses</span>
- </div>
- </div>
- </div>
+      if (error) {
+        console.error("Final insertion error:", error.message);
+      }
+      return data?.id;
+    } catch (err: any) {
+      console.error("Late insertion error:", err.message);
+    }
+  };
 
- {/* Right Image */}
- <div className="w-full md:w-96 flex justify-end">
- <div
- className="relative"
- style={{ width: 420, maxWidth: "100%" }}
- >
- <img
- src={ASSETS.hrPeople}
- alt="Accountant"
- className="pointer-events-none select-none rounded-lg shadow-md"
- />
- </div>
- </div>
- </div>
- </div>
+  const benefits = [
+    { title: "Dedicated Accountant", desc: "Expert support for your daily books" },
+    { title: "Statutory Compliance", desc: "Timely GST, IT, and ROC filings" },
+    { title: "Automated Reconciliations", desc: "Seamless bank feed integration" },
+    { title: "Audit Ready Reports", desc: "Balance sheet & P&L on demand" },
+  ];
 
- <div
- className="absolute inset-0 pointer-events-none"
- style={{
- borderRadius: "1rem",
- background:
- "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.06) 100%)",
- }}
- />
- </section>
+  return (
+    <div className="min-h-screen bg-[#F4F3EE]">
+      <Navbar />
 
- {/* 3 Card Section */}
- <section className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
- <div className="bg-white p-8 rounded-xl border border-gray-200 shadow-lg hover:border-[#C15F3C]/30 transition-colors">
- <h3 className="font-bold text-[#C15F3C] mb-2">
- Dedicated support, flexible cost
- </h3>
- <p className="text-sm text-slate-600">
- Experienced accountant managing bookkeeping, reconciliations,
- and monthly close—at a fraction of a full-time salary.
- </p>
- </div>
+      {/* Breadcrumb */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-left">
+        <nav className="text-sm text-[#6F6B63]">
+          <span className="hover:text-[#C15F3C] cursor-pointer" onClick={() => window.location.href='/'}>Home</span> / 
+          <span className="hover:text-[#C15F3C] cursor-pointer ml-1">Services</span> / 
+          <span className="text-[#C15F3C] font-medium ml-1">Bookkeeping</span>
+        </nav>
+      </div>
 
- <div className="bg-white p-8 rounded-xl border border-gray-200 shadow-lg hover:border-[#C15F3C]/30 transition-colors">
- <h3 className="font-bold text-[#C15F3C] mb-2">
- Accurate & timely compliance
- </h3>
- <p className="text-sm text-slate-600">
- End-to-end GST, Income Tax, and ROC filings with due-date
- tracking and review workflows.
- </p>
- </div>
+      {/* HERO SECTION */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-16 text-left">
+        <div className="flex flex-col lg:flex-row gap-12 items-start">
+          
+          {/* LEFT: Content */}
+          <div className="flex-1 space-y-8">
+            <div className="inline-flex items-center gap-2 bg-white border border-[#E5E2DA] rounded-full px-4 py-1.5 shadow-sm">
+              <div className="w-2 h-2 bg-[#C15F3C] rounded-full" />
+              <span className="text-xs font-medium text-[#C15F3C] uppercase tracking-wider">Accounting Services</span>
+            </div>
+            
+            <h1 className="text-4xl md:text-5xl font-bold text-[#2F2E2B] leading-tight">
+              Professional <span className="text-[#C15F3C]">Bookkeeping</span> & <br /> Statutory Compliance
+            </h1>
+            
+            <p className="text-lg text-[#6F6B63] max-w-2xl">
+              A dedicated accountant to keep your books accurate, reconcile accounts, 
+              and handle statutory filings—GST, Income Tax, and ROC—without the cost of full-time staff.
+            </p>
 
- <div className="bg-white p-8 rounded-xl border border-gray-200 shadow-lg hover:border-[#C15F3C]/30 transition-colors">
- <h3 className="font-bold text-[#C15F3C] mb-2">
- Powered by LEDGERS
- </h3>
- <p className="text-sm text-slate-600">
- Automated bank feeds, reconciliations, e-invoice/e-way bill,
- document vault, and audit-ready reports.
- </p>
- </div>
- </section>
- </div>
- </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+              {benefits.map((benefit, i) => (
+                <div key={i} className="flex gap-4 p-4 bg-white/50 rounded-2xl border border-white transition-all hover:bg-white hover:shadow-sm">
+                  <div className="w-10 h-10 bg-[#C15F3C]/10 rounded-xl flex items-center justify-center flex-shrink-0">
+                    <Check className="w-5 h-5 text-[#C15F3C]" />
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-[#2F2E2B] text-sm">{benefit.title}</h3>
+                    <p className="text-xs text-[#6F6B63] mt-0.5">{benefit.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
 
- {/* MAIN CONTENT */}
- <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-8 bg-[#F4F3EE]">
- {/* SERVICES OFFERED */}
- <section className="bg-white rounded-lg shadow-lg border border-gray-200 p-6">
- <h3 className="text-xl font-bold text-center text-[#0B2545]">
- Services Offered
- </h3>
- <p className="text-gray-600 mt-3 text-center text-sm">
- We provide comprehensive accounting support tailored to meet the
- day-to-day financial needs of your business.
- </p>
+            <div className="flex items-center gap-8 pt-6">
+              <div className="flex items-center gap-2">
+                <Shield className="w-5 h-5 text-green-600" />
+                <span className="text-xs font-medium text-[#6F6B63]">100% Secure Data</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Clock className="w-5 h-5 text-blue-600" />
+                <span className="text-xs font-medium text-[#6F6B63]">24/7 Portal Access</span>
+              </div>
+            </div>
+          </div>
 
- <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6 text-sm text-[#4B5565]">
- {/* LEDGERS Access */}
- <div className="p-4 rounded-lg border border-gray-200 hover:border-[#C15F3C]/30 transition-colors">
- <h4 className="font-bold text-[#C15F3C]">Access to LEDGERS</h4>
- <p className="mt-2">
- Record and review transactions in real time—clean books, clear
- audit trail, single workspace.
- </p>
- </div>
+          {/* RIGHT: Form Card */}
+          <div className="w-full lg:w-[420px] sticky top-24">
+            <div className="bg-white rounded-3xl shadow-xl border border-[#E5E2DA] p-8">
+              <h3 className="text-xl font-bold text-[#2F2E2B] mb-2">Get Started Now</h3>
+              <p className="text-sm text-[#6F6B63] mb-6">Enter your details for a custom bookkeeping plan.</p>
 
- {/* GST */}
- <div className="p-4 rounded-lg border border-gray-200 hover:border-[#C15F3C]/30 transition-colors">
- <h4 className="font-bold text-[#C15F3C]">GST Return Filing</h4>
- <p className="mt-2">
- Monthly/Quarterly GSTR-1, GSTR-3B and other filings prepared,
- reconciled, and filed on schedule.
- </p>
- </div>
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div className="space-y-1.5">
+                  <label className="text-[10px] font-bold text-[#B1ADA1] uppercase ml-1">Full Name</label>
+                  <input
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className="w-full border border-[#E5E2DA] rounded-xl px-4 py-3 text-sm text-[#2F2E2B] focus:ring-1 focus:ring-[#C15F3C] outline-none transition-all bg-white font-bold"
+                    placeholder="e.g. John Doe"
+                  />
+                </div>
 
- {/* Financial Statements */}
- <div className="p-4 rounded-lg border border-gray-200 hover:border-[#C15F3C]/30 transition-colors">
- <h4 className="font-bold text-[#C15F3C]">
- Preparation of Financial Statements
- </h4>
- <p className="mt-2">
- Balance Sheet, P&L, Trial Balance as per accounting standards.
- </p>
- </div>
+                <div className="space-y-1.5">
+                  <label className="text-[10px] font-bold text-[#B1ADA1] uppercase ml-1">Phone Number</label>
+                  <input
+                    required
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value.replace(/[^0-9+]/g, ""))}
+                    className="w-full border border-[#E5E2DA] rounded-xl px-4 py-3 text-sm text-[#2F2E2B] focus:ring-1 focus:ring-[#C15F3C] outline-none transition-all bg-white font-bold"
+                    placeholder="+91 00000 00000"
+                  />
+                </div>
 
- {/* Income Tax */}
- <div className="p-4 rounded-lg border border-gray-200 hover:border-[#C15F3C]/30 transition-colors">
- <h4 className="font-bold text-[#C15F3C]">Income Tax Return Filing</h4>
- <p className="mt-2">
- Business/individual ITRs prepared with correct income,
- deductions, disclosures—legally optimized.
- </p>
- </div>
+                {!isLoggedIn && (
+                  <div className="space-y-1.5">
+                    <label className="text-[10px] font-bold text-[#B1ADA1] uppercase ml-1">Email Address</label>
+                    <input
+                      required
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="w-full border border-[#E5E2DA] rounded-xl px-4 py-3 text-sm text-[#2F2E2B] focus:ring-1 focus:ring-[#C15F3C] outline-none transition-all bg-white font-bold"
+                      placeholder="john@example.com"
+                    />
+                  </div>
+                )}
 
- {/* ROC */}
- <div className="p-4 rounded-lg border border-gray-200 hover:border-[#C15F3C]/30 transition-colors">
- <h4 className="font-bold text-[#C15F3C]">ROC Compliance</h4>
- <p className="mt-2">
- DIN e-KYC, AOC-4, MGT-7 and other Companies Act filings handled
- end-to-end.
- </p>
- </div>
+                <div className="space-y-1.5">
+                  <label className="text-[10px] font-bold text-[#B1ADA1] uppercase ml-1">GSTIN (Official Format)</label>
+                  <input
+                    value={gstin}
+                    maxLength={15}
+                    onChange={(e) => setGstin(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ""))}
+                    className="w-full border border-[#E5E2DA] rounded-xl px-4 py-3 text-sm text-[#2F2E2B] focus:ring-1 focus:ring-[#C15F3C] outline-none transition-all bg-white font-mono uppercase font-bold"
+                    placeholder="22AAAAA0000A1Z5"
+                  />
+                  <p className="text-[9px] text-[#B1ADA1] ml-1 mt-0.5 italic">Example: 22AAAAA0000A1Z5</p>
+                </div>
 
- {/* CA Assistance */}
- <div className="p-4 rounded-lg border border-gray-200 hover:border-[#C15F3C]/30 transition-colors">
- <h4 className="font-bold text-[#C15F3C]">CA Assistance</h4>
- <p className="mt-2">
- 4 consultations/year with Chartered Accountants for taxation and
- compliance clarity.
- </p>
- </div>
- </div>
- </section>
+                <button
+                  disabled={loading}
+                  className="w-full bg-[#C15F3C] text-white font-bold py-4 rounded-xl shadow-lg hover:bg-[#A94E30] transition-all transform active:scale-[0.98] mt-4 flex items-center justify-center gap-2 disabled:opacity-70"
+                >
+                  {loading ? (
+                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                  ) : (
+                    "Request Setup"
+                  )}
+                </button>
+              </form>
 
- {/* HOW IT WORKS */}
- <section className="bg-white rounded-lg shadow-lg border border-gray-200 p-6">
- <h3 className="text-xl font-bold text-center text-[#0B2545]">How It Works</h3>
- <p className="text-gray-600 mt-3 text-center text-sm">
- A guided onboarding process with consistent monthly accounting and
- reporting.
- </p>
+              <div className="mt-6 pt-6 border-t border-[#F4F3EE] flex items-center justify-between">
+                <div className="flex -space-x-2">
+                  {[1, 2, 3].map(i => (
+                    <div key={i} className="w-7 h-7 rounded-full border-2 border-white bg-[#F4F3EE]" />
+                  ))}
+                </div>
+                <p className="text-[10px] text-[#B1ADA1] font-medium">Joined by 10k+ entrepreneurs</p>
+              </div>
+            </div>
+          </div>
 
- <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
- <div className="p-4 hover:border-[#C15F3C]/30 transition-colors">
- <div className="mx-auto w-12 h-12 rounded-full border-2 border-[#C15F3C] flex items-center justify-center text-[#C15F3C] font-bold">
- 1
- </div>
- <h4 className="font-bold mt-4 text-[#C15F3C]">Assign your accountant</h4>
- <p className="text-sm mt-2 text-gray-600">
- A dedicated accountant familiar with your business and industry
- is assigned.
- </p>
- </div>
- <div className="p-4 hover:border-[#C15F3C]/30 transition-colors">
- <div className="mx-auto w-12 h-12 rounded-full border-2 border-[#C15F3C] flex items-center justify-center text-[#C15F3C] font-bold">
- 2
- </div>
- <h4 className="font-bold mt-4 text-[#C15F3C]">System Setup</h4>
- <p className="text-sm mt-2 text-gray-600">
- Connect bank feeds, import masters & opening balances, map
- ledgers and configure LEDGERS.
- </p>
- </div>
- <div className="p-4 hover:border-[#C15F3C]/30 transition-colors">
- <div className="mx-auto w-12 h-12 rounded-full border-2 border-[#C15F3C] flex items-center justify-center text-[#C15F3C] font-bold">
- 3
- </div>
- <h4 className="font-bold mt-4 text-[#C15F3C]">Monthly close & compliance</h4>
- <p className="text-sm mt-2 text-gray-600">
- Reconciliations, MIS reporting and timely GST, Income Tax and
- ROC filings.
- </p>
- </div>
- </div>
- </section>
+        </div>
+      </div>
 
- {/* WHY INDIAFILINGS */}
- <section className="bg-white rounded-lg shadow-lg border border-gray-200 p-6">
- <h3 className="text-xl font-bold mb-6 text-[#0B2545]">
- Why DoStartup for Fractional Accountant
- </h3>
+      {/* PRICING & FAQ */}
+      <div className="bg-white">
+        <DynamicPricingSection category="bookkeeping" />
+      </div>
 
- <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
- <div className="p-4 rounded-lg border border-gray-200 hover:border-[#C15F3C]/30 transition-colors bg-white">
- <h4 className="font-bold text-[#C15F3C] text-sm italic">Affordable Expertise</h4>
- <p className="mt-2 text-[13px] text-gray-600">
- Skilled accountants without full-time hiring costs.
- </p>
- </div>
+      <FAQAccordion category="bookkeeping" />
 
- <div className="p-4 rounded-lg border border-gray-200 hover:border-[#C15F3C]/30 transition-colors bg-white">
- <h4 className="font-bold text-[#C15F3C] text-sm italic">Zero Surprises</h4>
- <p className="mt-2 text-[13px] text-gray-600">
- Transparent reporting and proactive due-date alerts.
- </p>
- </div>
+      <Footer />
 
- <div className="p-4 rounded-lg border border-gray-200 hover:border-[#C15F3C]/30 transition-colors bg-white">
- <h4 className="font-bold text-[#C15F3C] text-sm italic">Scalable Service</h4>
- <p className="mt-2 text-[13px] text-gray-600">
- Start with bookkeeping; add filings or advisory anytime.
- </p>
- </div>
-
- <div className="p-4 rounded-lg border border-gray-200 hover:border-[#C15F3C]/30 transition-colors bg-white">
- <h4 className="font-bold text-[#C15F3C] text-sm italic">Software + Service</h4>
- <p className="mt-2 text-[13px] text-gray-600">
- LEDGERS platform bundled with experts who run it.
- </p>
- </div>
- </div>
- </section>
- </main>
-
- <div className="bg-[#F4F3EE] py-4">
-    <DynamicPricingSection category="bookkeeping" />
- </div>
-
- <FAQAccordion category="bookkeeping" />
-
- <Footer />
-
- {/* WhatsApp CTA */}
- <div className="fixed bottom-6 right-6 z-50">
- <button className="flex items-center gap-3 bg-gradient-to-r from-[#C15F3C] to-[#A74A2F] text-white px-4 py-3 rounded-full shadow-lg hover:from-[#A74A2F] hover:to-[#8F3F27] transition-all hover:scale-105">
- <img src={ASSETS.whatsapp} className="w-5 h-5" />
- <span className="hidden sm:inline font-medium text-sm">Live Chat with Experts</span>
- </button>
- </div>
- </div>
- );
+      {/* MODAL */}
+      <ServiceModal
+        isOpen={showModal}
+        onClose={() => setShowModal(false)}
+        registrationId="new-bookkeeping"
+        packageName="Standard Bookkeeping"
+        serviceName="Bookkeeping Service"
+        tableName="bookkeeping"
+        skipDocuments={true}
+        prefillName={name}
+        prefillEmail={email}
+        prefillPhone={phone}
+        onPaymentSuccess={handlePaymentSuccess}
+      />
+    </div>
+  );
 }

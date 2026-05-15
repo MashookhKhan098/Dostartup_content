@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { supabase } from "@/lib/supabase";
 import Script from "next/script";
 import { CheckCircle2, MessageCircle, ExternalLink, X, UploadCloud, FileText } from "lucide-react";
+import AuthGateModal from "@/app/components/AuthGateModal";
 
 const FALLBACK_PACKAGES = [
   { label: "Basic Notice Review – ₹999", amount: 999 },
@@ -35,6 +36,7 @@ export default function IncomeTaxNoticeHero({
   const [whatsappUrl, setWhatsappUrl] = useState("");
   const [countdown, setCountdown] = useState(0);
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [showAuthGate, setShowAuthGate] = useState(false);
   const [userId, setUserId] = useState<string | null>(null);
   const [pricingPackages] = useState(FALLBACK_PACKAGES);
   
@@ -189,12 +191,21 @@ export default function IncomeTaxNoticeHero({
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleAuthSuccess = (user: any) => {
+    setIsLoggedIn(true)
+    setFormData((prev: any) => ({ ...prev, email: user.email || prev.email }))
+    setShowAuthGate(false)
+    setStep(2)
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (step === 1) {
       if (!formData.name || !formData.phone || (!isLoggedIn && !formData.email)) {
         alert("Please fill all required fields."); return;
       }
+      const { data: { user: currentUser } } = await supabase.auth.getUser()
+      if (!currentUser) { setShowAuthGate(true); return }
       setStep(2);
     }
   };
@@ -351,6 +362,8 @@ export default function IncomeTaxNoticeHero({
           </div>
         </div>
       </div>
+
+            <AuthGateModal isOpen={showAuthGate} onClose={() => setShowAuthGate(false)} onSuccess={handleAuthSuccess} prefillName={formData.name || ''} prefillPhone={formData.phone || ''} />
 
       {/* SUCCESS MODAL */}
       <AnimatePresence>

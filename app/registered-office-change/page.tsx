@@ -78,186 +78,36 @@ const POPULAR_SEARCHES = [
   "EPFO Unified Portal",
 ];
 
+import RegisteredOfficeChangeHero from "../components/Registration/RegisteredOfficeChangeHero";
+
 export default function RegisteredOfficeChange() {
   return (
     <div className="min-h-screen bg-[#F4F3EE] font-sans text-gray-800">
       <Navbar />
 
-      {/* Breadcrumb */}
-      <div className="bg-[#F4F3EE] py-5">
-        <div className="max-w-[1180px] mx-auto px-6 text-sm text-gray-500">
-          Home / MCA Services /{" "}
-          <span className="text-amber-700 font-medium">
-            Registered Office Change
-          </span>
-        </div>
-      </div>
+      <RegisteredOfficeChangeHero 
+        heading="Registered"
+        headingHighlight="Office Change"
+        description="Change your company's registered office address with complete MCA compliance. We handle all documentation and filings for a seamless process."
+        features={[
+          { text: "Fast & Compliant Process" },
+          { text: "Expert MCA Guidance" },
+          { text: "Complete Documentation Support" },
+          { text: "Government Filing Included" }
+        ]}
+      />
 
-      {/* Main Content */}
-      <main className="max-w-[1180px] mx-auto px-6 py-3">
-        {/* Hero Section */}
-        <section className="bg-[#F4F3EE] rounded-lg shadow-sm overflow-hidden mb-8">
-          <div className="flex flex-col lg:flex-row">
-            {/* Left Content */}
-            <div className="lg:w-1/2 p-8 lg:p-10">
-              <div className="inline-flex items-center gap-1.5 bg-amber-50 border border-amber-200 rounded-full px-3 py-1 mb-4">
-                <div className="w-1.5 h-1.5 bg-amber-600 rounded-full" />
-                <span className="text-xs font-medium text-amber-700">
-                  REGISTERED OFFICE CHANGE
-                </span>
-              </div>
-
-              <h1 className="text-4xl lg:text-5xl font-bold text-slate-900 mb-4 leading-tight">
-                Change Registered{" "}
-                <span className="text-amber-600 underline decoration-4 decoration-amber-300">
-                  Office
-                </span>
-              </h1>
-              <p className="text-gray-600 mb-6 max-w-xl">
-                Change your company's registered office address with complete
-                MCA compliance. We handle all documentation and filings for a
-                seamless process.
-              </p>
-
-              <div className="space-y-4">
-                <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center flex-shrink-0 mt-1">
-                    <CheckCircle className="w-4 h-4 text-amber-600" />
-                  </div>
-                  <div>
-                    <div className="font-semibold text-slate-900">
-                      Fast & Compliant Process
-                    </div>
-                    <div className="text-sm text-gray-600">
-                      End-to-end filings with ROC included
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center flex-shrink-0 mt-1">
-                    <CheckCircle className="w-4 h-4 text-amber-600" />
-                  </div>
-                  <div>
-                    <div className="font-semibold text-slate-900">
-                      Expert MCA Guidance
-                    </div>
-                    <div className="text-sm text-gray-600">
-                      Get help from our compliance experts
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center flex-shrink-0 mt-1">
-                    <CheckCircle className="w-4 h-4 text-amber-600" />
-                  </div>
-                  <div>
-                    <div className="font-semibold text-slate-900">
-                      Complete Documentation Support
-                    </div>
-                    <div className="text-sm text-gray-600">
-                      Templates & certified copies assistance
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center flex-shrink-0 mt-1">
-                    <CheckCircle className="w-4 h-4 text-amber-600" />
-                  </div>
-                  <div>
-                    <div className="font-semibold text-slate-900">
-                      Government Filing Included
-                    </div>
-                    <div className="text-sm text-gray-600">
-                      ROC filings handled by us
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Form Card */}
-            <div className="lg:w-1/2 p-8 lg:p-10 bg-[#F4F3EE]">
-              <div className="bg-white rounded-xl shadow-lg border border-gray-200 p-6">
-                <div
-                  className="h-1.5 w-full rounded-t-xl mb-4"
-                  style={{
-                    background: "linear-gradient(90deg, #b45309, #d97706)",
-                  }}
-                />
-
-                <div className="space-y-4 mt-3">
-                  <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-2">
-                      Company PAN
-                    </label>
-                    <input
-                      type="text"
-                      className="w-full px-4 py-2 border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-amber-600"
-                      placeholder="Enter PAN"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-2">
-                      Company Name
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="Filled Automatically"
-                      className="w-full px-4 py-2 border border-gray-200 rounded bg-[#F4F3EE] text-gray-600"
-                    />
-                    <p className="text-xs text-gray-400 mt-1">
-                      This field will auto-populate after entering company
-                      details above.
-                    </p>
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-2">
-                      Current Registered Office Address
-                    </label>
-                    <textarea
-                      rows={3}
-                      className="w-full px-4 py-2 border border-gray-200 rounded resize-none bg-[#F4F3EE] text-gray-600"
-                      placeholder="Filled Automatically"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-2">
-                      New Registered Office Address
-                    </label>
-                    <input
-                      type="text"
-                      className="w-full px-4 py-2 border border-gray-200 rounded focus:outline-none focus:ring-1 focus:ring-amber-600"
-                      placeholder="Enter new registered office address"
-                    />
-                  </div>
-
-                  <div className="flex justify-end">
-                    <button className="px-6 py-2 rounded bg-gradient-to-r from-amber-700 to-amber-800 text-white font-semibold shadow hover:from-amber-800 hover:to-amber-900 transition-all">
-                      Apply Now
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Main content with left column & right sidebar */}
+      {/* Main content with left column & right sidebar */}
+      <main className="max-w-[1180px] mx-auto px-6 py-12">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* content column (span 2 on large) */}
           <div className="lg:col-span-2 space-y-6">
             {/* Article */}
-            <div className="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
+            <div className="bg-white rounded-lg shadow-sm p-8 border border-gray-200">
               <h2 className="text-2xl font-bold mb-3 text-slate-900">
                 Company Registered Office Change
               </h2>
-              <p className="text-gray-600 mb-4 leading-relaxed">
+              <p className="text-gray-600 mb-4 leading-relaxed font-medium">
                 A company's registered office is its official address, listed
                 with the Registrar of Companies (ROC), where all formal
                 communications are received. It's a legal requirement for
@@ -270,7 +120,7 @@ export default function RegisteredOfficeChange() {
               <h3 className="text-xl font-semibold mt-4 mb-2 text-slate-900">
                 Key Reasons for Changing a Company's Registered Office Address
               </h3>
-              <ul className="list-disc pl-5 space-y-2 text-gray-600 mb-4">
+              <ul className="list-disc pl-5 space-y-2 text-gray-600 mb-4 font-medium">
                 <li>
                   Better Location: Moving closer to customers or suppliers.
                 </li>
@@ -287,7 +137,7 @@ export default function RegisteredOfficeChange() {
               <h3 className="text-xl font-semibold mt-4 mb-2 text-slate-900">
                 Four Key Scenarios - Change of Registered Office
               </h3>
-              <p className="text-gray-600 mb-4 leading-relaxed">
+              <p className="text-gray-600 mb-4 leading-relaxed font-medium">
                 The company address change can occur within the same city,
                 across cities, or even in a different state or region,
                 depending on the company's needs and strategic decisions.
@@ -297,13 +147,13 @@ export default function RegisteredOfficeChange() {
                 Company Registered Office Change Within Local Limits of City,
                 Town, or Village
               </h3>
-              <p className="text-gray-600 mb-4 leading-relaxed">
+              <p className="text-gray-600 mb-4 leading-relaxed font-medium">
                 When a company decides for a change within the same city,
                 specific steps must be followed to ensure compliance with the
                 Companies Act and ROC guidelines.
               </p>
 
-              <ul className="space-y-2 ml-4 text-gray-600 mb-4 list-disc">
+              <ul className="space-y-2 ml-4 text-gray-600 mb-4 list-disc font-medium">
                 <li>
                   <strong>Board of Directors Meeting:</strong> Convene a
                   meeting and pass a board resolution to approve the shift.
@@ -324,7 +174,7 @@ export default function RegisteredOfficeChange() {
                 Registered Office Change From One City to Another Within the
                 Same ROC Jurisdiction
               </h3>
-              <p className="text-gray-600 mb-4 leading-relaxed">
+              <p className="text-gray-600 mb-4 leading-relaxed font-medium">
                 This involves passing resolutions, holding general meetings
                 (if required), and filing appropriate forms like MGT-14 and
                 INC-22 as applicable.
@@ -334,7 +184,7 @@ export default function RegisteredOfficeChange() {
                 Registered Office Change From One ROC Jurisdiction to Another
                 Within the Same State
               </h3>
-              <p className="text-gray-600 mb-4 leading-relaxed">
+              <p className="text-gray-600 mb-4 leading-relaxed font-medium">
                 Shifting the registered office from one ROC jurisdiction to
                 another within the same state requires a slightly more
                 detailed procedure including affidavits, public notices, and
@@ -344,7 +194,7 @@ export default function RegisteredOfficeChange() {
               <h3 className="text-lg font-semibold mt-4 mb-2 text-slate-900">
                 Change of Registered Office from One State to Another State
               </h3>
-              <p className="text-gray-600 mb-4 leading-relaxed">
+              <p className="text-gray-600 mb-4 leading-relaxed font-medium">
                 This is the most detailed and time-consuming, requiring board
                 resolutions, general meetings, creditor notices, newspaper
                 advertisements and approvals from the Regional Director and
@@ -356,7 +206,7 @@ export default function RegisteredOfficeChange() {
                   Why DoStartup for Registered Office Address Change
                   Compliance?
                 </h3>
-                <p className="text-gray-600 leading-relaxed">
+                <p className="text-gray-600 leading-relaxed font-medium">
                   DoStartup offers expert guidance and hands-on support
                   throughout the entire process, from board resolution
                   templates to ROC filings, ensuring a smooth and compliant
@@ -366,11 +216,11 @@ export default function RegisteredOfficeChange() {
             </div>
 
             {/* Documents / Steps section */}
-            <div className="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
+            <div className="bg-white rounded-lg shadow-sm p-8 border border-gray-200">
               <h3 className="text-2xl font-bold mb-4 text-slate-900">
                 Documents Required for Changing Registered Office
               </h3>
-              <ul className="space-y-3 text-gray-600">
+              <ul className="space-y-3 text-gray-600 font-medium">
                 <li className="flex gap-3 items-start">
                   <CheckCircle className="w-5 h-5 text-amber-600 mt-1 flex-shrink-0" />
                   <span>Certified true copies of board resolution</span>
@@ -393,11 +243,11 @@ export default function RegisteredOfficeChange() {
               <SidebarCart />
             </div>
 
-            <div className="bg-white rounded-lg shadow-sm p-5 border border-gray-200">
+            <div className="bg-white rounded-lg shadow-sm p-6 border border-gray-200">
               <h4 className="font-semibold mb-3 text-slate-900">
                 Related Guides
               </h4>
-              <ul className="text-sm space-y-2">
+              <ul className="text-sm space-y-3 font-medium">
                 <li>
                   <a className="text-amber-700 hover:text-amber-800 hover:underline cursor-pointer">
                     Registered Office of a Company
@@ -446,8 +296,12 @@ export default function RegisteredOfficeChange() {
           </aside>
         </div>
 
-        <DynamicPricingSection category="registered-office-change" />
-        <FAQAccordion category="registered-office-change" />
+        <div className="mt-12">
+          <DynamicPricingSection category="registered-office-change" />
+        </div>
+        <div className="mt-6">
+          <FAQAccordion category="registered-office-change" />
+        </div>
       </main>
 
       <PopularSearches />

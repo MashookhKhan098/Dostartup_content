@@ -5,6 +5,7 @@ import { handleWhatsAppSubmission, handleNeedHelpWhatsApp } from "@/lib/form-uti
 import { supabase } from "@/lib/supabase";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, MessageCircle, ExternalLink, X, Clock, Calendar } from "lucide-react";
+import AuthGateModal from "@/app/components/AuthGateModal";
 
 const COCKPIT_BASE = process.env.NEXT_PUBLIC_COCKPIT_URL;
 const COCKPIT_TOKEN = process.env.NEXT_PUBLIC_COCKPIT_API_KEY;
@@ -24,6 +25,11 @@ export default function StartBusinessPage({ defaultEntity = "Startup" }: { defau
   const [pricingPlans, setPricingPlans] = useState<PricingPlan[]>([]);
   const [selectedPlan, setSelectedPlan] = useState<PricingPlan | null>(null);
   const authChecked = useRef(false);
+
+  // Auth gate state
+  const [showAuthGate, setShowAuthGate] = useState(false)
+  const [pendingStep, setPendingStep] = useState<number | null>(null)
+
   const [formData, setFormData] = useState({
     state: "",
     name: "",
@@ -85,6 +91,16 @@ export default function StartBusinessPage({ defaultEntity = "Startup" }: { defau
       document.querySelector('[data-form-container]')?.scrollIntoView({ behavior: 'smooth' });
     }
   };
+
+  const handleAuthSuccess = (user: any) => {
+    setIsLoggedIn(true)
+    setFormData(prev => ({ ...prev, email: user.email || prev.email }))
+    setShowAuthGate(false)
+    if (pendingStep !== null) {
+      setStep(pendingStep)
+      setPendingStep(null)
+    }
+  }
 
   // Fetch pricing from Cockpit for the active entity
   useEffect(() => {
@@ -514,6 +530,13 @@ export default function StartBusinessPage({ defaultEntity = "Startup" }: { defau
         if (!formData.proposedName1) {
           alert("Proposed Name 1 is required");
           return;
+        }
+        // Require login before proceeding to payment review
+        const { data: { user: currentUser } } = await supabase.auth.getUser()
+        if (!currentUser) {
+          setPendingStep(3)
+          setShowAuthGate(true)
+          return
         }
         setStep(3);
       }
@@ -1069,6 +1092,14 @@ export default function StartBusinessPage({ defaultEntity = "Startup" }: { defau
         </div>
 
       </div>
+
+      <AuthGateModal
+        isOpen={showAuthGate}
+        onClose={() => setShowAuthGate(false)}
+        onSuccess={handleAuthSuccess}
+        prefillName={formData.name}
+        prefillPhone={formData.phone}
+      />
 
       {/* REGISTRATION SUMMARY MODAL (PRE-PAYMENT) */}
       <AnimatePresence>

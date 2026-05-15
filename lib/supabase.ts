@@ -12,8 +12,9 @@ export const supabase = createClient(supabaseUrl, supabaseKey, {
     persistSession: true,
     autoRefreshToken: true,
     detectSessionInUrl: true,
-    flowType: 'pkce',
-    // @ts-ignore - navigatorLockAcquireTimeout is supported in the underlying auth client but might not be in the types for this version
-    navigatorLockAcquireTimeout: 60000,
-  }
+    storage: typeof window !== 'undefined' ? window.localStorage : undefined,
+  },
+  global: {
+    headers: { 'x-application-name': 'dostartup' },
+  },
 })

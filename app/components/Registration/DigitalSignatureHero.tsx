@@ -4,6 +4,7 @@ import { handleNeedHelpWhatsApp } from "@/lib/form-utils";
 import { supabase } from "@/lib/supabase";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, MessageCircle, ExternalLink, X } from "lucide-react";
+import AuthGateModal from "@/app/components/AuthGateModal";
 
 export type Feature = { icon: string; text: string };
 
@@ -32,6 +33,7 @@ export default function DigitalSignatureHero({
   buttonText,
 }: DigitalSignatureHeroProps) {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [showAuthGate, setShowAuthGate] = useState(false);
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
   const [paymentSuccess, setPaymentSuccess] = useState(false);
@@ -163,15 +165,27 @@ export default function DigitalSignatureHero({
           // Save to Supabase
           try {
             const finalEmail = user?.email || formData.email || "noemail@dsc.com";
-            const { error: dbError } = await supabase.from("digital_signature").insert({
+            const { data: regData, error: dbError } = await supabase.from("digital_signature").insert({
               name: formData.name,
               email: finalEmail,
               phone_no: formData.phone,
               amount: amount,
               payment_id: response.razorpay_payment_id,
               payment_state: "paid",
-            });
+            }).select().single();
+
             if (dbError) console.error("DB insert error:", dbError);
+
+            // Also record in global payments table
+            await supabase.from('payments').insert([{
+              email: finalEmail,
+              amount: amount,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_order_id: response.razorpay_order_id || orderId,
+              status: 'paid',
+              service_name: 'Digital Signature Certificate',
+              registration_id: regData?.id
+            }]);
           } catch (dbErr) {
             console.error("Failed to insert Digital Signature record:", dbErr);
           }
@@ -216,7 +230,14 @@ export default function DigitalSignatureHero({
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleAuthSuccess = (user: any) => {
+    setIsLoggedIn(true)
+    setFormData((prev: any) => ({ ...prev, email: user.email || prev.email }))
+    setShowAuthGate(false)
+    setStep(2)
+  }
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.phone || (!isLoggedIn && !formData.email)) {
       alert("Please fill in all required fields");
@@ -233,6 +254,8 @@ export default function DigitalSignatureHero({
         return;
       }
     }
+    const { data: { user: currentUser } } = await supabase.auth.getUser()
+    if (!currentUser) { setShowAuthGate(true); return }
     setStep(2);
   };
 
@@ -506,6 +529,8 @@ export default function DigitalSignatureHero({
           </div>
         )}
       </AnimatePresence>
+
+            <AuthGateModal isOpen={showAuthGate} onClose={() => setShowAuthGate(false)} onSuccess={handleAuthSuccess} prefillName={formData.name || ''} prefillPhone={formData.phone || ''} />
 
       {/* SUCCESS MODAL */}
       <AnimatePresence>

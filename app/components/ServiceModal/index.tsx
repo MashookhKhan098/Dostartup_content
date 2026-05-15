@@ -15,6 +15,12 @@ interface ServiceModalProps {
   packageName: string
   serviceName?: string
   tableName?: string
+  skipDocuments?: boolean
+  prefillName?: string
+  prefillEmail?: string
+  prefillPhone?: string
+  onSuccess?: (data: any) => void
+  onPaymentSuccess?: (paymentResponse: any, amount: number) => Promise<string | void>
 }
 
 // ─── Constants ───────────────────────────────────────────────────────────────
@@ -35,19 +41,26 @@ const PACKAGE_PRICES: Record<string, number> = {
 
 declare global { interface Window { Razorpay: any } }
 
-// ─── Main Component ───────────────────────────────────────────────────────────
-export default function ServiceModal({ isOpen, onClose, registrationId, packageName, serviceName = 'Service', tableName }: ServiceModalProps) {
+export default function ServiceModal({
+  isOpen, onClose, registrationId, packageName, serviceName = 'Service', tableName, skipDocuments = false,
+  prefillName = '', prefillEmail = '', prefillPhone = '', onSuccess, onPaymentSuccess
+}: ServiceModalProps) {
   const [step, setStep] = useState<Step>('auth')
-  const [authMode, setAuthMode] = useState<AuthMode>('login')
+  const [authMode, setAuthMode] = useState<AuthMode>('signup') // Default to signup for new registrations
   const [authChecking, setAuthChecking] = useState(false)
 
   // Auth state
-  const [email, setEmail] = useState('')
+  const [email, setEmail] = useState(prefillEmail)
   const [password, setPassword] = useState('')
-  const [name, setName] = useState('')
-  const [phone, setPhone] = useState('')
+  const [name, setName] = useState(prefillName)
+  const [phone, setPhone] = useState(prefillPhone)
   const [authLoading, setAuthLoading] = useState(false)
   const [authError, setAuthError] = useState('')
+  const [showOtp, setShowOtp] = useState(false)
+  const [otpCode, setOtpCode] = useState('')
+  const [otpLoading, setOtpLoading] = useState(false)
+  const [pendingSignupEmail, setPendingSignupEmail] = useState('')
+  const [pendingSignupName, setPendingSignupName] = useState('')
 
   // Document state
   const [files, setFiles] = useState<Record<string, File | null>>({})
@@ -74,10 +87,17 @@ export default function ServiceModal({ isOpen, onClose, registrationId, packageN
     if (!isOpen) return
     setAuthChecking(true)
     supabase.auth.getUser().then(({ data: { user } }) => {
-      if (user) setStep('documents')
+      if (user) {
+        setStep(skipDocuments ? 'payment' : 'documents')
+      } else {
+        // Only reset to prefill if not logged in
+        setEmail(prefillEmail)
+        setName(prefillName)
+        setPhone(prefillPhone)
+      }
       setAuthChecking(false)
     })
-  }, [isOpen])
+  }, [isOpen, prefillEmail, prefillName, prefillPhone, skipDocuments])
 
   // Success redirect timer
   useEffect(() => {
@@ -107,7 +127,7 @@ export default function ServiceModal({ isOpen, onClose, registrationId, packageN
   // ─── Step Labels ──────────────────────────────────────────────────────────
   const steps = [
     { key: 'auth', label: 'Login', icon: <LogIn className="w-4 h-4" /> },
-    { key: 'documents', label: 'Documents', icon: <Upload className="w-4 h-4" /> },
+    ...(!skipDocuments ? [{ key: 'documents', label: 'Documents', icon: <Upload className="w-4 h-4" /> }] : []),
     { key: 'payment', label: 'Payment', icon: <CreditCard className="w-4 h-4" /> },
   ]
   const stepIndex = steps.findIndex(s => s.key === step)
@@ -122,7 +142,7 @@ export default function ServiceModal({ isOpen, onClose, registrationId, packageN
       if (authMode === 'login') {
         const { data: authData, error } = await supabase.auth.signInWithPassword({ email, password })
         if (error) { setAuthError(error.message); return }
-        
+
         // For login, ensure profile exists
         const loginSession = authData.session
         const loggedInUser = loginSession?.user
@@ -132,7 +152,7 @@ export default function ServiceModal({ isOpen, onClose, registrationId, packageN
             .select('*')
             .eq('id', loggedInUser.id)
             .single()
-          
+
           // Only insert if profile doesn't exist
           if (!existingProfile) {
             await supabase.from('profiles').insert([{
@@ -143,35 +163,107 @@ export default function ServiceModal({ isOpen, onClose, registrationId, packageN
           }
         }
       } else {
-        const { data, error } = await supabase.auth.signUp({
-          email, password,
-          options: { data: { full_name: name || email.split('@')[0] } }
-        })
-        if (error) { setAuthError(error.message); return }
-        
-        const user = data.user
-        if (user) {
-          // Save user data to the profiles table so it shows up in your database
-          const { error: profileError } = await supabase
-            .from('profiles')
-            .insert([{ id: user.id, name: name || email.split('@')[0], email: email }])
-            
-          if (profileError && profileError.code !== '23505') { // Ignore unique constraint error if they signed up previously
-            console.error('Profile creation error:', profileError.message)
+        // ─── SMART: Try login first → only signup if genuinely new user ───
+
+        const { data: loginTry, error: loginTryErr } = await supabase.auth.signInWithPassword({ email, password })
+
+        if (!loginTryErr && loginTry.session) {
+          // ✅ Already registered + correct password → logged in silently, no email sent
+          const u = loginTry.session.user
+          if (u) {
+            await supabase.from('profiles')
+              .upsert([{ id: u.id, name: name || u.user_metadata?.full_name || email.split('@')[0], email }])
           }
+          // fall through to proceed to payment below
+
+        } else if (loginTryErr?.message?.toLowerCase().includes('email not confirmed')) {
+          // Registered but not yet verified
+          setAuthError('⚠️ This email is already registered but email is not yet confirmed. Please check your inbox for the verification link.')
+          setAuthMode('login')
+          setAuthLoading(false)
+          return
+
+        } else if (loginTryErr?.message?.toLowerCase().includes('invalid login credentials')) {
+          // Could be wrong password (existing user) OR a brand new user
+          // Call signUp to find out — Supabase won't send email if already registered (identities: [])
+          const { data: signupData, error: signupErr } = await supabase.auth.signUp({
+            email, password,
+            options: { data: { full_name: name || email.split('@')[0] } }
+          })
+
+          if (signupErr) { setAuthError(signupErr.message); return }
+
+          // Supabase silent duplicate signal: user exists but identities array is empty
+          const isDuplicate = signupData.user?.identities !== undefined && signupData.user.identities.length === 0
+          if (isDuplicate) {
+            setAuthMode('login')
+            setAuthError('⚠️ This email is already registered. Please enter your correct password to sign in.')
+            setAuthLoading(false)
+            return
+          }
+
+          // Genuine new user — Supabase sent verification email with 6-digit OTP
+          if (!signupData.session) {
+            setPendingSignupEmail(email)
+            setPendingSignupName(name || email.split('@')[0] || '')
+            setShowOtp(true)
+            setAuthError('')
+            setAuthLoading(false)
+            return
+          }
+
+          // Verification not required (disabled in Supabase settings) — save profile and proceed
+          if (signupData.user) {
+            await supabase.from('profiles')
+              .upsert([{ id: signupData.user.id, name: name || email.split('@')[0], email }])
+          }
+
+        } else if (loginTryErr) {
+          setAuthError(loginTryErr.message)
+          return
         }
       }
 
       const { data: { user: currentUser } } = await supabase.auth.getUser()
       if (currentUser) {
-        await supabase.from('gst_registrations').update({ user_id: currentUser.id }).eq('id', registrationId)
+        const effectiveTable = tableName || 'gst_registrations'
+        await supabase.from(effectiveTable).update({ user_id: currentUser.id }).eq('id', registrationId)
       }
 
-      setStep('documents')
+      setStep(skipDocuments ? 'payment' : 'documents')
     } catch (err: any) {
       setAuthError(err.message)
     } finally {
       setAuthLoading(false)
+    }
+  }
+
+  // ─── OTP Verify Handler ───────────────────────────────────────────────────
+  const handleOtpVerify = async () => {
+    if (!otpCode || otpCode.length < 6) { setAuthError('Please enter the 6-digit code from your email.'); return }
+    setOtpLoading(true)
+    setAuthError('')
+    try {
+      const { data, error } = await supabase.auth.verifyOtp({
+        email: pendingSignupEmail,
+        token: otpCode,
+        type: 'signup'
+      })
+      if (error) { setAuthError('❌ Invalid or expired code. Please try again.'); return }
+
+      // ✅ Verified — now save profile
+      const user = data.user
+      if (user) {
+        await supabase.from('profiles')
+          .upsert([{ id: user.id, name: pendingSignupName, email: pendingSignupEmail }])
+      }
+
+      setShowOtp(false)
+      setStep(skipDocuments ? 'payment' : 'documents')
+    } catch (err: any) {
+      setAuthError(err.message)
+    } finally {
+      setOtpLoading(false)
     }
   }
 
@@ -234,14 +326,14 @@ export default function ServiceModal({ isOpen, onClose, registrationId, packageN
   }
 
   // ─── Notification Handler ──────────────────────────────────────────────────
-  const triggerNotifications = async (payUser: any, paymentId: string) => {
+  const triggerNotifications = async (payUser: any, paymentId: string, newId?: string) => {
     try {
       // 1. Fetch full registration data
       const effectiveTableName = tableName || (serviceName === 'GST Return Filing' ? 'gst_returns' : 'gst_registrations');
       const { data: regData, error: fetchError } = await supabase
         .from(effectiveTableName)
         .select('*')
-        .eq('id', registrationId)
+        .eq('id', newId || registrationId)
         .single();
 
       if (fetchError) throw fetchError;
@@ -301,7 +393,7 @@ export default function ServiceModal({ isOpen, onClose, registrationId, packageN
       const res = await fetch('/api/create-order', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ amount, packageName }),
+        body: JSON.stringify({ amount: amount * 100, packageName }),
       })
       const { orderId } = await res.json()
 
@@ -352,20 +444,21 @@ export default function ServiceModal({ isOpen, onClose, registrationId, packageN
               }
             }
 
-            // Update registration status
-            if (user) {
+            let finalRegId = registrationId;
+            if (onPaymentSuccess) {
+              const newId = await onPaymentSuccess(response, amount);
+              if (newId) finalRegId = newId;
+            } else if (user && registrationId) {
               try {
-                await supabase.from('gst_registrations').update({ status: 'paid', user_id: user.id }).eq('id', registrationId);
-                if (serviceName === 'GST Return Filing') {
-                  await supabase.from('gst_returns').update({ status: 'paid', user_id: user.id }).eq('id', registrationId);
-                }
+                const effectiveTable = tableName || 'gst_registrations'
+                await supabase.from(effectiveTable).update({ status: 'paid', user_id: user.id }).eq('id', registrationId);
               } catch (err: any) {
                 console.error('Registration update error:', err.message);
               }
             }
 
             // Trigger Notifications
-            await triggerNotifications(payUser, response.razorpay_payment_id);
+            await triggerNotifications(payUser, response.razorpay_payment_id, finalRegId);
 
             setPayLoading(false);
             setStep('success');
@@ -428,11 +521,10 @@ export default function ServiceModal({ isOpen, onClose, registrationId, packageN
             <div className="flex items-center gap-2">
               {steps.map((s, i) => (
                 <div key={s.key} className="flex items-center gap-2 flex-1">
-                  <div className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition-all ${
-                    i < stepIndex ? 'bg-white/30 text-white' :
-                    i === stepIndex ? 'bg-white text-[#C15F3C]' :
-                    'bg-white/10 text-white/50'
-                  }`}>
+                  <div className={`flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition-all ${i < stepIndex ? 'bg-white/30 text-white' :
+                      i === stepIndex ? 'bg-white text-[#C15F3C]' :
+                        'bg-white/10 text-white/50'
+                    }`}>
                     {i < stepIndex ? <CheckCircle className="w-3 h-3" /> : s.icon}
                     {s.label}
                   </div>
@@ -456,14 +548,59 @@ export default function ServiceModal({ isOpen, onClose, registrationId, packageN
           {/* ─── Step 1: Auth ────────────────────────────────────────────── */}
           {!authChecking && step === 'auth' && (
             <div className="space-y-5">
-              <div className="text-center">
-                <h3 className="text-lg font-semibold text-[#2F2E2B]">
-                  {authMode === 'login' ? 'Welcome Back' : 'Create Account'}
-                </h3>
-                <p className="text-sm text-[#6F6B63] mt-1">
-                  {authMode === 'login' ? 'Sign in to continue with your application' : 'Create an account to track your application'}
-                </p>
-              </div>
+              {showOtp ? (
+                <>
+                  <div className="text-center">
+                    <h3 className="text-lg font-semibold text-[#2F2E2B]">Verify Your Email</h3>
+                    <p className="text-sm text-[#6F6B63] mt-1">
+                      We've sent a 6-digit code to <span className="font-medium text-[#2F2E2B]">{pendingSignupEmail}</span>
+                    </p>
+                  </div>
+
+                  {authError && (
+                    <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg px-4 py-3">
+                      {authError}
+                    </div>
+                  )}
+
+                  <div className="space-y-3">
+                    <input
+                      type="text"
+                      placeholder="Enter 6-digit code"
+                      value={otpCode}
+                      onChange={e => setOtpCode(e.target.value.replace(/[^0-9]/g, '').slice(0, 6))}
+                      onKeyDown={e => e.key === 'Enter' && handleOtpVerify()}
+                      className="w-full border border-[#E5E2DA] rounded-lg px-4 py-3 text-center tracking-[0.5em] text-xl font-medium text-[#2F2E2B] focus:ring-1 focus:ring-[#C15F3C] outline-none"
+                    />
+                  </div>
+
+                  <button
+                    onClick={handleOtpVerify}
+                    disabled={otpLoading || otpCode.length < 6}
+                    className="w-full bg-[#C15F3C] text-white font-semibold py-3 rounded-xl text-sm hover:bg-[#A94E30] transition disabled:opacity-60"
+                  >
+                    {otpLoading ? 'Verifying...' : 'Verify & Continue →'}
+                  </button>
+
+                  <p className="text-center text-sm text-[#6F6B63]">
+                    <button
+                      onClick={() => setShowOtp(false)}
+                      className="text-[#C15F3C] font-medium hover:underline"
+                    >
+                      Back to sign up
+                    </button>
+                  </p>
+                </>
+              ) : (
+                <>
+                  <div className="text-center">
+                    <h3 className="text-lg font-semibold text-[#2F2E2B]">
+                      {authMode === 'login' ? 'Welcome Back' : 'Create Account'}
+                    </h3>
+                    <p className="text-sm text-[#6F6B63] mt-1">
+                      {authMode === 'login' ? 'Sign in to continue with your application' : 'Create an account to track your application'}
+                    </p>
+                  </div>
 
               {authError && (
                 <div className="bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg px-4 py-3">
@@ -481,16 +618,7 @@ export default function ServiceModal({ isOpen, onClose, registrationId, packageN
                     className="w-full border border-[#E5E2DA] rounded-lg px-4 py-3 text-sm text-[#2F2E2B] focus:ring-1 focus:ring-[#C15F3C] outline-none"
                   />
                 )}
-                {authMode === 'signup' && (
-                  <input
-                    type="tel"
-                    placeholder="Phone Number"
-                    value={phone}
-                    onChange={e => setPhone(e.target.value.replace(/[^0-9]/g, ""))}
-                    maxLength={10}
-                    className="w-full border border-[#E5E2DA] rounded-lg px-4 py-3 text-sm text-[#2F2E2B] focus:ring-1 focus:ring-[#C15F3C] outline-none"
-                  />
-                )}
+
                 <input
                   type="email"
                   placeholder="Email Address"
@@ -525,6 +653,8 @@ export default function ServiceModal({ isOpen, onClose, registrationId, packageN
                   {authMode === 'login' ? 'Sign Up' : 'Sign In'}
                 </button>
               </p>
+                </>
+              )}
             </div>
           )}
 
@@ -557,9 +687,8 @@ export default function ServiceModal({ isOpen, onClose, registrationId, packageN
                       )}
                     </div>
                     <label className="block cursor-pointer">
-                      <div className={`border-2 border-dashed rounded-lg p-3 text-center transition ${
-                        files[doc.key] ? 'border-[#C15F3C] bg-orange-50' : 'border-[#E5E2DA] hover:border-[#C15F3C]'
-                      }`}>
+                      <div className={`border-2 border-dashed rounded-lg p-3 text-center transition ${files[doc.key] ? 'border-[#C15F3C] bg-orange-50' : 'border-[#E5E2DA] hover:border-[#C15F3C]'
+                        }`}>
                         {files[doc.key] ? (
                           <p className="text-xs text-[#C15F3C] font-medium">✓ {files[doc.key]?.name}</p>
                         ) : (
@@ -656,7 +785,7 @@ export default function ServiceModal({ isOpen, onClose, registrationId, packageN
                   Complete via WhatsApp
                   <ExternalLink className="w-4 h-4 opacity-70" />
                 </button>
-                
+
                 {whatsappUrl && (
                   <p className="text-[11px] text-[#6F6B63] flex items-center justify-center gap-2">
                     <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />

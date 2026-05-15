@@ -7,6 +7,7 @@ import FAQAccordion from "../components/Faq";
 import SidebarCart from "../components/SidebarCart";
 import Footer from "../components/Footer";
 import PopularSearches from "../components/PopularSearches";
+import RemoveDirectorHero from "../components/Registration/RemoveDirectorHero";
 
 const ASSETS = {
   hero: "/images/remove-director.jpg",
@@ -19,76 +20,18 @@ export default function RemoveDirectorPage() {
     <div className="min-h-screen bg-[#F4F3EE] font-sans text-gray-800">
       <Navbar />
 
-      {/* Breadcrumb */}
-      <div className="bg-[#F4F3EE] py-5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 text-sm text-gray-500 font-bold">
-          Home / MCA Services / <span className="text-amber-700 font-medium">Remove Director</span>
-        </div>
-      </div>
+      <RemoveDirectorHero
+        heading="Remove"
+        headingHighlight="Director"
+        description="Manage your company's directors effortlessly with AI-assisted MCA compliance. Our intelligent system ensures complete legal adherence and provides end-to-end support."
+        features={[
+          { text: "Accurate & timely compliance" },
+          { text: "End-to-end Director Management" },
+          { text: "Dedicated support, flexible cost" }
+        ]}
+      />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-3">
-        {/* Hero Section */}
-        <section className="relative rounded-2xl overflow-hidden mb-10" style={{ minHeight: 420 }}>
-          <div className="absolute inset-0 rounded-2xl overflow-hidden">
-            <img src={ASSETS.hero} alt="hero-bg" className="w-full h-full object-cover" />
-            <div
-              className="absolute inset-0"
-              style={{ background: "radial-gradient(ellipse at center, rgba(0,0,0,0.6) 0%, rgba(2,6,23,0.7) 100%)", opacity: 0.95 }}
-            />
-          </div>
-
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full px-8">
-              <div className="mx-auto max-w-7xl flex items-center gap-8">
-                <div className="w-7/12">
-                  <div className="bg-[rgba(0,0,0,0.45)] border border-[rgba(255,255,255,0.06)] rounded-2xl p-10 backdrop-blur-sm">
-                    <h1 className="text-white text-[34px] leading-tight font-semibold mb-4">Director Management</h1>
-                    <p className="text-slate-200 text-[15px] leading-relaxed mb-6">
-                      Manage your company's directors effortlessly with AI-assisted MCA compliance. Our intelligent system ensures
-                      complete legal adherence, auto-checks documentation, and provides end-to-end support for a hassle-free experience.
-                    </p>
-                    <div className="relative flex items-center w-full">
-                      <input
-                        placeholder="ENTER COMPANY NAME"
-                        className="w-full max-w-[640px] px-6 py-4 rounded-full bg-transparent text-white placeholder:text-slate-300 border border-[rgba(255,255,255,0.12)] focus:outline-none focus:ring-1 focus:ring-amber-600"
-                      />
-                      <div className="absolute right-2 top-1/2 -translate-y-1/2">
-                        <button className="px-5 py-[10px] bg-[#F4F3EE] rounded-full text-sm font-bold shadow hover:bg-amber-50 transition-colors text-amber-700">
-                          Remove Director
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="w-5/12 flex justify-end pr-6">
-                  <div className="relative w-[340px]">
-                    <img src={ASSETS.remove} alt="remove director" className="w-full h-auto rounded-2xl shadow-2xl" />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Features Grid */}
-        <section className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-          {[
-            { icon: "👥", title: "Dedicated support, flexible cost", desc: "Get an experienced accountant to manage your ledgers, vendor & customer reconciliations, bank reconciliations, and monthly close with precision and reliability - all at a fraction of the cost of a full-time hire." },
-            { icon: "✔", title: "Accurate & timely compliance", desc: "End-to-end Director Management for Pvt Ltd Companies & LLPs – filing of DIR-3 KYC, Director Appointments (DIR-12), Director Resignations (DIR-12), Director Disclosures (MGT-6), and DIN Allotment." },
-            { icon: "⚡", title: "Powered by LEDGERS", desc: "Experience seamless automation with real-time bank feeds, smart reconciliations, integrated e-invoice/e-way bill generation, secure document vault, and fully audit-ready financial reports." },
-          ].map((f, i) => (
-            <div key={i} className="bg-white p-8 rounded-xl border border-gray-200 shadow-sm hover:border-amber-200 transition-colors">
-              <div className="flex items-start gap-4 mb-4">
-                <div className="w-10 h-10 rounded-full bg-amber-50 grid place-items-center text-amber-600">{f.icon}</div>
-                <div>
-                  <h3 className="font-bold mb-1 text-slate-900">{f.title}</h3>
-                  <p className="text-sm text-gray-600 font-bold leading-relaxed">{f.desc}</p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </section>
-
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         {/* Main Content with Sidebar */}
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Left Column - Article */}

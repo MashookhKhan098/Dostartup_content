@@ -1,17 +1,16 @@
 "use client";
 
 import React, { useState } from "react";
-import { ChevronRight, ShoppingBag, Star, Plus, CheckCircle, Search } from "lucide-react";
+import { ChevronRight, ShoppingBag, Star, Plus, CheckCircle, Search, MessageCircle, Shield, Users, Briefcase } from "lucide-react";
 import Navbar from "../components/Navbar";
 import DynamicPricingSection from "../components/DynamicPricingSection";
 import FAQAccordion from "../components/Faq";
 import SidebarCart from "../components/SidebarCart";
 import Footer from "../components/Footer";
 import PopularSearches from "../components/PopularSearches";
+import DirectorChangeHero from "../components/Registration/DirectorChangeHero";
 
 export default function AppointmentOfDirectorPage() {
-  const [gstChecked, setGstChecked] = useState(false);
-
   const ASSETS = {
     logo: "/logo2.png",
     hero: "/images/hero.png",
@@ -27,152 +26,23 @@ export default function AppointmentOfDirectorPage() {
     <div className="min-h-screen bg-[#F4F3EE] font-sans text-gray-800">
       <Navbar />
 
-      {/* Breadcrumb - Background matched to Navbar */}
-      <div className="bg-[#F4F3EE] py-4 font-bold border-b border-gray-100">
-        <div className="max-w-[1240px] mx-auto px-6 text-sm text-gray-500">
-          Home / MCA Services / <span className="text-amber-700 font-medium tracking-tight">Appointment of Director</span>
-        </div>
-      </div>
+      <DirectorChangeHero
+        heading="Director Change &"
+        headingHighlight="Appointment"
+        description="Add or remove directors with seamless MCA compliance. Our experts handle the documentation, DIN generation, and DIR-12 filing for you."
+        features={[
+          { text: "End-to-End DIR-12 Filing" },
+          { text: "DIN & DSC Assistance" },
+          { text: "Expert MCA Compliance Guidance" },
+          { text: "Automated Document Vault" }
+        ]}
+        buttonText="Manage Directors Now"
+      />
 
-      <main className="max-w-[1240px] mx-auto px-6 py-6 font-bold">
-        {/* Hero Section */}
-        <section
-          className="relative rounded-2xl overflow-hidden mb-12"
-          style={{ minHeight: 420 }}
-        >
-          <div className="absolute inset-0 rounded-2xl overflow-hidden">
-            <img
-              src="/images/dostartup-mca-hero.png"
-              alt="hero-bg"
-              className="w-full h-full object-cover"
-            />
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  "radial-gradient(ellipse at center, rgba(0,0,0,0.6) 0%, rgba(2,6,23,0.7) 100%)",
-                opacity: 0.95,
-              }}
-            />
-          </div>
-
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full px-8">
-              <div className="mx-auto max-w-[1180px] flex items-center gap-8">
-                <div className="w-7/12">
-                  <div className="bg-transparent p-10">
-                    {/* Badge */}
-                    <div className="inline-flex items-center gap-1.5 bg-amber-500/20 border border-amber-400/30 rounded-full px-3 py-1 mb-4">
-                      <div className="w-1.5 h-1.5 bg-amber-400 rounded-full" />
-                      <span className="text-xs font-medium text-amber-300 text-[10px] tracking-widest">MCA COMPLIANCE</span>
-                    </div>
-
-                    <h1 className="text-white text-[34px] leading-tight font-semibold mb-4">
-                      Director Management
-                    </h1>
-                    <p className="text-slate-200 text-[15px] leading-relaxed mb-6 font-normal">
-                      Manage your company's directors effortlessly with AI-assisted MCA
-                      compliance. Our intelligent system ensures complete legal adherence, auto-
-                      checks documentation, and provides end to end support for a hassle free
-                      experience.
-                    </p>
-
-                    <div className="flex items-center gap-4">
-                      <div className="relative flex items-center w-full">
-                        <input
-                          placeholder="ENTER COMPANY NAME"
-                          className="w-full max-w-[640px] px-6 py-4 rounded-full bg-transparent text-white placeholder:text-slate-300 border border-[rgba(255,255,255,0.12)] focus:outline-none focus:ring-1 focus:ring-amber-500 text-sm"
-                        />
-                        <div className="absolute right-2 top-1/2 -translate-y-1/2">
-                          <button className="px-5 py-[10px] bg-gradient-to-r from-amber-600 to-amber-700 text-white rounded-full text-sm font-bold shadow-[0_6px_20px_rgba(0,0,0,0.25)] hover:from-amber-700 hover:to-amber-800 transition-all">
-                            Add Director
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="w-5/12 flex justify-end pr-6">
-                  <div className="relative w-[340px]">
-                    <img
-                      src="/images/remove.png"
-                      alt="illustration"
-                      className="w-full h-auto rounded-2xl shadow-2xl"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Features Cards */}
-        <section className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-          <div className="bg-white p-8 rounded-xl border border-slate-100 shadow-sm hover:border-amber-200 transition-colors">
-            <div className="flex items-start gap-4 mb-4">
-              <div className="w-10 h-10 rounded-full bg-amber-50 grid place-items-center text-amber-700">
-                👥
-              </div>
-              <div>
-                <h3 className="font-bold mb-2 text-slate-800 text-[12px] uppercase tracking-wider">
-                  Dedicated support, flexible cost
-                </h3>
-                <p className="text-[13px] text-slate-500 leading-relaxed font-normal italic">
-                  Get an experienced accountant to manage your ledgers, vendor &
-                  customer reconciliations, bank reconciliations, and monthly
-                  close with precision and reliability - all at a fraction of
-                  the cost of a full-time hire.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-white p-8 rounded-xl border border-slate-100 shadow-sm hover:border-amber-200 transition-colors">
-            <div className="flex items-start gap-4 mb-4">
-              <div className="w-10 h-10 rounded-full bg-amber-50 grid place-items-center text-amber-700">
-                ✔
-              </div>
-              <div>
-                <h3 className="font-bold mb-2 text-slate-800 text-[12px] uppercase tracking-wider">
-                  Accurate & timely compliance
-                </h3>
-                <p className="text-[13px] text-slate-500 leading-relaxed font-normal italic">
-                  End-to-end Director Management for Pvt Ltd Companies & LLPs – filing of
-                  DIR-3 KYC, Director Appointments (DIR-12), Director Resignations (DIR-12),
-                  Director Disclosures (MGT-6), and DIN Allotment.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="bg-white p-8 rounded-xl border border-slate-100 shadow-sm hover:border-amber-200 transition-colors">
-            <div className="flex items-start gap-4 mb-4">
-              <div className="w-10 h-10 rounded-full bg-amber-50 grid place-items-center text-amber-700">
-                ⚡
-              </div>
-              <div>
-                <h3 className="font-bold mb-2 text-slate-800 text-[12px] uppercase tracking-wider">
-                  Powered by LEDGERS
-                </h3>
-                <p className="text-[13px] text-slate-500 leading-relaxed font-normal italic">
-                  Experience seamless automation with real-time bank feeds,
-                  smart reconciliations, integrated e-invoice/e-way bill
-                  generation, secure document vault, and fully audit-ready
-                  financial reports—all in one powerful, unified platform.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Dynamic Pricing Integration - Pure White Box */}
-        <div className="mt-8 rounded-3xl overflow-hidden border border-gray-100 shadow-sm bg-white">
-          <DynamicPricingSection category="director-change" />
-        </div>
-
+      <main className="max-w-[1240px] mx-auto px-6 py-12">
+        
         {/* REORDERED GRID: Sidebar FIRST for mobile priority */}
-        <div className="flex flex-col lg:flex-row gap-8 mt-12 items-start">
+        <div className="flex flex-col lg:flex-row gap-8 items-start">
 
           {/* Sidebar - Priority 1 on Mobile */}
           <aside className="w-full lg:w-[380px] space-y-8 flex-shrink-0 order-1 lg:order-2">
@@ -212,7 +82,7 @@ export default function AppointmentOfDirectorPage() {
 
           {/* Main Article - Priority 2 on Mobile */}
           <div className="flex-1 space-y-12 order-2 lg:order-1 overflow-hidden">
-            <article className="bg-white p-10 rounded-3xl border border-gray-100 shadow-sm">
+            <article className="bg-white p-10 rounded-[2.5rem] border border-gray-100 shadow-sm">
               <div className="flex items-center gap-3 mb-8">
                 <div className="w-1.5 h-8 bg-amber-600 rounded-full" />
                 <h2 className="text-2xl font-bold text-slate-900 tracking-tight uppercase">
@@ -239,17 +109,17 @@ export default function AppointmentOfDirectorPage() {
                   </p>
 
                   <div className="grid md:grid-cols-3 gap-6">
-                    <div className="space-y-3 p-5 bg-white rounded-2xl border border-gray-100 shadow-sm">
-                      <h4 className="font-bold text-slate-900 uppercase text-[12px] tracking-wider text-amber-700">Executive Directors</h4>
-                      <p className="text-[13px] leading-relaxed">Deeply engaged in the company's routine operations and management. They typically occupy specific executive positions like CEO, CFO, or COO.</p>
+                    <div className="space-y-3 p-5 bg-[#F4F3EE]/50 rounded-2xl border border-gray-100">
+                      <h4 className="font-bold text-slate-900 uppercase text-[11px] tracking-wider text-amber-700">Executive Directors</h4>
+                      <p className="text-[12px] leading-relaxed">Deeply engaged in the company's routine operations and management. They typically occupy specific executive positions like CEO, CFO, or COO.</p>
                     </div>
-                    <div className="space-y-3 p-5 bg-white rounded-2xl border border-gray-100 shadow-sm">
-                      <h4 className="font-bold text-slate-900 uppercase text-[12px] tracking-wider text-amber-700">Non-Executive</h4>
-                      <p className="text-[13px] leading-relaxed">Do not partake in the day-to-day management and provide objective oversight and strategic direction.</p>
+                    <div className="space-y-3 p-5 bg-[#F4F3EE]/50 rounded-2xl border border-gray-100">
+                      <h4 className="font-bold text-slate-900 uppercase text-[11px] tracking-wider text-amber-700">Non-Executive</h4>
+                      <p className="text-[12px] leading-relaxed">Do not partake in the day-to-day management and provide objective oversight and strategic direction.</p>
                     </div>
-                    <div className="space-y-3 p-5 bg-white rounded-2xl border border-gray-100 shadow-sm">
-                      <h4 className="font-bold text-slate-900 uppercase text-[12px] tracking-wider text-amber-700">Independent</h4>
-                      <p className="text-[13px] leading-relaxed">Distinguished by independence from the company management and ensure unbiased judgments and governance.</p>
+                    <div className="space-y-3 p-5 bg-[#F4F3EE]/50 rounded-2xl border border-gray-100">
+                      <h4 className="font-bold text-slate-900 uppercase text-[11px] tracking-wider text-amber-700">Independent</h4>
+                      <p className="text-[12px] leading-relaxed">Distinguished by independence from the company management and ensure unbiased judgments and governance.</p>
                     </div>
                   </div>
                 </div>
@@ -263,7 +133,7 @@ export default function AppointmentOfDirectorPage() {
                       "Section 161: Offers directives on appointment of additional directors.",
                       "Section 164: Conditions of disqualification."
                     ].map((item, idx) => (
-                      <div key={idx} className="flex items-center gap-4 text-[14px] text-gray-700 border-b border-gray-50 pb-3 last:border-0 hover:translate-x-1 transition-transform cursor-default">
+                      <div key={idx} className="flex items-center gap-4 text-[14px] text-gray-700 border-b border-gray-50 pb-3 last:border-0 hover:translate-x-1 transition-transform cursor-default font-bold">
                         <div className="w-2 h-2 rounded-full bg-amber-500 shrink-0" /> {item}
                       </div>
                     ))}
@@ -303,16 +173,41 @@ export default function AppointmentOfDirectorPage() {
                 </div>
               </div>
             </article>
+
+            {/* Pricing Section - Pure White Card */}
+            <div className="bg-white p-1 rounded-[2.5rem] border border-gray-100 shadow-sm overflow-hidden">
+               <DynamicPricingSection category="director-change" />
+            </div>
+
+            {/* Final CTA */}
+            <div className="text-center bg-[#C15F3C] text-white p-12 rounded-[2.5rem] shadow-2xl relative overflow-hidden">
+              <div className="absolute bottom-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mb-32" />
+              <div className="relative z-10">
+                <h3 className="text-3xl font-bold mb-6">Need Expert Help with Director Management?</h3>
+                <p className="text-white/90 max-w-2xl mx-auto mb-8 leading-relaxed font-medium">
+                  DoStartup provides end-to-end assistance for director appointments and removals, ensuring 100% MCA compliance.
+                </p>
+                <div className="flex flex-col sm:flex-row justify-center gap-4">
+                  <Link href="#registration-form" className="bg-white text-[#C15F3C] px-10 py-4 rounded-full font-bold text-lg shadow-lg hover:bg-slate-50 transition-all">Start Your Process</Link>
+                  <button onClick={() => window.open(`https://wa.me/919999644807`, "_blank")} className="flex items-center justify-center gap-2 border-2 border-white text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-[#C15F3C] transition-all">
+                    <MessageCircle size={20} /> Chat with Specialist
+                  </button>
+                </div>
+                <div className="flex flex-wrap justify-center gap-8 mt-10 text-white/60 text-[10px] font-bold uppercase tracking-widest">
+                   <span className="flex items-center gap-2"><Shield size={14} /> 100% MCA Compliant</span>
+                   <span className="flex items-center gap-2"><Users size={14} /> 25k+ Directors Managed</span>
+                   <span className="flex items-center gap-2"><Briefcase size={14} /> Expert Legal Support</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Full-Width FAQ + Blog Section (40/60 split via FAQAccordion) */}
         <div className="mt-12">
           <FAQAccordion category="director-change" />
         </div>
 
-        {/* Popular Searches Integration */}
-        <div className="mt-4 overflow-hidden pb-16">
+        <div className="mt-4 pb-16">
           <PopularSearches />
         </div>
       </main>
@@ -320,7 +215,10 @@ export default function AppointmentOfDirectorPage() {
       <Footer />
 
       {/* Support CTA */}
-      <div className="fixed right-6 bottom-6 bg-[#C15F3C] text-white px-6 py-4 rounded-full shadow-2xl flex items-center gap-3 z-50 hover:bg-amber-800 group transition-all cursor-pointer">
+      <div 
+        onClick={() => window.open(`https://wa.me/919999644807`, "_blank")}
+        className="fixed right-6 bottom-6 bg-[#C15F3C] text-white px-6 py-4 rounded-full shadow-2xl flex items-center gap-3 z-50 hover:bg-amber-800 group transition-all cursor-pointer"
+      >
         <img src={ASSETS.whatsapp} alt="wa" className="w-6 h-6" />
         <span className="font-bold text-[14px] tracking-tight">Expert Consultation</span>
         <div className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full border-2 border-white shadow-sm" />
