@@ -10,7 +10,7 @@ import FAQAccordion from "../components/Faq";
 
 // Assets used (same as CA page, as requested)
 const ASSETS = {
- logo: "/images/india-logo.jpg",
+ logo: "/logo2.png",
  heroBg: "/images/hero.png",
  whatsapp: "/images/whatsapp.png",
  hrPeople: "/images/hr-payroll.png",

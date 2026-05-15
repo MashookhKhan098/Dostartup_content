@@ -22,7 +22,7 @@ import {
 import Faq from "../components/Faq";
 
 const ASSETS = {
- logo: "/images/india-logo.jpg",
+ logo: "/logo2.png",
  heroRight: "/images/itr-hero-woman-tablet.webp",
  promoBlue:
  "/images/income-tax-efiling-blue-card.webp",

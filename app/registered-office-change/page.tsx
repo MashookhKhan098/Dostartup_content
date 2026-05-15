@@ -10,17 +10,17 @@ import Footer from "../components/Footer";
 import PopularSearches from "../components/PopularSearches";
 
 const ASSETS = {
-  logo: "/images/india-logo.jpg",
+  logo: "/logo2.png",
   hero: "/images/registered-office-change.png",
   cards: {
-    compliance: "/images/company-compliance.jpg",
+    compliance: "/images/dostartup-compliance.png",
     dinEKyc: "/images/din.jpg",
   },
   ledgers: "/images/ledgers.jpg",
   whatsapp: "/images/whatsapp.png",
   cartIcon: "/images/cart-icon.svg",
   indiaFlag: "/images/india-flag.png",
-  adRight1: "/images/company-compliance.jpg",
+  adRight1: "/images/dostartup-compliance.png",
   dinEkyc: "/images/din.jpg",
 };
 

@@ -8,12 +8,12 @@ import Footer from "../components/Footer";
 import { ChevronDown, ShoppingBag, Plus, Check, Search } from "lucide-react";
 
 const ASSETS = {
- logo: "/images/india-logo.jpg",
+ logo: "/logo2.png",
  hero: "/images/hero.png",
  bannerFileItr: "/images/file-itr-banner.png",
  ledgers: "/images/ledgers.png",
  whatsapp: "/images/whatsapp.png",
- adRight1: "/images/company-compliance.jpg",
+ adRight1: "/images/dostartup-compliance.png",
  itrAd1: "/images/itr-ad-orange.png",
  cartIcon: "/images/cart.png",
  indiaFlag: "/images/india-flag.png",

@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 
 const ASSETS = {
-  logo: "/images/india-logo.jpg",
+  logo: "/logo2.png",
   hero: "/images/mca-compliance-simplified-india.webp",
   promoBlue: "/images/company-compliance-india.png",
   ledgers: "/images/ledgers.png",

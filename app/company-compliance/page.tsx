@@ -16,31 +16,31 @@ import PopularSearches from "../components/PopularSearches";
  Assets & Data (unchanged)
  ------------------------------ */
 const ASSETS = {
- logo: "/images/india-logo.jpg",
- hero: "/images/company-compliance.jpg",
- promoBlue: "/images/company-compliance.jpg",
+ logo: "/logo2.png",
+ hero: "/images/dostartup-compliance.png",
+ promoBlue: "/images/dostartup-compliance.png",
  ledgers: "/images/ledgers.jpg",
  gstSave: "/images/india-flag.png",
  cards: {
- companyCompliance: "/images/company-compliance.jpg",
+ companyCompliance: "/images/dostartup-compliance.png",
  dinEKyc: "/images/din.jpg",
  directorChange: "/images/Director-Change.jpg",
  removeDirector: "/images/remove-director.jpg",
  shareTransfer: "/images/hero1.jpg",
  moaAmendment: "/images/hero2.jpg",
  officeChange: "/images/hero3.jpg",
- capitalIncrease: "/images/company-compliance.jpg",
+ capitalIncrease: "/images/dostartup-compliance.png",
  form10bd: "/images/tax-notice.png",
  llpForm11: "/images/windup.png",
- strikeOffRevival: "/images/company-compliance.jpg",
+ strikeOffRevival: "/images/dostartup-compliance.png",
  fdiRbi: "/images/FDI-filing-RBI.jpg",
- rera: "/images/company-compliance.jpg",
- opcCompliance: "/images/company-compliance.jpg",
- dpt3: "/images/company-compliance.jpg",
- aoaAmendment: "/images/company-compliance.jpg",
- lei: "/images/company-compliance.jpg",
- chargeCreate: "/images/company-compliance.jpg",
- chargeSatisfaction: "/images/company-compliance.jpg",
+ rera: "/images/dostartup-compliance.png",
+ opcCompliance: "/images/dostartup-compliance.png",
+ dpt3: "/images/dostartup-compliance.png",
+ aoaAmendment: "/images/dostartup-compliance.png",
+ lei: "/images/dostartup-compliance.png",
+ chargeCreate: "/images/dostartup-compliance.png",
+ chargeSatisfaction: "/images/dostartup-compliance.png",
  dematShares: "/images/demat-hero.jpg",
  businessPlan: "/images/hero1.jpg",
  professionalTax: "/images/tax-notice.png",
@@ -506,28 +506,7 @@ export default function CompanyCompliancePage(): React.ReactElement {
  </div>
  </section>
 
- {/* Popular searches (rounded card with pills) */}
- <section
- className="tags-section popular-searches"
- aria-label="Popular searches"
- >
- <div className="tags-card">
- <h3 className="text-amber-800">Popular Searches</h3>
- <div className="tags-grid">
- {popularTags.slice(0, 20).map((t) => (
- <button
- key={t}
- type="button"
- suppressHydrationWarning
- className="tag-pill"
- onClick={() => alert(t)}
- >
- {t}
- </button>
- ))}
- </div>
- </div>
- </section>
+
 
  <div className="max-w-[1160px] mx-auto">
    <DynamicPricingSection category="company-compliance" />
@@ -538,6 +517,7 @@ export default function CompanyCompliancePage(): React.ReactElement {
 
  </main>
 
+ <PopularSearches />
  <Footer />
 
  {/* Floating WhatsApp style CTA */}
@@ -629,23 +609,23 @@ export default function CompanyCompliancePage(): React.ReactElement {
  background: #A74A2F;
  }
 
- .banner-media .media-frame {
- position: relative;
- border-radius: 18px;
- overflow: hidden;
- background: #000;
- padding: 12px;
- }
+  .banner-media .media-frame {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: transparent;
+  padding: 0;
+  }
  .media-frame img {
  width: 100%;
  height: 420px;
  object-fit: contain;
  display: block;
  }
- .media-badge {
- position: absolute;
- left: 20px;
- bottom: 20px;
+  .media-badge {
+  position: absolute;
+  left: 60px;
+  bottom: 20px;
  color: white;
  padding: 10px 16px;
  border-radius: 999px;

@@ -12,13 +12,13 @@ import Footer from "../components/Footer";
 import PopularSearches from "../components/PopularSearches";
 
 const ASSETS = {
-  logo: "/images/india-logo.jpg",
-  hero: "/images/compilance.jpg",
+  logo: "/logo2.png",
+  hero: "/images/dostartup-mca-hero.png",
   ledgers: "/images/ledgers.jpg",
   whatsapp: "/images/whatsapp.png",
-  companyCompliance: "/images/company-compliance.jpg",
+  companyCompliance: "/images/dostartup-compliance.png",
   dinEkyc: "/images/din.jpg",
-  mcaHero: "/images/simplying-comiplance.jpg",
+  mcaHero: "/images/dostartup-mca-hero.png",
 };
 
 const MCA_DROPDOWN_LINKS = [

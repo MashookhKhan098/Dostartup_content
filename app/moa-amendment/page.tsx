@@ -11,11 +11,11 @@ import PopularSearches from "../components/PopularSearches";
 import Footer from "../components/Footer";
 
 const ASSETS = {
-  logo: "/images/india-logo.jpg",
-  hero: "/images/moa-hero.jpg",
+  logo: "/logo2.png",
+  hero: "/images/hero.webp",
   ledgers: "/images/ledgers.jpg",
   whatsapp: "/images/whatsapp.png",
-  adRight1: "/images/company-compliance.jpg",
+  adRight1: "/images/dostartup-compliance.png",
   dinEkyc: "/images/din.jpg",
   cartIcon: "/images/cart-icon.svg",
   indiaFlag: "/images/india-flag.png",
@@ -449,7 +449,7 @@ export default function MOAAmendmentPage() {
           <div className="rounded-2xl overflow-hidden shadow-sm mb-6 border border-gray-100 group cursor-pointer relative">
             <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors z-10"></div>
             <img
-              src="/images/company-compliance.jpg"
+              src="/images/dostartup-compliance.png"
               alt="company compliance"
               className="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500"
             />

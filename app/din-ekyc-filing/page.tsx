@@ -21,13 +21,13 @@ import PopularSearches from "../components/PopularSearches";
  */
 
 const ASSETS = {
-  logo: "/images/india-logo.jpg",
+  logo: "/logo2.png",
   heroBg: "/images/din-ekyc-hero.jpg",
   heroPortrait:
   "/images/hero.webp",
   ledgers: "/images/hero.webp",
   whatsapp: "/images/whatsapp.png",
-  adRight1: "/images/company-compliance.jpg",
+  adRight1: "/images/dostartup-compliance.png",
   dinEkyc: "/images/din.jpg",
   cartIcon: "/images/cart-icon.svg",
   indiaFlag: "/images/india-flag.png",

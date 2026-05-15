@@ -12,11 +12,11 @@ import PopularSearches from "../components/PopularSearches";
 import DynamicPricingSection from "../components/DynamicPricingSection";
 
 const ASSETS = {
-  logo: "/images/india-logo.jpg",
+  logo: "/logo2.png",
   hero: "/images/FDI-filing-RBI.jpg",
   ledgers: "/images/ledgers.jpg",
   whatsapp: "/images/whatsapp.png",
-  adRight1: "/images/company-compliance.jpg",
+  adRight1: "/images/dostartup-compliance.png",
   dinEkyc: "/images/din.jpg",
   cartIcon: "/images/cart.png",
   indiaFlag: "/images/india-flag.png",

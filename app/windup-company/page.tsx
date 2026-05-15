@@ -10,7 +10,7 @@ import SidebarCart from "../components/SidebarCart";
 const ASSETS = {
   heroImage: "/images/windup.png",
   whatsapp: "/images/whatsapp.png",
-  companyCompliance: "/images/company-compliance.jpg",
+  companyCompliance: "/images/dostartup-compliance.png",
 };
 
 export default function WindupCompanyPage() {

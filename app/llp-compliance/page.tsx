@@ -12,12 +12,12 @@ import PopularSearches from "../components/PopularSearches";
 import SidebarCart from "../components/SidebarCart";
 
 const ASSETS = {
-  logo: "/images/india-logo.jpg",
+  logo: "/logo2.png",
   heroImage: "/images/llp-hero.jpg",
-  man: "/images/company-compliance.jpg",
+  man: "/images/dostartup-compliance.png",
   ledgers: "/images/ledgers.jpg",
   whatsapp: "/images/whatsapp.png",
-  companyCompliance: "/images/company-compliance.jpg",
+  companyCompliance: "/images/dostartup-compliance.png",
 };
 
 export default function LLPCompliancePage() {
@@ -99,7 +99,7 @@ export default function LLPCompliancePage() {
                   </div>
                   <div className="bg-[rgb(243,246,249)] p-8 flex justify-center items-center flex-1">
                      <div className="w-48 h-48 rounded-full overflow-hidden border-4 border-white shadow-xl relative z-10 scale-110">
-                        <img src="/images/company-compliance.jpg" alt="LLP Compliance" className="w-full h-full object-cover" />
+                        <img src="/images/dostartup-compliance.png" alt="LLP Compliance" className="w-full h-full object-cover" />
                         <div className="absolute inset-0 bg-black/5" />
                      </div>
                   </div>

@@ -13,11 +13,11 @@ import SidebarCart from "../components/SidebarCart";
 import Footer from "../components/Footer";
 
 const ASSETS = {
-  logo: "/images/india-logo.jpg",
+  logo: "/logo2.png",
   hero: "/images/FDI-filing-RBI.jpg",
   ledgers: "/images/ledgers.png",
   whatsapp: "/images/whatsapp.png",
-  adRight1: "/images/company-compliance.jpg",
+  adRight1: "/images/dostartup-compliance.png",
   dinEkyc: "/images/din.jpg",
   cartIcon: "/images/cart.png",
   indiaFlag: "/images/india-flag.png",

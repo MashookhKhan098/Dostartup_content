@@ -177,7 +177,7 @@ function Header() {
  >
  <img
  alt="DoStartup"
- src="/images/india-logo.jpg"
+ src="/logo2.png"
  className="h-6 object-contain"
  />
  </div>

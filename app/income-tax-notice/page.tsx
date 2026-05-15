@@ -22,33 +22,15 @@ import {
   TrendingUp,
   Scale,
   SearchCheck,
+  Search,
+  BookOpen,
 } from "lucide-react";
 
-// ─────────────────────────────────────────────
-// DATA
-// ─────────────────────────────────────────────
-const NOTICE_TYPES = [
-  { icon: <SearchCheck size={20} className="text-[#C15F3C]" />, title: "Section 143(1)", desc: "Intimation notice regarding mismatches in your return processing." },
-  { icon: <AlertCircle size={20} className="text-[#C15F3C]" />, title: "Section 143(2)", desc: "Scrutiny notice requiring detailed explanation of your income & deductions." },
-  { icon: <TrendingUp size={20} className="text-[#C15F3C]" />, title: "Section 148", desc: "Reassessment notice if the department believes income has escaped assessment." },
-  { icon: <Scale size={20} className="text-[#C15F3C]" />, title: "Section 156", desc: "Notice of Demand for outstanding tax, interest, or penalties." },
-];
-
-const PROCESS_STEPS = [
-  { step: "01", title: "Upload Notice", desc: "Share your notice securely with our senior tax experts." },
-  { step: "02", title: "Expert Review", desc: "We analyze the grounds of the notice and identify the best response strategy." },
-  { step: "03", title: "Draft Reply", desc: "Our CAs draft a professional legal reply supported by relevant case laws." },
-  { step: "04", title: "Submission", desc: "We file the response on the e-filing portal and follow up until closure." },
-];
-
-// ─────────────────────────────────────────────
-// MAIN PAGE
-// ─────────────────────────────────────────────
 export default function IncomeTaxNoticePage() {
   return (
-    <>
+    <div className="min-h-screen bg-[#F4F3EE] font-sans">
       <Navbar />
-      <main className="min-h-screen bg-[#F4F3EE] font-sans">
+      <main>
         <IncomeTaxNoticeHero
           heading="Income Tax"
           headingHighlight="Notice Response"
@@ -62,120 +44,158 @@ export default function IncomeTaxNoticePage() {
           buttonText="Get Expert Help"
         />
 
-        {/* 1. WHY PROFESSIONAL HELP? */}
-        <section className="py-16 px-4 bg-white border-b border-[#E5E2DA]">
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-12">
-              <span className="text-[#C15F3C] text-xs font-bold uppercase tracking-widest bg-[#C15F3C]/5 px-4 py-1 rounded-full mb-4 inline-block">Legal Expertise</span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-black">Why you need an expert</h2>
-              <p className="text-gray-500 mt-4 max-w-2xl mx-auto">Responding to a tax notice without legal knowledge can lead to heavy penalties. Our team ensures your rights are protected.</p>
-            </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {NOTICE_TYPES.map((f, i) => (
-                <div key={i} className="p-8 rounded-[2rem] bg-[#F4F3EE]/50 border-2 border-transparent hover:border-[#C15F3C]/20 hover:bg-white hover:shadow-xl transition-all group">
-                  <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 transition-transform">
-                    {f.icon}
-                  </div>
-                  <h3 className="text-black font-bold text-lg mb-3">{f.title}</h3>
-                  <p className="text-gray-500 text-sm leading-relaxed">{f.desc}</p>
+        <section className="py-12 px-4">
+          <div className="max-w-[1200px] mx-auto px-6 sm:px-10 py-12 bg-white rounded-[2.5rem] shadow-sm border border-slate-200">
+            
+            {/* Introduction */}
+            <div className="mb-16">
+              <h2 className="text-3xl font-bold text-amber-800 mb-6">Income Tax Notice: Check & Authenticate ITR Notices Online</h2>
+              <p className="text-slate-600 mb-6 leading-relaxed">
+                Even after filing your Income Tax Return (ITR) on time, you may still receive notices from the Income Tax Department (ITD). While this can be concerning, it is often a routine part of the tax process. Some notices request additional information or clarifications that require timely responses, while others are simply for your information.
+              </p>
+              <p className="text-slate-600 mb-8 leading-relaxed font-bold">
+                <strong>DoStartup</strong> helps you handle income tax notices quickly and easily. We assist in verifying notices and preparing the right responses. Get expert support to stay compliant and avoid penalties.
+              </p>
+              
+              <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm flex gap-6 items-start">
+                <div className="w-12 h-12 bg-amber-50 rounded-2xl flex items-center justify-center shrink-0">
+                  <Search className="text-amber-600" />
                 </div>
-              ))}
+                <div>
+                  <h3 className="font-bold text-slate-900 mb-2">What is an Income Tax Notice?</h3>
+                  <p className="text-slate-600 text-sm leading-relaxed">
+                    An income tax notice is an official letter sent by the Income Tax Department to a taxpayer. It informs the taxpayer about an issue or query related to their tax return or tax payments.
+                  </p>
+                </div>
+              </div>
             </div>
-          </div>
-        </section>
 
-        {/* 2. COMMON CAUSES */}
-        <section className="py-16 px-4 bg-[#F4F3EE]">
-          <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-black mb-6 leading-tight">Common causes for <span className="text-[#C15F3C]">Tax Notices</span></h2>
-              <p className="text-gray-600 text-lg mb-8">The Income Tax Department uses advanced data analytics (AIS/TIS) to flag discrepancies in your filings.</p>
-              <div className="space-y-4">
-                {[
-                  { title: "Income Mismatch", desc: "Difference between your ITR and Form 26AS/AIS data." },
-                  { title: "High-Value Transactions", desc: "Large cash deposits or property purchases not explained." },
-                  { title: "Defective Return", desc: "Incorrect forms used or missing schedules in your filing." },
-                  { title: "Tax Evasion Doubts", desc: "Abnormal variations in income compared to previous years." },
-                ].map((e, i) => (
-                  <div key={i} className="flex gap-4 items-start bg-white p-4 rounded-2xl border border-[#E5E2DA] shadow-sm">
-                    <CheckCircle className="text-[#C15F3C] mt-1 shrink-0" size={20} />
-                    <div>
-                      <h4 className="font-bold text-black">{e.title}</h4>
-                      <p className="text-gray-500 text-sm">{e.desc}</p>
+            {/* Services Offered */}
+            <div className="mb-16">
+              <h3 className="text-2xl font-bold text-slate-900 mb-8 text-center">Our Specialized Support</h3>
+              <div className="grid md:grid-cols-2 gap-8">
+                <div className="p-8 bg-white border border-slate-200 rounded-3xl shadow-sm hover:border-amber-200 transition-all">
+                  <div className="flex justify-between items-start mb-6">
+                    <div className="w-12 h-12 bg-amber-100 rounded-2xl flex items-center justify-center">
+                      <Clock className="text-amber-600" />
                     </div>
+                    <span className="text-[10px] font-black text-amber-600 bg-amber-50 px-3 py-1 rounded-full uppercase">Consultation</span>
+                  </div>
+                  <h4 className="text-xl font-bold text-slate-900 mb-2">30 Minutes - Tax Consultation</h4>
+                  <p className="text-slate-500 text-xs mb-4 uppercase tracking-widest font-bold">Online • Preferred language Selection</p>
+                  <ul className="space-y-2 mb-6">
+                    <li className="flex items-center gap-2 text-sm text-slate-600"><CheckCircle size={14} className="text-amber-500" /> Corporate Financial Consultation</li>
+                    <li className="flex items-center gap-2 text-sm text-slate-600"><CheckCircle size={14} className="text-amber-500" /> Detailed Consultation Report</li>
+                  </ul>
+                  <button className="w-full py-3 bg-[#C15F3C] text-white rounded-xl font-bold hover:shadow-lg transition-all">Book Session</button>
+                </div>
+                <div className="p-8 bg-white border border-slate-200 rounded-3xl shadow-sm hover:border-amber-200 transition-all">
+                  <div className="flex justify-between items-start mb-6">
+                    <div className="w-12 h-12 bg-amber-100 rounded-2xl flex items-center justify-center">
+                      <BookOpen className="text-amber-600" />
+                    </div>
+                    <span className="text-[10px] font-black text-amber-600 bg-amber-50 px-3 py-1 rounded-full uppercase">Legal Drafting</span>
+                  </div>
+                  <h4 className="text-xl font-bold text-slate-900 mb-2">Professional Services</h4>
+                  <p className="text-slate-500 text-xs mb-4 uppercase tracking-widest font-bold">Section 139 • Reply Submission</p>
+                  <ul className="space-y-2 mb-6">
+                    <li className="flex items-center gap-2 text-sm text-slate-600"><CheckCircle size={14} className="text-amber-500" /> Professional Consultation</li>
+                    <li className="flex items-center gap-2 text-sm text-slate-600"><CheckCircle size={14} className="text-amber-500" /> Expert Reply Drafting</li>
+                  </ul>
+                  <button className="w-full py-3 bg-slate-900 text-white rounded-xl font-bold hover:shadow-lg transition-all">Request Quote</button>
+                </div>
+              </div>
+            </div>
+
+            {/* Types of Notices */}
+            <div className="mb-16">
+              <h3 className="text-2xl font-bold text-slate-900 mb-8">Types of Income Tax Notices</h3>
+              <div className="grid md:grid-cols-3 gap-6">
+                {[
+                  { section: "142(1)", desc: "Requests additional documents or asks you to file a return if not filed." },
+                  { section: "139(9)", desc: "Issued when a return filed is found to be defective or incomplete." },
+                  { section: "143(1)", desc: "Computerised intimation sent after processing your return." },
+                  { section: "143(2)", desc: "Selected for detailed scrutiny of your filed return." },
+                  { section: "245", desc: "Adjustment of refunds against outstanding tax demands." },
+                  { section: "148", desc: "Reassessment notice if income is believed to have escaped assessment." }
+                ].map((item, i) => (
+                  <div key={i} className="p-6 bg-white border border-slate-100 rounded-2xl shadow-sm">
+                    <div className="text-amber-600 font-black text-xs mb-2 uppercase tracking-widest">Section {item.section}</div>
+                    <p className="text-slate-600 text-xs leading-relaxed">{item.desc}</p>
                   </div>
                 ))}
               </div>
             </div>
-            <div className="bg-white rounded-[2.5rem] p-10 shadow-sm border-2 border-[#E5E2DA] relative overflow-hidden">
-               <h3 className="font-bold text-xl mb-6 flex items-center gap-2"><ShieldCheck className="text-[#C15F3C]" /> Risk Assessment</h3>
-               <p className="text-sm text-gray-500 mb-6">Ignoring a notice is the worst thing you can do. Penalties can range from 50% to 200% of the tax sought to be evaded.</p>
-               <ul className="space-y-4">
-                 <li className="flex gap-4">
-                   <div className="w-8 h-8 rounded-full bg-red-50 flex items-center justify-center font-bold text-red-600">!</div>
-                   <p className="text-gray-600 text-sm italic">"Failure to comply with a notice under Section 142(1) can lead to Best Judgment Assessment."</p>
-                 </li>
-                 <li className="flex gap-4">
-                   <div className="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center font-bold text-blue-600">i</div>
-                   <p className="text-gray-600 text-sm italic">"Always check the DIN (Document Identification Number) to verify the notice's authenticity."</p>
-                 </li>
-               </ul>
-            </div>
-          </div>
-        </section>
 
-        {/* 3. PROCESS STEPS */}
-        <section className="py-16 px-4 bg-white border-t border-[#E5E2DA]">
-          <div className="max-w-7xl mx-auto text-center mb-12">
-            <h2 className="text-3xl font-extrabold text-black">Our Resolution Framework</h2>
-            <p className="text-gray-500 mt-2">A systematic approach to close your tax litigation</p>
-          </div>
-          <div className="max-w-5xl mx-auto grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-            {PROCESS_STEPS.map((s, i) => (
-              <div key={i} className="text-center p-6">
-                <div className="w-16 h-16 rounded-full bg-[#F4F3EE] flex items-center justify-center mx-auto mb-4 border-2 border-dashed border-[#C15F3C]/20 text-[#C15F3C] font-black text-xl">
-                  {s.step}
-                </div>
-                <h4 className="font-bold text-black mb-2">{s.title}</h4>
-                <p className="text-gray-500 text-xs leading-relaxed">{s.desc}</p>
+            {/* Documents Checklist */}
+            <div className="bg-white p-10 rounded-[40px] mb-16 border border-slate-200 shadow-sm text-center">
+              <h3 className="text-2xl font-bold text-slate-900 mb-8">Documents Required For Notice Response</h3>
+              <div className="flex flex-wrap justify-center gap-8">
+                {[
+                  { t: "TDS Certificate", s: "Form 16 / 16A" },
+                  { t: "Salary Slips", s: "Last 6-12 Months" },
+                  { t: "Notice Copy", s: "With Authenticated DIN" }
+                ].map((doc, i) => (
+                  <div key={i} className="max-w-[200px]">
+                    <div className="w-16 h-16 bg-amber-50 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-amber-100">
+                      <FileText className="text-amber-600" />
+                    </div>
+                    <div className="font-bold text-slate-800 text-sm">{doc.t}</div>
+                    <div className="text-xs text-slate-400 font-medium">{doc.s}</div>
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
+
+            {/* Related Guides */}
+            <div className="mb-16">
+              <h3 className="text-2xl font-bold text-slate-900 mb-8">Related Guides</h3>
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {[
+                  { title: "Income Tax E-Filing Guide", href: "/income-tax-efiling" },
+                  { title: "Business Tax Compliance", href: "/business-tax-filing" },
+                  { title: "Understanding Form 26AS", href: "/blog/form-26as-guide" },
+                  { title: "Penalty for Late Filing", href: "/blog/itr-late-filing-penalty" },
+                  { title: "How to check ITR Status", href: "/blog/check-itr-status" }
+                ].map((guide, i) => (
+                  <Link key={i} href={guide.href} className="group flex items-center justify-between p-4 bg-white border border-slate-100 rounded-xl shadow-sm hover:border-amber-200 transition-all">
+                    <span className="text-sm font-medium text-slate-600 group-hover:text-amber-800 transition-colors">{guide.title}</span>
+                    <ChevronRight size={16} className="text-slate-300 group-hover:text-amber-600 group-hover:translate-x-1 transition-all" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {/* Final CTA */}
+            <div className="text-center bg-[#C15F3C] text-white p-12 rounded-[40px] shadow-2xl relative overflow-hidden">
+              <div className="absolute bottom-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mb-32" />
+              <div className="relative z-10">
+                <h3 className="text-3xl font-bold mb-6">Resolve your Tax Notices Today</h3>
+                <p className="text-white/90 max-w-2xl mx-auto mb-8 leading-relaxed font-medium">
+                  DoStartup helps you handle income tax notices quickly and easily. Get expert support to prepare the right responses and stay compliant.
+                </p>
+                <div className="flex flex-col sm:flex-row justify-center gap-4">
+                  <Link href="#registration-form" className="bg-white text-[#C15F3C] px-10 py-4 rounded-full font-bold text-lg shadow-lg hover:bg-slate-50 transition-all">Submit My Notice</Link>
+                  <button onClick={() => window.open(`https://wa.me/919999644807`, "_blank")} className="flex items-center justify-center gap-2 border-2 border-white text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-[#C15F3C] transition-all">
+                    <MessageCircle size={20} /> Chat with Specialist
+                  </button>
+                </div>
+              </div>
+            </div>
+
           </div>
         </section>
 
-        {/* 4. PRICING */}
-        <section id="pricing" className="bg-[#F4F3EE] py-16 px-4">
-          <div className="max-w-7xl mx-auto">
+        <section id="pricing" className="py-12 px-4">
+          <div className="max-w-[1200px] mx-auto">
              <DynamicPricingSection category="Income Tax Notice" />
           </div>
         </section>
 
-        {/* 5. FAQ */}
         <FAQAccordion category="income-tax-notice" />
-
-        {/* 6. FINAL CTA */}
-        <section className="bg-[#F4F3EE] py-16 px-4">
-           <div className="max-w-5xl mx-auto bg-white rounded-[2.5rem] p-12 text-center shadow-sm border-2 border-[#E5E2DA] relative overflow-hidden">
-             <div className="relative z-10">
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-black mb-6">Resolve your <span className="text-[#C15F3C]">Tax Notices</span> Today</h2>
-                <div className="flex flex-col sm:flex-row justify-center gap-4 mb-10">
-                   <Link href="#registration-form" className="bg-[#C15F3C] text-white px-10 py-4 rounded-full font-bold text-lg hover:shadow-xl hover:-translate-y-1 transition-all">Submit My Notice</Link>
-                   <button onClick={() => window.open(`https://wa.me/919999644807`, "_blank")} className="flex items-center justify-center gap-2 border-2 border-[#C15F3C] text-[#C15F3C] px-10 py-4 rounded-full font-bold text-lg hover:bg-[#C15F3C] hover:text-white transition-all">
-                      <MessageCircle size={20} /> Chat with Specialist
-                   </button>
-                </div>
-                <div className="flex flex-wrap justify-center gap-8 text-gray-400 text-xs font-bold uppercase tracking-widest">
-                   <span className="flex items-center gap-2"><Shield size={16} /> 100% Confidential</span>
-                   <span className="flex items-center gap-2"><Users size={16} /> 5k+ Notices Resolved</span>
-                   <span className="flex items-center gap-2"><Briefcase size={16} /> Expert CA Support</span>
-                </div>
-             </div>
-           </div>
-        </section>
-
         <PopularSearches />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

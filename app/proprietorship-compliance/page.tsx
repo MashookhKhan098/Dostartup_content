@@ -11,7 +11,7 @@ import FAQAccordion from "../components/Faq";
 import PopularSearches from "../components/PopularSearches";
 
 const ASSETS = {
- logo: "/images/india-logo.jpg",
+ logo: "/logo2.png",
  heroBg: "/images/hero.png",
  whatsapp: "/images/whatsapp.png",
  ledgersBadge: "/images/ledgers-badge.png",

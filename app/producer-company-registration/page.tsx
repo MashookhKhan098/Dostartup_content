@@ -30,7 +30,7 @@ export default function ProducerCompanyRegistrationPage() {
               <div className="w-full md:w-56 flex-shrink-0">
                 <div className="w-full h-44 rounded-xl overflow-hidden border border-gray-200">
                   <img
-                    src="/images/company-compliance.jpg"
+                    src="/images/dostartup-compliance.png"
                     alt="Producer Company"
                     className="w-full h-full object-cover"
                   />

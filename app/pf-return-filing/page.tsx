@@ -12,7 +12,7 @@ import PopularSearches from "../components/PopularSearches";
 import SidebarCart from "../components/SidebarCart";
 
 const ASSETS = {
- logo: "/images/india-logo.jpg",
+ logo: "/logo2.png",
  heroBg: "/images/hero.png",
  whatsapp: "/images/whatsapp.png",
  docsImg: "/images/business-docs.png",

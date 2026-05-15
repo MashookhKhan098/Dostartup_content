@@ -79,7 +79,7 @@ export default function CommencementInc20aPage() {
         >
           <div className="absolute inset-0 rounded-2xl overflow-hidden">
             <img
-              src="/images/hero.png"
+              src="/images/dostartup-mca-hero.png"
               alt="hero-bg"
               className="w-full h-full object-cover"
             />
@@ -97,7 +97,7 @@ export default function CommencementInc20aPage() {
             <div className="w-full px-8">
               <div className="mx-auto max-w-[1180px] flex items-center gap-8">
                 <div className="w-7/12">
-                  <div className="bg-[rgba(0,0,0,0.45)] border border-[rgba(255,255,255,0.06)] rounded-2xl p-10 backdrop-blur-sm shadow-[0_20px_50px_rgba(2,6,23,0.6)]">
+                  <div className="bg-transparent p-10">
                     {/* Badge */}
                     <div className="inline-flex items-center gap-1.5 bg-amber-500/20 border border-amber-400/30 rounded-full px-3 py-1 mb-4">
                       <div className="w-1.5 h-1.5 bg-amber-400 rounded-full" />
@@ -349,7 +349,7 @@ export default function CommencementInc20aPage() {
 
               <div className="sticky top-28 bg-white p-4 rounded-xl border border-slate-100 shadow-sm">
               <img
-                src="/images/Screenshot (489).png"
+                src="/images/dostartup-compliance.png"
                 alt="ad"
                 className="w-full rounded-lg"
               />

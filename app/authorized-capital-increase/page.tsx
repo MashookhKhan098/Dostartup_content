@@ -17,18 +17,18 @@ import Footer from "../components/Footer";
 import PopularSearches from "../components/PopularSearches";
 
 const ASSETS = {
- logo: "/images/india-logo.jpg",
- hero: "/mnt/data/6ddb35b5-7190-4d8f-9f70-4c6f4f1683c7.png",
+ logo: "/logo2.png",
+ hero: "/images/dostartup-mca-hero.png",
  cards: {
-    compliance: "/images/company-compliance-india.png",
-    dinEKyc: "/images/din-ekyc.png",
+        compliance: "/images/dostartup-compliance.png",
+        dinEKyc: "/images/din.jpg",
   },
   footerBg: "/images/footer-bg.png",
-  ledgers: "/images/ledgers.png",
+    ledgers: "/images/ledgers.jpg",
  whatsapp: "/images/whatsapp.png",
  cartIcon: "/images/cart-icon.svg",
  indiaFlag: "/images/india-flag.png",
- adRight1: "/images/company-compliance.jpg",
+   adRight1: "/images/dostartup-compliance.png",
  dinEkyc: "/images/din.jpg",
 };
 

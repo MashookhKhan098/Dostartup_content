@@ -12,11 +12,11 @@ import PopularSearches from "../components/PopularSearches";
 import SidebarCart from "../components/SidebarCart";
 
 const ASSETS = {
-  logo: "/images/india-logo.jpg",
-  hero: "/images/company-compliance.jpg",
+  logo: "/logo2.png",
+  hero: "/images/dostartup-compliance.png",
   ledgers: "/images/ledgers.jpg",
   whatsapp: "/images/whatsapp.png",
-  companyCompliance: "/images/company-compliance.jpg",
+  companyCompliance: "/images/dostartup-compliance.png",
 };
 
 export default function ADT1FilingPage() {
@@ -274,7 +274,7 @@ export default function ADT1FilingPage() {
            </div>
 
            <div className="rounded-[40px] overflow-hidden shadow-2xl group border border-gray-100">
-             <img src="/images/company-compliance.jpg" alt="compliance" className="w-full h-auto grayscale transition-all duration-700 group-hover:grayscale-0" />
+             <img src="/images/dostartup-compliance.png" alt="compliance" className="w-full h-auto grayscale transition-all duration-700 group-hover:grayscale-0" />
              <div className="p-8 bg-white font-black text-center">
                 <div className="text-[14px] text-gray-900 mt-1 uppercase tracking-tighter">Company Compliance</div>
              </div>

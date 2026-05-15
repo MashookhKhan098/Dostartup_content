@@ -18,36 +18,18 @@ import {
   MessageCircle,
   Users,
   ShieldCheck,
-  ChevronRight,
-  TrendingUp,
   Fingerprint,
+  Info,
+  HelpCircle,
+  Layout,
+  ChevronRight,
 } from "lucide-react";
 
-// ─────────────────────────────────────────────
-// DATA
-// ─────────────────────────────────────────────
-const FEATURES = [
-  { icon: <FileText size={20} className="text-[#C15F3C]" />, title: "Full Application", desc: "End-to-end filing of Form 49B with the Income Tax Department for quick TAN allocation." },
-  { icon: <ShieldCheck size={20} className="text-[#C15F3C]" />, title: "Verification", desc: "Pre-submission audit of your PAN and office address to ensure 100% approval rate." },
-  { icon: <TrendingUp size={20} className="text-[#C15F3C]" />, title: "TDS Compliance", desc: "Expert guidance on how to quote TAN and manage quarterly TDS/TCS returns." },
-  { icon: <Clock size={20} className="text-[#C15F3C]" />, title: "Speedy Delivery", desc: "Acknowledgement number generated within 24 hours for immediate use in business." },
-];
-
-const COMPLIANCE_STEPS = [
-  { step: "01", title: "Apply Online", desc: "Fill our simple form and select your service package." },
-  { step: "02", title: "Submit Documents", desc: "Upload PAN and address proof to our secure portal." },
-  { step: "03", title: "Govt Processing", desc: "We file Form 49B and handle any dept queries." },
-  { step: "04", title: "TAN Allotted", desc: "Receive your unique 10-digit TAN number via email." },
-];
-
-// ─────────────────────────────────────────────
-// MAIN PAGE
-// ─────────────────────────────────────────────
 export default function TanRegistrationPage() {
   return (
-    <>
+    <div className="min-h-screen bg-[#F4F3EE] font-sans">
       <Navbar />
-      <main className="min-h-screen bg-[#F4F3EE] font-sans">
+      <main>
         <TanRegistrationHero
           heading="TAN"
           headingHighlight="Registration"
@@ -61,126 +43,228 @@ export default function TanRegistrationPage() {
           buttonText="Register for TAN"
         />
 
-        {/* 1. WHY TAN IS IMPORTANT */}
-        <section className="py-16 px-4 bg-white border-b border-[#E5E2DA]">
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-12">
-              <span className="text-[#C15F3C] text-xs font-bold uppercase tracking-widest bg-[#C15F3C]/5 px-4 py-1 rounded-full mb-4 inline-block">Official Compliance</span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-black">Mandatory for Every Deductor</h2>
-              <p className="text-gray-500 mt-4 max-w-2xl mx-auto">TAN is a 10-digit alpha-numeric number required by all persons responsible for deducting or collecting tax at source.</p>
-            </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {FEATURES.map((f, i) => (
-                <div key={i} className="p-8 rounded-[2rem] bg-[#F4F3EE]/50 border-2 border-transparent hover:border-[#C15F3C]/20 hover:bg-white hover:shadow-xl transition-all group">
-                  <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 transition-transform">
-                    {f.icon}
-                  </div>
-                  <h3 className="text-black font-bold text-lg mb-3">{f.title}</h3>
-                  <p className="text-gray-500 text-sm leading-relaxed">{f.desc}</p>
+        <section className="py-12 px-4">
+          <div className="max-w-[1200px] mx-auto px-6 sm:px-10 py-12 bg-white rounded-[2.5rem] shadow-sm border border-slate-200">
+            
+            {/* Introduction */}
+            <div className="mb-16">
+              <h2 className="text-3xl font-bold text-amber-800 mb-6">TAN Registration</h2>
+              <p className="text-slate-600 mb-6 leading-relaxed">
+                In India, it is mandatory for businesses to have a Tax Deduction Account Number (TAN). This number is issued by the Income Tax Department and is used as a unique identifier for individuals or entities responsible for deducting or collecting Tax at source. It is compulsory to mention the TAN in all TDS returns and on other documents related to income tax procedures. Non-compliance may lead to penalties.
+              </p>
+              <p className="text-slate-600 mb-8 leading-relaxed">
+                <strong>DoStartup</strong> can help both individuals and companies with their TAN application online and secure their company TAN Number (Tax Deduction and Collection Account Number) in a prompt and efficient manner. Leveraging our proficiency in tax and regulatory affairs, <strong>DoStartup</strong> makes the complex TAN Registration process straightforward.
+              </p>
+              
+              <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm flex gap-6 items-start">
+                <div className="w-12 h-12 bg-amber-50 rounded-2xl flex items-center justify-center shrink-0">
+                  <Fingerprint className="text-amber-600" />
                 </div>
-              ))}
+                <div>
+                  <h3 className="font-bold text-slate-900 mb-2">What is TAN Registration Number?</h3>
+                  <p className="text-slate-600 text-sm leading-relaxed">
+                    TAN, or Tax Deduction and Collection Account Number, is a unique 10-digit alphanumeric identifier issued by the Income Tax Department. It's primarily used by individuals or entities responsible for deducting or collecting Tax at source (TDS/TCS).
+                  </p>
+                </div>
+              </div>
             </div>
-          </div>
-        </section>
 
-        {/* 2. WHO NEEDS TAN? */}
-        <section className="py-16 px-4 bg-[#F4F3EE]">
-          <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-black mb-6 leading-tight">Does your business <span className="text-[#C15F3C]">need a TAN?</span></h2>
-              <p className="text-gray-600 text-lg mb-8">If you pay salary, rent, or professional fees above certain limits, you must deduct TDS and deposit it using a TAN.</p>
-              <div className="space-y-4">
+            {/* TAN Configuration */}
+            <div className="mb-16">
+              <h3 className="text-2xl font-bold text-slate-900 mb-8">TAN Number: Definition and Configuration</h3>
+              <div className="grid md:grid-cols-3 gap-6">
                 {[
-                  { title: "Proprietorships", desc: "If turnover exceeds audit limits or paying salaries." },
-                  { title: "Companies/LLPs", desc: "Mandatory for all registered corporate entities." },
-                  { title: "NGOs/Trusts", desc: "Required for processing donations and payouts." },
-                ].map((e, i) => (
-                  <div key={i} className="flex gap-4 items-start bg-white p-4 rounded-2xl border border-[#E5E2DA] shadow-sm">
-                    <CheckCircle className="text-[#C15F3C] mt-1 shrink-0" size={20} />
-                    <div>
-                      <h4 className="font-bold text-black">{e.title}</h4>
-                      <p className="text-gray-500 text-sm">{e.desc}</p>
-                    </div>
+                  { title: "First 4 Characters", desc: "Initial 3 represent jurisdiction; 4th is the first letter of the entity/individual name.", type: "Alphabetic" },
+                  { title: "Middle 5 Characters", desc: "These central five characters are system-generated unique numbers.", type: "Numeric" },
+                  { title: "Final Character", desc: "The concluding character is a system-generated unique letter.", type: "Alphabetic" }
+                ].map((item, i) => (
+                  <div key={i} className="p-6 bg-white border border-slate-100 rounded-2xl shadow-sm">
+                    <div className="text-amber-600 font-black text-xs mb-2 uppercase tracking-widest">{item.type}</div>
+                    <h4 className="font-bold text-slate-800 mb-2">{item.title}</h4>
+                    <p className="text-slate-500 text-xs leading-relaxed">{item.desc}</p>
                   </div>
                 ))}
               </div>
             </div>
-            <div className="bg-white rounded-[2.5rem] p-10 shadow-sm border-2 border-[#E5E2DA] relative overflow-hidden">
-               <div className="absolute top-0 right-0 p-8 opacity-10">
-                  <Fingerprint size={120} className="text-[#C15F3C]" />
-               </div>
-               <h3 className="font-bold text-xl mb-6 flex items-center gap-2"><ShieldCheck className="text-[#C15F3C]" /> The TAN Format</h3>
-               <p className="text-sm text-gray-500 mb-6">A TAN consists of 10 alphanumeric characters (e.g., MUMB12345C):</p>
-               <ul className="space-y-4">
-                 <li className="flex gap-4">
-                   <div className="w-8 h-8 rounded-full bg-[#C15F3C]/10 flex items-center justify-center font-bold text-[#C15F3C]">1</div>
-                   <p className="text-gray-600 text-sm">First 3 letters: City/Region code.</p>
-                 </li>
-                 <li className="flex gap-4">
-                   <div className="w-8 h-8 rounded-full bg-[#C15F3C]/10 flex items-center justify-center font-bold text-[#C15F3C]">2</div>
-                   <p className="text-gray-600 text-sm">4th letter: Initial of the entity name.</p>
-                 </li>
-                 <li className="flex gap-4">
-                   <div className="w-8 h-8 rounded-full bg-[#C15F3C]/10 flex items-center justify-center font-bold text-[#C15F3C]">3</div>
-                   <p className="text-gray-600 text-sm">Next 5 digits & last letter: System generated.</p>
-                 </li>
-               </ul>
-            </div>
-          </div>
-        </section>
 
-        {/* 3. PROCESS STEPS */}
-        <section className="py-16 px-4 bg-white border-t border-[#E5E2DA]">
-          <div className="max-w-7xl mx-auto text-center mb-12">
-            <h2 className="text-3xl font-extrabold text-black">TAN Allocation Process</h2>
-            <p className="text-gray-500 mt-2">Smooth and digital application from start to finish</p>
-          </div>
-          <div className="max-w-5xl mx-auto grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-            {COMPLIANCE_STEPS.map((s, i) => (
-              <div key={i} className="text-center p-6">
-                <div className="w-16 h-16 rounded-full bg-[#F4F3EE] flex items-center justify-center mx-auto mb-4 border-2 border-dashed border-[#C15F3C]/20 text-[#C15F3C] font-black text-xl">
-                  {s.step}
-                </div>
-                <h4 className="font-bold text-black mb-2">{s.title}</h4>
-                <p className="text-gray-500 text-xs leading-relaxed">{s.desc}</p>
+            {/* Importance & Eligibility */}
+            <div className="grid md:grid-cols-2 gap-12 mb-16">
+              <div>
+                <h3 className="text-2xl font-bold text-slate-900 mb-6">Who Should Obtain a TAN?</h3>
+                <p className="text-slate-600 text-sm leading-relaxed mb-6">
+                  Any individual or organization that needs to deduct Tax at source during certain transactions, such as salary distributions, contractor payments, or rent payments exceeding regulatory thresholds.
+                </p>
+                <ul className="space-y-4">
+                  {[
+                    "Employers deducting TDS on salaries",
+                    "Businesses paying contractors or rent",
+                    "Entities making payments subject to TDS",
+                    "Branch offices making taxable payments"
+                  ].map((item, i) => (
+                    <li key={i} className="flex gap-3 text-slate-600 text-sm font-medium">
+                      <CheckCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" /> {item}
+                    </li>
+                  ))}
+                </ul>
               </div>
-            ))}
+              <div className="bg-[#C15F3C] text-white p-8 rounded-[2.5rem] shadow-xl relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16" />
+                <h3 className="text-xl font-bold mb-4 relative z-10 text-white">Importance of Securing a TAN</h3>
+                <p className="text-white/90 text-sm leading-relaxed mb-6 relative z-10">
+                  As per <strong>Section 203A</strong> of the Income-tax Act, 1961, any entity tasked with deducting tax at source MUST obtain a TAN and incorporate it into TDS returns, challans, and certificates.
+                </p>
+                <div className="p-4 bg-white/20 rounded-xl border border-white/20 text-xs font-bold uppercase tracking-widest text-center relative z-10 text-white">
+                  Lifetime Validity once issued
+                </div>
+              </div>
+            </div>
+
+            {/* Process Steps */}
+            <div className="mb-16">
+              <h3 className="text-2xl font-bold text-slate-900 mb-10 text-center">TAN Registration Process</h3>
+              <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
+                {[
+                  "Collect Documents", "Fill Form 49B", "Submit to Portal", "Pay Processing Fee", "Receive Allotment"
+                ].map((step, i) => (
+                  <div key={i} className="text-center">
+                    <div className="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center text-amber-800 font-bold mx-auto mb-3 border-2 border-amber-200">
+                      {i + 1}
+                    </div>
+                    <div className="text-[10px] font-bold text-slate-700 uppercase tracking-tight leading-tight px-2">{step}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Practical Tips & Features */}
+            <div className="grid md:grid-cols-2 gap-8 mb-16">
+              <div className="p-8 bg-white border border-slate-200 rounded-3xl shadow-sm">
+                <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                  <Info className="w-5 h-5 text-amber-600" /> Practical Tips
+                </h3>
+                <p className="text-slate-600 text-sm leading-relaxed">
+                  Always double-check your PAN and registered office address before submitting. Keep scanned copies of supporting documents ready for faster online submission. Ensure the form is filled legibly to avoid delays.
+                </p>
+              </div>
+              <div className="p-8 bg-white border border-slate-200 rounded-3xl shadow-sm">
+                <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+                  <ShieldCheck className="w-5 h-5 text-amber-600" /> Features & Advantages
+                </h3>
+                <ul className="space-y-2 text-xs text-slate-500 font-bold">
+                  <li className="flex items-center gap-2">• Lifetime validity once issued</li>
+                  <li className="flex items-center gap-2">• Mandatory for all TDS/TCS documents</li>
+                  <li className="flex items-center gap-2">• Simplifies tax reconciliation & tracking</li>
+                </ul>
+              </div>
+            </div>
+
+            {/* Common Issues & Resolutions */}
+            <div className="mb-16">
+              <h3 className="text-2xl font-bold text-slate-900 mb-8">Common Issues and Resolutions</h3>
+              <div className="grid md:grid-cols-2 gap-6">
+                {[
+                  { q: "Mismatch in PAN details", a: "Ensure PAN spelling and DOB matches government records. Update PAN if needed." },
+                  { q: "Incorrect office address", a: "Use official utility bills or rent agreements; verify postal pin code." },
+                  { q: "Delayed processing", a: "Check status on NSDL portal using the acknowledgement number." },
+                  { q: "Bank refuses TDS deposit", a: "Always ensure TAN is quoted; banks may reject deposits without it." }
+                ].map((item, i) => (
+                  <div key={i} className="p-6 bg-white border border-slate-100 rounded-2xl shadow-sm">
+                    <h4 className="font-bold text-amber-800 text-sm mb-2">{item.q}</h4>
+                    <p className="text-slate-500 text-xs leading-relaxed">{item.a}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Use Cases */}
+            <div className="mb-16">
+              <h3 className="text-2xl font-bold text-slate-900 mb-6">Use Cases</h3>
+              <p className="text-slate-600 mb-8 leading-relaxed">
+                TAN is required across several scenarios, many of which are listed here to help you decide if you need to apply:
+              </p>
+              <div className="grid md:grid-cols-3 gap-6">
+                {[
+                  { title: "Salary Payments", desc: "Employers deducting TDS on salary distributions to employees." },
+                  { title: "Contractor & Rent", desc: "Businesses deducting TDS on contractor payments, rent, or commission." },
+                  { title: "Branch Offices", desc: "Branch offices making taxable payments where individual TAN quoting is required." }
+                ].map((item, i) => (
+                  <div key={i} className="p-6 bg-white border border-slate-200 rounded-2xl shadow-sm">
+                    <div className="w-10 h-10 bg-amber-50 rounded-full flex items-center justify-center mb-4">
+                      <Briefcase size={18} className="text-amber-600" />
+                    </div>
+                    <h4 className="font-bold text-slate-800 mb-2">{item.title}</h4>
+                    <p className="text-slate-500 text-xs leading-relaxed">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Key Documents */}
+            <div className="bg-white p-10 rounded-[40px] mb-16 border border-slate-200 shadow-sm">
+              <h3 className="text-2xl font-bold text-slate-900 mb-8 text-center">Key Documents for TAN Application</h3>
+              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                {[
+                  "Form 49B Application", "PAN Card copy", "Proof of Office Address", "Passport Photo (if individual)"
+                ].map((doc, i) => (
+                  <div key={i} className="bg-white p-4 rounded-2xl border border-slate-200 text-center shadow-sm">
+                    <div className="w-8 h-8 bg-amber-100 rounded-lg flex items-center justify-center mx-auto mb-3">
+                      <FileText size={16} className="text-amber-600" />
+                    </div>
+                    <div className="text-xs font-bold text-slate-700">{doc}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Related Guides */}
+            <div className="mb-16">
+              <h3 className="text-2xl font-bold text-slate-900 mb-8">Related Guides</h3>
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {[
+                  { title: "Private Limited Company Registration", href: "/company-registration" },
+                  { title: "Current Account for Pvt Ltd Company", href: "/blog/current-account-opening" },
+                  { title: "Proprietorship to Private Limited", href: "/proprietorship-to-private-limited" },
+                  { title: "How to apply for PAN online", href: "/pan-registration" },
+                  { title: "GST registration for businesses", href: "/gst-registration" }
+                ].map((guide, i) => (
+                  <Link key={i} href={guide.href} className="group flex items-center justify-between p-4 bg-white border border-slate-100 rounded-xl shadow-sm hover:border-amber-200 transition-all">
+                    <span className="text-sm font-medium text-slate-600 group-hover:text-amber-800 transition-colors">{guide.title}</span>
+                    <ChevronRight size={16} className="text-slate-300 group-hover:text-amber-600 group-hover:translate-x-1 transition-all" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {/* Final CTA */}
+            <div className="text-center bg-[#C15F3C] text-white p-12 rounded-[40px] shadow-2xl relative overflow-hidden">
+              <div className="absolute bottom-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mb-32" />
+              <div className="relative z-10">
+                <h3 className="text-3xl font-bold mb-6">Ready to get your TAN Allotted?</h3>
+                <p className="text-white/90 max-w-2xl mx-auto mb-8 leading-relaxed font-medium">
+                  DoStartup makes the complex TAN Registration process straightforward. Our expert-assisted service ensures 100% compliance.
+                </p>
+                <div className="flex flex-col sm:flex-row justify-center gap-4">
+                  <Link href="#registration-form" className="bg-white text-[#C15F3C] px-10 py-4 rounded-full font-bold text-lg shadow-lg hover:bg-slate-50 transition-all">Apply for TAN Now</Link>
+                  <button onClick={() => window.open(`https://wa.me/919999644807`, "_blank")} className="flex items-center justify-center gap-2 border-2 border-white text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-[#C15F3C] transition-all">
+                    <MessageCircle size={20} /> Chat with Expert
+                  </button>
+                </div>
+              </div>
+            </div>
+
           </div>
         </section>
 
-        {/* 4. PRICING */}
-        <section id="pricing" className="bg-[#F4F3EE] py-16 px-4">
-          <div className="max-w-7xl mx-auto">
+        <section id="pricing" className="py-12 px-4">
+          <div className="max-w-[1200px] mx-auto">
              <DynamicPricingSection category="tan-registration" />
           </div>
         </section>
 
-        {/* 5. FAQ */}
         <FAQAccordion category="tan-registration" />
-
-        {/* 6. FINAL CTA */}
-        <section className="bg-[#F4F3EE] py-16 px-4">
-           <div className="max-w-5xl mx-auto bg-white rounded-[2.5rem] p-12 text-center shadow-sm border-2 border-[#E5E2DA] relative overflow-hidden">
-             <div className="relative z-10">
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-black mb-6">Ready to get your <span className="text-[#C15F3C]">TAN Allotted?</span></h2>
-                <div className="flex flex-col sm:flex-row justify-center gap-4 mb-10">
-                   <Link href="#registration-form" className="bg-[#C15F3C] text-white px-10 py-4 rounded-full font-bold text-lg hover:shadow-xl hover:-translate-y-1 transition-all">Apply Now</Link>
-                   <button onClick={() => window.open(`https://wa.me/919999644807`, "_blank")} className="flex items-center justify-center gap-2 border-2 border-[#C15F3C] text-[#C15F3C] px-10 py-4 rounded-full font-bold text-lg hover:bg-[#C15F3C] hover:text-white transition-all">
-                      <MessageCircle size={20} /> Chat with Expert
-                   </button>
-                </div>
-                <div className="flex flex-wrap justify-center gap-8 text-gray-400 text-xs font-bold uppercase tracking-widest">
-                   <span className="flex items-center gap-2"><Shield size={16} /> Official Filing</span>
-                   <span className="flex items-center gap-2"><Users size={16} /> 25k+ TANs Allotted</span>
-                   <span className="flex items-center gap-2"><Briefcase size={16} /> Lifetime Validity</span>
-                </div>
-             </div>
-           </div>
-        </section>
-
         <PopularSearches />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

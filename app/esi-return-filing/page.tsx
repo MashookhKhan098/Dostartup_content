@@ -18,7 +18,7 @@ import Footer from "../components/Footer";
 import PopularSearches from "../components/PopularSearches";
 
 const ASSETS = {
-  logo: "/images/india-logo.jpg",
+  logo: "/logo2.png",
   heroBg: "/images/hero.png",
   whatsapp: "/images/whatsapp.png",
   docsImg: "/images/business-docs.png",

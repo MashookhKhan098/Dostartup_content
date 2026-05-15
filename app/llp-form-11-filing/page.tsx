@@ -10,7 +10,7 @@ import PopularSearches from "../components/PopularSearches";
 import Footer from "../components/Footer";
 
 const ASSETS = {
-  logo: "/images/india-logo.jpg",
+  logo: "/logo2.png",
   hero: "/images/registered-office-change.png",
   whatsapp: "/images/whatsapp.png",
   din: "/images/din.jpg",
@@ -257,7 +257,7 @@ export default function LLPForm11Filing(): React.ReactElement {
                   </div>
                   <div className="bg-gray-100 p-8 flex justify-center items-center">
                      <div className="w-40 h-40 rounded-full overflow-hidden border-4 border-white shadow-lg relative z-10 scale-110">
-                        <img src="/images/company-compliance.jpg" alt="LLP Compliance" className="w-full h-full object-cover" />
+                        <img src="/images/dostartup-compliance.png" alt="LLP Compliance" className="w-full h-full object-cover" />
                         <div className="absolute inset-0 bg-black/5" />
                      </div>
                   </div>

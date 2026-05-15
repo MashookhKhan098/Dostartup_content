@@ -8,8 +8,8 @@ import Footer from "../components/Footer";
 import PopularSearches from "../components/PopularSearches";
 
 const ASSETS = {
-  logo: "/images/india-logo.jpg",
-  hero: "/images/company-compliance.jpg",
+  logo: "/logo2.png",
+  hero: "/images/dostartup-compliance.png",
 };
 
 export default function OPCCompliancePage(): React.ReactElement {
@@ -66,12 +66,12 @@ export default function OPCCompliancePage(): React.ReactElement {
                 </button>
               </form>
             </div>
-            <div className="banner-media">
-              <div className="media-frame">
+            <div className="banner-media flex justify-center">
+              <div className="media-frame w-full max-w-[420px]">
                 <img
                   src={ASSETS.hero}
                   alt="OPC compliance"
-                  className="w-full h-[420px] object-contain"
+                  className="w-full h-auto object-contain rounded-2xl shadow-xl"
                 />
                 <div className="media-badge bg-gradient-to-r from-amber-600 to-amber-700">OPC Compliance Simplified</div>
               </div>
@@ -128,7 +128,7 @@ export default function OPCCompliancePage(): React.ReactElement {
 
             <div className="grid md:grid-cols-3 gap-6">
               <div className="bg-white rounded-xl border border-slate-200 shadow p-6 hover:border-amber-200 transition-colors">
-                <img src="/images/company-compliance.jpg" className="w-full h-40 object-contain mb-4" />
+                <img src="/images/dostartup-compliance.png" className="w-full h-40 object-contain mb-4" />
                 <h3 className="text-lg font-bold text-amber-800 mb-2">Annual ROC Filings</h3>
                 <p className="text-slate-600 text-sm leading-6">AOC-4, MGT-7A, financial statements & board reports.</p>
               </div>
@@ -140,7 +140,7 @@ export default function OPCCompliancePage(): React.ReactElement {
               </div>
 
               <div className="bg-white rounded-xl border border-slate-200 shadow p-6 hover:border-amber-200 transition-colors">
-                <img src="/images/itr-forms.png" className="w-full h-40 object-contain mb-4" />
+                <img src="/images/itr-forms-dostartup.png" className="w-full h-40 object-contain mb-4" />
                 <h3 className="text-lg font-bold text-amber-800 mb-2">Income Tax Filing</h3>
                 <p className="text-slate-600 text-sm leading-6">ITR-6 filing with bookkeeping, TDS, GST & financials.</p>
               </div>
@@ -256,7 +256,7 @@ export default function OPCCompliancePage(): React.ReactElement {
           <div className="max-w-[1200px] mx-auto px-4">
             <div className="text-center mb-12">
               <h2 className="text-3xl font-bold text-amber-800 mb-4 font-bold">Why 3,50,000+ Businesses Choose Us</h2>
-              <p className="text-slate-600 max-w-2xl mx-auto font-bold">India's most trusted platform for compliance, accounting, GST, taxation & registrations.</p>
+              <p className="text-slate-600 max-w-2xl mx-auto font-bold">DoStartup — your trusted partner for compliance, accounting, GST, taxation & registrations.</p>
             </div>
             
             <div className="grid md:grid-cols-3 gap-8">
@@ -297,8 +297,8 @@ export default function OPCCompliancePage(): React.ReactElement {
         .hero-input { flex: 1; background: #fff; padding: 14px 24px; border-radius: 999px; border: 1px solid #e1e8f2; font-size: 14px; outline: none; }
         .hero-button { background: #C15F3C; color: #fff; padding: 14px 28px; border-radius: 999px; font-weight: 700; border: none; cursor: pointer; transition: 0.3s; }
         .hero-button:hover { background: #A94E30; }
-        .media-frame { position: relative; border-radius: 20px; overflow: hidden; background: #fff; padding: 10px; border: 2px solid white; box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
-        .media-badge { position: absolute; bottom: 20px; left: 20px; color: #fff; padding: 10px 20px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+        .media-frame { position: relative; border-radius: 20px; overflow: hidden; background: transparent; padding: 0; box-shadow: 0 20px 40px rgba(0,0,0,0.05); }
+        .media-badge { position: absolute; bottom: 20px; right: 20px; color: #fff; padding: 10px 20px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 10; }
         .benefits-section.boxed { padding: 40px 16px; }
         .benefits-inner { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
         .benefit-card { background: white; border-radius: 16px; padding: 32px; border: 1px solid #e1e8f2; text-align: center; }

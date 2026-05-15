@@ -9,7 +9,7 @@ import FAQAccordion from "../components/Faq";
 import Footer from "../components/Footer";
 
 const ASSETS = {
-  logo: "/images/india-logo.jpg",
+  logo: "/logo2.png",
   heroBg: "/images/hero.png",
   whatsapp: "/images/whatsapp.png",
   hrPeople: "/images/hr-payroll.png",

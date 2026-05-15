@@ -18,37 +18,20 @@ import {
   MessageCircle,
   Users,
   ShieldCheck,
-  ChevronRight,
-  TrendingUp,
   Receipt,
   PieChart,
+  Layout,
+  UserCheck,
+  Settings,
+  Calendar,
+  ChevronRight,
 } from "lucide-react";
 
-// ─────────────────────────────────────────────
-// DATA
-// ─────────────────────────────────────────────
-const FEATURES = [
-  { icon: <FileText size={20} className="text-[#C15F3C]" />, title: "Return Preparation", desc: "Expert preparation of Form 24Q (Salary), 26Q (Non-Salary), and 27Q (Foreign payments)." },
-  { icon: <Receipt size={20} className="text-[#C15F3C]" />, title: "Challan Mapping", desc: "Precise reconciliation of TDS payments with government challans to avoid mismatches." },
-  { icon: <PieChart size={20} className="text-[#C15F3C]" />, title: "Form 16/16A", desc: "Automated generation and distribution of TDS certificates to employees and vendors." },
-  { icon: <ShieldCheck size={20} className="text-[#C15F3C]" />, title: "Notice Response", desc: "Professional assistance in responding to TDS defaults and interest notices from TRACES." },
-];
-
-const COMPLIANCE_STEPS = [
-  { step: "01", title: "Collect Data", desc: "Provide details of payments made and TDS deducted during the quarter." },
-  { step: "02", title: "Challan Audit", desc: "Our team verifies if all taxes were deposited correctly with the right section codes." },
-  { step: "03", title: "Return Filing", desc: "We prepare the .fvu file and file it through TIN-FC or online portals." },
-  { step: "04", title: "Form Issue", desc: "Receive the acknowledgement and generated TDS certificates (Form 16/16A)." },
-];
-
-// ─────────────────────────────────────────────
-// MAIN PAGE
-// ─────────────────────────────────────────────
 export default function TdsReturnFilingPage() {
   return (
-    <>
+    <div className="min-h-screen bg-[#F4F3EE] font-sans">
       <Navbar />
-      <main className="min-h-screen bg-[#F4F3EE] font-sans">
+      <main>
         <TdsReturnFilingHero
           heading="TDS Return"
           headingHighlight="Filing"
@@ -62,127 +45,176 @@ export default function TdsReturnFilingPage() {
           buttonText="Start TDS Filing"
         />
 
-        {/* 1. CORE BENEFITS */}
-        <section className="py-16 px-4 bg-white border-b border-[#E5E2DA]">
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-12">
-              <span className="text-[#C15F3C] text-xs font-bold uppercase tracking-widest bg-[#C15F3C]/5 px-4 py-1 rounded-full mb-4 inline-block">Managed Compliance</span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-black">Expert-Led TDS Filing</h2>
-              <p className="text-gray-500 mt-4 max-w-2xl mx-auto">Don't risk tax notices. Our chartered accountants handle the complexities of TDS sections and challan reconciliations for you.</p>
-            </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {FEATURES.map((f, i) => (
-                <div key={i} className="p-8 rounded-[2rem] bg-[#F4F3EE]/50 border-2 border-transparent hover:border-[#C15F3C]/20 hover:bg-white hover:shadow-xl transition-all group">
-                  <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 transition-transform">
-                    {f.icon}
-                  </div>
-                  <h3 className="text-black font-bold text-lg mb-3">{f.title}</h3>
-                  <p className="text-gray-500 text-sm leading-relaxed">{f.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* 2. DEADLINES & PENALTIES */}
-        <section className="py-16 px-4 bg-[#F4F3EE]">
-          <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-black mb-6 leading-tight">Stay Ahead of <span className="text-[#C15F3C]">TDS Deadlines</span></h2>
-              <p className="text-gray-600 text-lg mb-8">Late filing of TDS returns attracts a penalty of ₹200 per day under Section 234E. We ensure your returns are filed well before the due date.</p>
-              <div className="space-y-4">
+        <section className="py-12 px-4">
+          <div className="max-w-[1200px] mx-auto px-6 sm:px-10 py-12 bg-white rounded-[2.5rem] shadow-sm border border-slate-200">
+            
+            {/* Services Offered */}
+            <div className="mb-16">
+              <h2 className="text-3xl font-bold text-amber-800 mb-6 text-center">Services Offered</h2>
+              <p className="text-slate-600 mb-10 text-center max-w-2xl mx-auto">
+                We provide comprehensive accounting support tailored to meet the day-to-day financial needs of your business.
+              </p>
+              
+              <div className="grid md:grid-cols-2 gap-6">
                 {[
-                  { title: "Quarter 1", desc: "Due by 31st July (For Apr - Jun deductions)." },
-                  { title: "Quarter 2", desc: "Due by 31st October (For Jul - Sep deductions)." },
-                  { title: "Quarter 3", desc: "Due by 31st January (For Oct - Dec deductions)." },
-                  { title: "Quarter 4", desc: "Due by 31st May (For Jan - Mar deductions)." },
-                ].map((e, i) => (
-                  <div key={i} className="flex gap-4 items-start bg-white p-4 rounded-2xl border border-[#E5E2DA] shadow-sm">
-                    <Clock className="text-[#C15F3C] mt-1 shrink-0" size={20} />
-                    <div>
-                      <h4 className="font-bold text-black">{e.title}</h4>
-                      <p className="text-gray-500 text-sm">{e.desc}</p>
+                  { 
+                    icon: <Layout className="text-amber-600" />, 
+                    title: "Access to LEDGERS", 
+                    desc: "Record and review TDS deductions, challans, and payments in real time with automated calculation, PAN validation, and a clear audit trail—inside one shared workspace." 
+                  },
+                  { 
+                    icon: <FileText className="text-amber-600" />, 
+                    title: "TDS Return Filing", 
+                    desc: "Preparation and filing of all TDS returns (Form 24Q, 26Q, 27Q), reconciliation with challans, automated due-date tracking, and timely submission to avoid penalties." 
+                  },
+                  { 
+                    icon: <PieChart className="text-amber-600" />, 
+                    title: "Summary & Reports", 
+                    desc: "Monthly and quarterly TDS summaries, deduction statements, mismatch reports, and year-end Form 16/16A generation—ensuring full visibility." 
+                  },
+                  { 
+                    icon: <ShieldCheck className="text-amber-600" />, 
+                    title: "Deductor–Deductee Reconciliation", 
+                    desc: "Matching TDS deducted and deposited with TDS credit appearing in Form 26AS/AIS to avoid mismatches and notices." 
+                  }
+                ].map((service, i) => (
+                  <div key={i} className="p-8 bg-white border border-slate-100 rounded-3xl shadow-sm hover:border-amber-200 transition-colors">
+                    <div className="w-12 h-12 bg-amber-50 rounded-2xl flex items-center justify-center mb-6">
+                      {service.icon}
                     </div>
+                    <h3 className="text-xl font-bold text-slate-900 mb-4">{service.title}</h3>
+                    <p className="text-slate-600 text-sm leading-relaxed">{service.desc}</p>
                   </div>
                 ))}
               </div>
             </div>
-            <div className="bg-white rounded-[2.5rem] p-10 shadow-sm border-2 border-[#E5E2DA] relative overflow-hidden">
-               <h3 className="font-bold text-xl mb-6 flex items-center gap-2 text-red-600"><AlertCircle /> Common TDS Sections</h3>
-               <div className="space-y-4">
-                 <div className="p-4 bg-gray-50 rounded-xl border border-gray-100">
-                    <p className="font-bold text-black">Section 192</p>
-                    <p className="text-xs text-gray-500">TDS on Salary Payments (Form 24Q)</p>
-                 </div>
-                 <div className="p-4 bg-gray-50 rounded-xl border border-gray-100">
-                    <p className="font-bold text-black">Section 194C</p>
-                    <p className="text-xs text-gray-500">Payments to Contractors (Form 26Q)</p>
-                 </div>
-                 <div className="p-4 bg-gray-50 rounded-xl border border-gray-100">
-                    <p className="font-bold text-black">Section 194J</p>
-                    <p className="text-xs text-gray-500">Professional or Technical Fees (Form 26Q)</p>
-                 </div>
-                 <div className="p-4 bg-gray-50 rounded-xl border border-gray-100">
-                    <p className="font-bold text-black">Section 194I</p>
-                    <p className="text-xs text-gray-500">Rent on Land, Building or Machinery (Form 26Q)</p>
-                 </div>
-               </div>
-            </div>
-          </div>
-        </section>
 
-        {/* 3. PROCESS STEPS */}
-        <section className="py-16 px-4 bg-white border-t border-[#E5E2DA]">
-          <div className="max-w-7xl mx-auto text-center mb-12">
-            <h2 className="text-3xl font-extrabold text-black">Our Filing Workflow</h2>
-            <p className="text-gray-500 mt-2">Zero-error processing for your quarterly compliance</p>
-          </div>
-          <div className="max-w-5xl mx-auto grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-            {COMPLIANCE_STEPS.map((s, i) => (
-              <div key={i} className="text-center p-6">
-                <div className="w-16 h-16 rounded-full bg-[#F4F3EE] flex items-center justify-center mx-auto mb-4 border-2 border-dashed border-[#C15F3C]/20 text-[#C15F3C] font-black text-xl">
-                  {s.step}
-                </div>
-                <h4 className="font-bold text-black mb-2">{s.title}</h4>
-                <p className="text-gray-500 text-xs leading-relaxed">{s.desc}</p>
+            {/* How It Works */}
+            <div className="mb-16">
+              <h3 className="text-2xl font-bold text-slate-900 mb-10 text-center">How It Works</h3>
+              <div className="grid md:grid-cols-3 gap-8">
+                {[
+                  { icon: <UserCheck />, title: "Assign Accountant", desc: "You get a named accountant familiar with your industry and a clear kickoff checklist." },
+                  { icon: <Settings />, title: "System Setup", desc: "Connect bank feeds, import masters, map ledgers, and configure LEDGERS." },
+                  { icon: <Calendar />, title: "Monthly Close", desc: "Reconciliations, TDS tracking, challan mapping, quarterly returns, and MIS reports." }
+                ].map((step, i) => (
+                  <div key={i} className="text-center group">
+                    <div className="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center text-amber-600 mx-auto mb-6 border-4 border-white shadow-md group-hover:bg-amber-600 group-hover:text-white transition-all">
+                      {step.icon}
+                    </div>
+                    <h4 className="text-lg font-bold text-slate-800 mb-3">{step.title}</h4>
+                    <p className="text-slate-500 text-sm leading-relaxed">{step.desc}</p>
+                  </div>
+                ))}
               </div>
-            ))}
+            </div>
+
+            {/* TDS Deep Dive */}
+            <div className="mb-16">
+              <div className="bg-white p-8 rounded-[2.5rem] border border-slate-200 shadow-sm">
+                <h3 className="text-2xl font-bold text-amber-800 mb-6">TDS Return Filing</h3>
+                <p className="text-slate-600 leading-relaxed mb-6">
+                  Tax Deduction at Source refers to deducting tax from income at the point of payment. Entities and individuals who engage in tax deductions at the source are legally required to file TDS returns quarterly before the TDS due date, detailing the specifics of these deductions.
+                </p>
+                <p className="text-slate-600 leading-relaxed font-bold">
+                  <strong>DoStartup</strong> provides expert assistance to streamline the process — from deposit of TDS online to filing TDS returns and reconciling them with TRACES and Form 26AS.
+                </p>
+              </div>
+            </div>
+
+            {/* Eligibility & Due Dates */}
+            <div className="grid md:grid-cols-2 gap-8 mb-16">
+              <div className="p-8 bg-white border border-slate-200 rounded-3xl shadow-sm">
+                <h4 className="text-xl font-bold text-slate-900 mb-4">Who should deduct TDS?</h4>
+                <p className="text-slate-600 text-sm leading-relaxed mb-6">
+                  Individuals, HUFs, firms, companies, and other entities required to deduct TDS under the Income Tax Act, 1961 depending on turnover and specific conditions.
+                </p>
+                <h4 className="text-xl font-bold text-slate-900 mb-4">Deposit of TDS</h4>
+                <p className="text-slate-600 text-sm leading-relaxed">
+                  The deposit of TDS refers to the process of remitting the deducted TDS to the government within the prescribed TDS due date. Timely deposits are essential to avoid interest and penalties.
+                </p>
+              </div>
+              <div className="p-8 bg-white border border-slate-200 rounded-3xl shadow-sm relative overflow-hidden">
+                <div className="absolute top-0 right-0 p-6 opacity-10">
+                  <Calendar size={80} className="text-amber-600" />
+                </div>
+                <h4 className="text-xl font-bold text-amber-800 mb-4">TDS Due Date</h4>
+                <p className="text-slate-600 text-sm leading-relaxed mb-6">
+                  Usually by the 7th of the subsequent month. For TDS deducted in March, the deposit rules may have special provisions for some government deductors.
+                </p>
+                <div className="bg-red-50 p-4 rounded-xl border border-red-100">
+                  <h5 className="text-red-900 font-bold text-sm mb-2 flex items-center gap-2"><AlertCircle size={14} /> Penalty for Non-Compliance</h5>
+                  <p className="text-red-700 text-xs leading-relaxed font-medium">Interest and penalties apply for late deduction, late remittance, and late filing. Fees for late filing and penalties may be imposed by the assessing officer.</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Documents Checklist */}
+            <div className="bg-white p-10 rounded-[40px] mb-16 border border-slate-200 shadow-sm">
+              <h3 className="text-2xl font-bold text-slate-900 mb-8 text-center">Documents Required For TDS Return Filing</h3>
+              <div className="grid md:grid-cols-4 gap-6">
+                {[
+                  "TDS Acknowledgement", "PAN Card", "Bank Statement / Challan", "Previous TDS Records"
+                ].map((doc, i) => (
+                  <div key={i} className="text-center">
+                    <div className="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+                      <FileText size={20} className="text-amber-600" />
+                    </div>
+                    <div className="text-sm font-bold text-slate-700">{doc}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Related Guides */}
+            <div className="mb-16">
+              <h3 className="text-2xl font-bold text-slate-900 mb-8">Related Guides</h3>
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {[
+                  { title: "TAN Registration Process", href: "/tan-registration" },
+                  { title: "GST Registration for Businesses", href: "/gst-registration" },
+                  { title: "Income Tax E-Filing Guide", href: "/income-tax-efiling" },
+                  { title: "Professional Tax Registration", href: "/professional-tax-registration" },
+                  { title: "Company Annual Compliance", href: "/company-compliance" }
+                ].map((guide, i) => (
+                  <Link key={i} href={guide.href} className="group flex items-center justify-between p-4 bg-white border border-slate-100 rounded-xl shadow-sm hover:border-amber-200 transition-all">
+                    <span className="text-sm font-medium text-slate-600 group-hover:text-amber-800 transition-colors">{guide.title}</span>
+                    <ChevronRight size={16} className="text-slate-300 group-hover:text-amber-600 group-hover:translate-x-1 transition-all" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {/* Final CTA */}
+            <div className="text-center bg-[#C15F3C] text-white p-12 rounded-[40px] shadow-2xl relative overflow-hidden">
+              <div className="absolute bottom-0 left-0 w-64 h-64 bg-white/10 rounded-full -ml-32 -mb-32" />
+              <div className="relative z-10">
+                <h3 className="text-3xl font-bold mb-6">Automate your TDS Compliance</h3>
+                <p className="text-white/90 max-w-2xl mx-auto mb-8 leading-relaxed font-medium">
+                  DoStartup provides expert assistance to streamline your TDS process — from online deposits to reconciliation with TRACES.
+                </p>
+                <div className="flex flex-col sm:flex-row justify-center gap-4">
+                  <Link href="#registration-form" className="bg-white text-[#C15F3C] px-10 py-4 rounded-full font-bold text-lg shadow-lg hover:bg-slate-50 transition-all">Start TDS Filing</Link>
+                  <button onClick={() => window.open(`https://wa.me/919999644807`, "_blank")} className="flex items-center justify-center gap-2 border-2 border-white text-white px-10 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-[#C15F3C] transition-all">
+                    <MessageCircle size={20} /> Chat with CA
+                  </button>
+                </div>
+              </div>
+            </div>
+
           </div>
         </section>
 
-        {/* 4. PRICING */}
-        <section id="pricing" className="bg-[#F4F3EE] py-16 px-4">
-          <div className="max-w-7xl mx-auto">
+        <section id="pricing" className="py-12 px-4">
+          <div className="max-w-[1200px] mx-auto">
              <DynamicPricingSection category="TDS Return Filing" />
           </div>
         </section>
 
-        {/* 5. FAQ */}
         <FAQAccordion category="tds-return-filing" />
-
-        {/* 6. FINAL CTA */}
-        <section className="bg-[#F4F3EE] py-16 px-4">
-           <div className="max-w-5xl mx-auto bg-white rounded-[2.5rem] p-12 text-center shadow-sm border-2 border-[#E5E2DA] relative overflow-hidden">
-             <div className="relative z-10">
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-black mb-6">Automate your <span className="text-[#C15F3C]">TDS Compliance</span></h2>
-                <div className="flex flex-col sm:flex-row justify-center gap-4 mb-10">
-                   <Link href="#registration-form" className="bg-[#C15F3C] text-white px-10 py-4 rounded-full font-bold text-lg hover:shadow-xl hover:-translate-y-1 transition-all">Start Filing</Link>
-                   <button onClick={() => window.open(`https://wa.me/919999644807`, "_blank")} className="flex items-center justify-center gap-2 border-2 border-[#C15F3C] text-[#C15F3C] px-10 py-4 rounded-full font-bold text-lg hover:bg-[#C15F3C] hover:text-white transition-all">
-                      <MessageCircle size={20} /> Talk to Expert
-                   </button>
-                </div>
-                <div className="flex flex-wrap justify-center gap-8 text-gray-400 text-xs font-bold uppercase tracking-widest">
-                   <span className="flex items-center gap-2"><Shield size={16} /> TRACES Certified</span>
-                   <span className="flex items-center gap-2"><Users size={16} /> 10k+ Returns Filed</span>
-                   <span className="flex items-center gap-2"><Briefcase size={16} /> Zero Penalties</span>
-                </div>
-             </div>
-           </div>
-        </section>
-
         <PopularSearches />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

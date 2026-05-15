@@ -10,12 +10,12 @@ import Footer from "../components/Footer";
 import PopularSearches from "../components/PopularSearches";
 
 const ASSETS = {
-  logo: "/images/india-logo.jpg",
+  logo: "/logo2.png",
   hero: "/images/share-transfer-hero.jpg",
-  man: "/images/company-compliance.jpg",
+  man: "/images/dostartup-compliance.png",
   ledgers: "/images/ledgers.jpg",
   whatsapp: "/images/whatsapp.png",
-  adRight1: "/images/company-compliance.jpg",
+  adRight1: "/images/dostartup-compliance.png",
   dinEkyc: "/images/din.jpg",
 };
 
@@ -247,10 +247,10 @@ export default function ShareTransferPage(): React.ReactElement {
 
           <div className="rounded-2xl overflow-hidden shadow-sm mb-6 border border-gray-100 group cursor-pointer relative">
             <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors z-10"></div>
-            <img src={ASSETS.adRight1} alt="company compliance" className="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500" />
+            <img src={ASSETS.adRight1} alt="company compliance" className="w-full h-56 object-cover object-top group-hover:scale-105 transition-transform duration-500" />
             <div className="absolute bottom-4 left-4 right-4 z-20">
               <div className="bg-white/90 backdrop-blur-sm p-3 rounded-xl shadow-lg text-center">
-                <h4 className="font-bold text-slate-900 text-sm">Company Compliance</h4>
+                <h4 className="font-bold text-slate-900 text-sm">Automated Compliance</h4>
               </div>
             </div>
           </div>

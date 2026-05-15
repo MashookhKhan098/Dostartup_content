@@ -13,12 +13,12 @@ import PopularSearches from "../components/PopularSearches";
 import SidebarCart from "../components/SidebarCart";
 
 const ASSETS = {
-  logo: "/images/india-logo.jpg",
+  logo: "/logo2.png",
   hero: "/images/demat-hero.jpg",
-  man: "/images/simplying-comiplance.jpg",
+  man: "/images/dostartup-mca-hero.png",
   ledgers: "/images/ledgers.jpg",
   whatsapp: "/images/whatsapp.png",
-  companyCompliance: "/images/company-compliance.jpg",
+  companyCompliance: "/images/dostartup-compliance.png",
   cartIcon: "/images/cart.png",
   indiaFlag: "/images/india-flag.png",
 };

@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 
 const ASSETS = {
- logo: "/images/india-logo.jpg",
+ logo: "/logo2.png",
  heroBusiness: "/images/hero.png",
  ledgersBadge: "/images/ledgers-badge.png",
  whatsapp: "/images/whatsapp.png",
