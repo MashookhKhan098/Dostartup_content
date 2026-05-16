@@ -2,156 +2,61 @@
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { FiSearch, FiChevronLeft, FiChevronRight } from "react-icons/fi";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 
-const MINISTRIES = [
-  { name: "Ministry of Commerce & Industry", count: 85 },
-  { name: "Ministry of Corporate Affairs", count: 62 },
-  { name: "Ministry of Labor & Employment", count: 58 },
-  { name: "Ministry of Environment & Forests", count: 54 },
-  { name: "Ministry of Ayush", count: 48 },
-  { name: "Ministry of Steel", count: 42 },
-  { name: "Ministry of Petroleum & Natural Gas", count: 38 },
-  { name: "Ministry of Power", count: 35 },
-  { name: "Ministry of Civil Aviation", count: 32 },
-  { name: "Ministry of Mines", count: 28 },
-  { name: "Ministry of Chemicals & Fertilizers", count: 25 },
-  { name: "Ministry of Consumer Affairs", count: 22 },
-  { name: "Ministry of Food Public Distribution", count: 20 },
-  { name: "Ministry of Heavy Industries", count: 18 },
-  { name: "Ministry of Railways", count: 16 },
-];
+const COCKPIT_URL = process.env.NEXT_PUBLIC_COCKPIT_URL;
+const TOKEN = process.env.NEXT_PUBLIC_COCKPIT_API_KEY;
 
-const DEPARTMENTS = [
-  { name: "Department of Industrial Policy", count: 52 },
-  { name: "Department of Promotion of Industry", count: 48 },
-  { name: "Department of Exports", count: 42 },
-  { name: "Department of Scientific Research", count: 38 },
-  { name: "Department of Biotechnology", count: 35 },
-  { name: "Department of Space", count: 32 },
-  { name: "Department of Telecommunications", count: 28 },
-  { name: "Department of Energy", count: 25 },
-  { name: "Department of Infrastructure", count: 22 },
-  { name: "Department of Investment", count: 20 },
-  { name: "Department of Trade", count: 18 },
-  { name: "Department of Labor Statistics", count: 16 },
-];
 
-const SAMPLE_APPROVALS = [
-  {
-    ministry: "Ministry of Commerce & Industry",
-    title: "Import Export Code Registration",
-    description: "Application for registration to engage in import and export activities",
-  },
-  {
-    ministry: "Ministry of Corporate Affairs",
-    title: "Company Registration & Incorporation",
-    description: "Registration of new company and incorporation documents at MCA",
-  },
-  {
-    ministry: "Ministry of Labor & Employment",
-    title: "Shops and Establishment Act Registration",
-    description: "Registration of shops, commercial establishments under labor laws",
-  },
-  {
-    ministry: "Ministry of Commerce & Industry",
-    title: "Trade License Application",
-    description: "Application for trade license approval from local authorities",
-  },
-  {
-    ministry: "Ministry of Environment & Forests",
-    title: "Environmental Clearance",
-    description: "Environmental impact assessment and clearance for industrial projects",
-  },
-  {
-    ministry: "Ministry of Corporate Affairs",
-    title: "Director Identification Number (DIN)",
-    description: "Unique identification for company directors and officials",
-  },
-  {
-    ministry: "Ministry of Ayush",
-    title: "Ayurvedic Medicine License",
-    description: "License for manufacturing and distribution of Ayurvedic medications",
-  },
-  {
-    ministry: "Ministry of Commerce & Industry",
-    title: "SEZ Authorization",
-    description: "Special Economic Zone establishment and approval process",
-  },
-  {
-    ministry: "Ministry of Labor & Employment",
-    title: "Building & Construction Permits",
-    description: "Permits and approvals for construction and building projects",
-  },
-  {
-    ministry: "Ministry of Steel",
-    title: "Steel Industry License",
-    description: "License for steel manufacturing and production facilities",
-  },
-  {
-    ministry: "Ministry of Petroleum & Natural Gas",
-    title: "Petroleum Dealer License",
-    description: "Authorization to operate petroleum retail outlets",
-  },
-  {
-    ministry: "Ministry of Power",
-    title: "Power Generation License",
-    description: "License for establishing power generation facilities",
-  },
-  {
-    ministry: "Ministry of Civil Aviation",
-    title: "Airport Operating License",
-    description: "License for operation and management of aviation facilities",
-  },
-  {
-    ministry: "Ministry of Mines",
-    title: "Mining Lease Application",
-    description: "Application for mineral extraction and mining operations",
-  },
-  {
-    ministry: "Ministry of Chemicals & Fertilizers",
-    title: "Fertilizer Manufacturing License",
-    description: "License for production and distribution of fertilizers",
-  },
-  {
-    ministry: "Ministry of Consumer Affairs",
-    title: "Food Product Licensing",
-    description: "License for food processing and consumer product manufacturing",
-  },
-  {
-    ministry: "Ministry of Corporate Affairs",
-    title: "Limited Liability Partnership Registration",
-    description: "Formation and registration of LLP entities",
-  },
-  {
-    ministry: "Ministry of Commerce & Industry",
-    title: "Startup Registration",
-    description: "Startup recognition and registration with government",
-  },
-  {
-    ministry: "Ministry of Labor & Employment",
-    title: "PF Registration",
-    description: "Provident Fund registration for employers",
-  },
-  {
-    ministry: "Ministry of Environment & Forests",
-    title: "Waste Management Approval",
-    description: "Approval for industrial waste management systems",
-  },
-];
 
 export default function CentralApprovals() {
+  const router = useRouter();
+  const [approvals, setApprovals] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedMinistry, setSelectedMinistry] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 6;
 
-  const filteredApprovals = SAMPLE_APPROVALS.filter((approval) => {
+  const slugify = (text: string) => {
+    return text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  };
+
+  useEffect(() => {
+    async function fetchApprovals() {
+      try {
+        const url = `${COCKPIT_URL}/api/content/items/centralapproval?token=${TOKEN}`;
+        const res = await fetch(url, { cache: "no-store" });
+        const json = await res.json();
+        
+        // Handle both direct array and {entries: []} response formats
+        const items = Array.isArray(json) ? json : (json.entries || []);
+        if (items) {
+          // Rebrand all content from IndiaFilings to DoStartup
+          const cleanItems = JSON.parse(JSON.stringify(items).replace(/IndiaFilings/gi, "DoStartup"));
+          setApprovals(cleanItems);
+        }
+      } catch (error) {
+        console.error("Error fetching approvals:", error);
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchApprovals();
+  }, []);
+
+  const filteredApprovals = approvals.filter((approval) => {
+    const title = approval.title || "";
+    const description = approval.description || approval.description1 || "";
+    const ministry = approval.category || approval.ministry || "";
+
     const matchesSearch =
-      approval.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      approval.description.toLowerCase().includes(searchQuery.toLowerCase());
+      title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      description.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesMinistry =
-      !selectedMinistry || approval.ministry === selectedMinistry;
+      !selectedMinistry || ministry === selectedMinistry;
     return matchesSearch && matchesMinistry;
   });
 
@@ -161,23 +66,37 @@ export default function CentralApprovals() {
     currentPage * itemsPerPage
   );
 
+  // Dynamic Ministries Count
+  const dynamicMinistries = approvals.reduce((acc: any, curr: any) => {
+    const m = curr.category || curr.ministry || "Other";
+    acc[m] = (acc[m] || 0) + 1;
+    return acc;
+  }, {});
+
+  const ministryList = Object.entries(dynamicMinistries).map(([name, count]) => ({
+    name,
+    count: count as number,
+  })).sort((a, b) => b.count - a.count);
+
   return (
     <main className="min-h-screen bg-[#F4F3EE]">
       <Navbar />
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-[#2F2E2B] to-[#1a1a18] py-12 px-4 text-white">
-        <div className="max-w-7xl mx-auto">
-          <h1 className="text-4xl font-bold mb-2">Central Approvals</h1>
-          <p className="text-[#B1ADA1] text-lg">
-            Issued by Ministries of Govt. of India
-          </p>
+      <section className="bg-[#F4F3EE] pt-8 pb-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="bg-[#C15F3C] rounded-3xl p-8 md:p-12 shadow-xl shadow-[#C15F3C]/20">
+            <h1 className="text-4xl md:text-5xl font-bold mb-3 text-white tracking-tight">Central Approvals</h1>
+            <p className="text-white/90 text-lg md:text-xl font-medium">
+              Issued by Ministries of Govt. of India
+            </p>
+          </div>
         </div>
       </section>
 
       {/* Search Bar */}
-      <section className="bg-[#F4F3EE] border-b border-[#E5E2DA] py-8 px-4">
-        <div className="max-w-7xl mx-auto">
+      <section className="bg-[#F4F3EE] border-b border-[#E5E2DA] py-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="relative">
             <FiSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-[#B1ADA1] w-5 h-5" />
             <input
@@ -195,21 +114,12 @@ export default function CentralApprovals() {
       </section>
 
       {/* Main Content */}
-      <section className="py-12 px-4">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex gap-8">
             {/* Sidebar Filters */}
             <div className="w-64 flex-shrink-0">
-              <div className="bg-[#F4F3EE] rounded-xl border border-[#E5E2DA] p-6 sticky top-24 max-h-[calc(100vh-120px)] overflow-y-auto"
-                style={{
-                  scrollbarWidth: "none",
-                  msOverflowStyle: "none"
-                }}>
-                <style>{`
-                  div[style*="overflow-y: auto"]::-webkit-scrollbar {
-                    display: none;
-                  }
-                `}</style>
+              <div className="bg-[#F4F3EE] rounded-xl border border-[#E5E2DA] p-6 sticky top-24 max-h-[calc(100vh-120px)] overflow-y-auto scrollbar-hide">
                 <h3 className="text-lg font-bold text-[#2F2E2B] mb-6 flex items-center gap-2">
                   <FiSearch className="w-5 h-5 text-[#C15F3C]" />
                   FILTERS
@@ -221,7 +131,7 @@ export default function CentralApprovals() {
                     Ministries
                   </h4>
                   <div className="space-y-3">
-                    {MINISTRIES.map((ministry) => (
+                    {ministryList.map((ministry) => (
                       <label
                         key={ministry.name}
                         className="flex items-center gap-3 cursor-pointer group"
@@ -248,32 +158,6 @@ export default function CentralApprovals() {
                     ))}
                   </div>
                 </div>
-
-                {/* Departments */}
-                <div className="border-t border-[#E5E2DA] pt-6">
-                  <h4 className="font-semibold text-[#2F2E2B] mb-4 text-sm uppercase tracking-wide">
-                    Departments
-                  </h4>
-                  <div className="space-y-3">
-                    {DEPARTMENTS.map((dept) => (
-                      <label
-                        key={dept.name}
-                        className="flex items-center gap-3 cursor-pointer group"
-                      >
-                        <input
-                          type="checkbox"
-                          className="w-5 h-5 rounded border-[#E5E2DA] text-[#C15F3C] cursor-pointer accent-[#C15F3C]"
-                        />
-                        <span className="text-sm text-[#6F6B63] group-hover:text-[#2F2E2B] transition-colors flex-1">
-                          {dept.name}
-                        </span>
-                        <span className="text-xs bg-[#F4F3EE] text-[#9D9690] px-2 py-1 rounded font-medium">
-                          {dept.count}
-                        </span>
-                      </label>
-                    ))}
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -289,24 +173,55 @@ export default function CentralApprovals() {
               </div>
 
               {/* Approval Cards Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-                {paginatedApprovals.map((approval, idx) => (
-                  <div
-                    key={idx}
-                    className="bg-[#F4F3EE] rounded-xl border border-[#E5E2DA] p-6 hover:shadow-lg hover:border-[#C15F3C] transition-all duration-300 group cursor-pointer"
-                  >
-                    <p className="text-[#C15F3C] text-xs font-bold uppercase tracking-wide mb-2">
-                      {approval.ministry}
-                    </p>
-                    <h3 className="text-[#2F2E2B] font-bold text-lg mb-3 group-hover:text-[#C15F3C] transition-colors line-clamp-2">
-                      {approval.title}
-                    </h3>
-                    <p className="text-[#6F6B63] text-sm line-clamp-3">
-                      {approval.description}
-                    </p>
-                  </div>
-                ))}
-              </div>
+              {loading ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                  {[...Array(6)].map((_, i) => (
+                    <div key={i} className="bg-white rounded-lg border border-[#E5E2DA] p-6 h-[200px] animate-pulse">
+                      <div className="h-2 bg-gray-100 rounded w-1/4 mb-4"></div>
+                      <div className="h-4 bg-gray-100 rounded w-3/4 mb-4"></div>
+                      <div className="h-3 bg-gray-100 rounded w-full mb-2"></div>
+                      <div className="h-3 bg-gray-100 rounded w-5/6"></div>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                  {paginatedApprovals.map((approval, idx) => (
+                    <div
+                      key={idx}
+                      onClick={() => router.push(`/central-approvals/${slugify(approval.title)}`)}
+                      className="relative bg-white rounded-lg border border-[#E5E2DA] p-6 hover:bg-[#C15F3C] hover:shadow-xl transition-all duration-300 group cursor-pointer min-h-[200px] flex flex-col"
+                    >
+                      <p className="text-[#C15F3C] group-hover:text-white/90 text-[10px] font-bold uppercase tracking-wider mb-2 transition-colors">
+                        {approval.category || approval.ministry}
+                      </p>
+                      <h3 className="text-[#2F2E2B] group-hover:text-white font-bold text-base mb-3 transition-colors line-clamp-2 leading-snug">
+                        {approval.title}
+                      </h3>
+                      
+                      <p className="text-[#6F6B63] group-hover:hidden text-sm line-clamp-3 transition-all">
+                        {(approval.description || approval.description1 || "").replace(/<a\b[^>]*>(.*?)<\/a>/gi, '$1').replace(/<[^>]*>/g, '')}
+                      </p>
+
+                      {/* Hover Actions */}
+                      <div className="mt-auto pt-4 opacity-0 group-hover:opacity-100 flex items-center gap-3 transition-all duration-300">
+                        <div className="px-4 py-2 bg-white text-[#C15F3C] text-[11px] font-bold rounded shadow-sm hover:bg-gray-100 transition-colors whitespace-nowrap">
+                          View details
+                        </div>
+                        <a 
+                          href="/login"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                          }}
+                          className="px-4 py-2 border border-white text-white text-[11px] font-bold rounded hover:bg-white/10 transition-colors whitespace-nowrap uppercase tracking-wider"
+                        >
+                          ADD TO DASHBOARD
+                        </a>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
 
               {/* Pagination */}
               {totalPages > 1 && (
