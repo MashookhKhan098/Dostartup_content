@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { ChevronRight, ShoppingBag, Star, Plus, CheckCircle, Search, MessageCircle, Shield, Users, Briefcase } from "lucide-react";
 import Navbar from "../components/Navbar";
 import DynamicPricingSection from "../components/DynamicPricingSection";

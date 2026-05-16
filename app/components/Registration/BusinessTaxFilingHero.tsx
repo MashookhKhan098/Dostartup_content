@@ -13,7 +13,7 @@ const FALLBACK_PACKAGES = [
   { label: "Company Tax Filing – ₹4,999", amount: 4999 },
 ];
 
-export interface Feature { icon: string; text: string; }
+export interface Feature { icon?: string; text: string; }
 
 export interface BusinessTaxFilingHeroProps {
   heading?: string;
