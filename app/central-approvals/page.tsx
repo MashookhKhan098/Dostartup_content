@@ -50,7 +50,8 @@ export default function CentralApprovals() {
   const filteredApprovals = approvals.filter((approval) => {
     const title = approval.title || "";
     const description = approval.description || approval.description1 || "";
-    const ministry = approval.category || approval.ministry || "";
+    let ministry = approval.category || approval.ministry || "";
+    if (typeof ministry === "string") ministry = ministry.trim();
 
     const matchesSearch =
       title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -68,7 +69,8 @@ export default function CentralApprovals() {
 
   // Dynamic Ministries Count
   const dynamicMinistries = approvals.reduce((acc: any, curr: any) => {
-    const m = curr.category || curr.ministry || "Other";
+    let m = curr.category || curr.ministry || "Other";
+    if (typeof m === "string") m = m.trim();
     acc[m] = (acc[m] || 0) + 1;
     return acc;
   }, {});
@@ -193,7 +195,7 @@ export default function CentralApprovals() {
                       className="relative bg-white rounded-lg border border-[#E5E2DA] p-6 hover:bg-[#C15F3C] hover:shadow-xl transition-all duration-300 group cursor-pointer min-h-[200px] flex flex-col"
                     >
                       <p className="text-[#C15F3C] group-hover:text-white/90 text-[10px] font-bold uppercase tracking-wider mb-2 transition-colors">
-                        {approval.category || approval.ministry}
+                        {(approval.category || approval.ministry || "").trim()}
                       </p>
                       <h3 className="text-[#2F2E2B] group-hover:text-white font-bold text-base mb-3 transition-colors line-clamp-2 leading-snug">
                         {approval.title}
