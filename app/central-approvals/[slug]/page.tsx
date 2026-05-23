@@ -122,7 +122,7 @@ export default function ApprovalDetailsPage() {
               <div className="inline-flex items-center gap-2 bg-white/20 border border-white/30 rounded-full px-3 py-1">
                 <div className="w-2 h-2 bg-white rounded-full" />
                 <span className="text-xs font-bold text-white uppercase tracking-widest">
-                  {approvalInfo.category || approvalInfo.ministry}
+                  {(approvalInfo.category || approvalInfo.ministry || "").trim()}
                 </span>
               </div>
               <h1 className="text-3xl md:text-5xl font-bold max-w-4xl text-white tracking-tight">{approvalInfo.title}</h1>
