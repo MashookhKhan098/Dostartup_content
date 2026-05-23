@@ -9,6 +9,14 @@ const nextConfig = {
         protocol: "https",
         hostname: "images.unsplash.com",
       },
+      {
+        protocol: "https",
+        hostname: "cms.dostartup.in",
+      },
+      {
+        protocol: "https",
+        hostname: "**.dostartup.in",
+      },
     ],
   },
 };

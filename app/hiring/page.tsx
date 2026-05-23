@@ -5,6 +5,14 @@ import Image from "next/image";
 import FileLimitModal from "../components/FileLimitModal";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import {
+  fetchTestimonials,
+  fetchTestimonialVideos,
+  fetchJobs,
+  fetchJoinUsItems,
+  Testimonial,
+  TestimonialVideo,
+} from "@/lib/cockpit";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
@@ -13,7 +21,7 @@ interface JobItem {
   jobId?: string;
   title: string;
   domain: string;
-  type: "intern" | "job";
+  type: "intern" | "job" | "volunteer";
   imageUrl?: string;
   description: string;
   eligibility?: string;
@@ -289,26 +297,8 @@ const FALLBACK_SLIDES: JoinUsItem[] = [
   },
 ];
 
-const TESTIMONIALS = [
-  {
-    text: "doStartup's programs transformed our workplace culture. Their depth of expertise is unmatched — every session is impactful, practical, and professionally delivered.",
-    author: "Rajesh Kumar",
-    role: "HR Director, TechCorp India",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop",
-  },
-  {
-    text: "Working with doStartup on our setup and compliance audit was seamless. Their team's commitment to creating genuinely safe workplaces shines through in every interaction.",
-    author: "Priya Sharma",
-    role: "VP Legal & Compliance, Finserv Group",
-    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop",
-  },
-  {
-    text: "The support provided by doStartup was thorough, impartial, and conducted with the highest ethical standards. We trust them completely.",
-    author: "Anita Mehta",
-    role: "Chief People Officer, Retail Chain",
-    image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=400&fit=crop",
-  },
-];
+// Removed static TESTIMONIALS array – will be fetched from Cockpit CMS
+// Placeholder; actual testimonials will be stored in state
 
 const GALLERY_LEFT = ["/images/1.jpg", "/images/2.jpeg", "/images/3.jpeg"];
 const GALLERY_RIGHT = ["/images/4.jpg", "/images/5.jpeg", "/images/1.jpg"];
@@ -433,13 +423,48 @@ function OppCard({ title, meta, idBadge, shareId, onViewJD, onApply }: OppCardPr
 
 const getWordCount = (str: string) => str.trim() === "" ? 0 : str.trim().split(/\s+/).length;
 
+// ── Extract YouTube video ID from various URL formats ────────────────────────
+function extractYoutubeVideoId(url: string): string {
+  if (!url) return "";
+
+  try {
+    const parsed = new URL(url);
+    const hostname = parsed.hostname.replace(/^www\./, "");
+
+    if (hostname === "youtu.be") {
+      return parsed.pathname.slice(1);
+    }
+
+    if (hostname.endsWith("youtube.com")) {
+      if (parsed.pathname.startsWith("/shorts/")) {
+        return parsed.pathname.split("/")[2] || "";
+      }
+      if (parsed.pathname.startsWith("/embed/")) {
+        return parsed.pathname.split("/")[2] || "";
+      }
+      const v = parsed.searchParams.get("v");
+      if (v) return v;
+    }
+  } catch {
+    // Continue to regex fallback for non-standard or partial URLs
+  }
+
+  const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]+)/);
+  if (match?.[1]) return match[1];
+
+  if (/^[a-zA-Z0-9_-]+$/.test(url)) return url;
+  return "";
+}
+
 export default function CareerPage() {
   const [internships, setInternships] = useState<JobItem[]>([]);
   const [jobs, setJobs] = useState<JobItem[]>([]);
   const [slides, setSlides] = useState<JoinUsItem[]>(FALLBACK_SLIDES);
   const [loading, setLoading] = useState(true);
+  const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
+  const [testimonialVideos, setTestimonialVideos] = useState<TestimonialVideo[]>([]);
 
-  const [selectedJoinOption, setSelectedJoinOption] = useState<"intern" | "job">("job");
+  const [selectedJoinOption, setSelectedJoinOption] = useState<JobItem["type"]>("job");
   const [resumeFile, setResumeFile] = useState<File | null>(null);
   const [skillCertFile, setSkillCertFile] = useState<File | null>(null);
   const [extraCertFile, setExtraCertFile] = useState<File | null>(null);
@@ -460,20 +485,50 @@ export default function CareerPage() {
   }>({ open: false, type: "document" });
   const [currentSlide, setCurrentSlide] = useState(0);
   const [activeTab, setActiveTab] = useState<"intern" | "job">("intern");
-  const [autoMoveIndex, setAutoMoveIndex] = useState(0);
+  const [videoIndex, setVideoIndex] = useState(0);
+  const [testimonialIndex, setTestimonialIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
-  // Fetch from Cockpit
+  // Fetch testimonials and videos from Cockpit CMS on mount
   useEffect(() => {
-    fetch("/api/careers")
-      .then((r) => r.json())
-      .then(({ internships: i, jobs: j, slides: s }) => {
-        setInternships(i || []);
-        setJobs(j || []);
-        setSlides(s?.length ? s : FALLBACK_SLIDES);
-      })
-      .catch(() => { setSlides(FALLBACK_SLIDES); })
-      .finally(() => setLoading(false));
+    const loadTestimonials = async () => {
+      try {
+        const [text, videos] = await Promise.all([
+          fetchTestimonials(),
+          fetchTestimonialVideos(),
+        ]);
+        setTestimonials(text);
+        setTestimonialVideos(videos);
+        console.log(`[CareerPage] Fetched ${text.length} testimonials and ${videos.length} videos from Cockpit CMS`);
+      } catch (error) {
+        console.error("[CareerPage] Failed to fetch testimonials:", error);
+      }
+    };
+    loadTestimonials();
+  }, []);
+
+  // Fetch jobs and slides from Cockpit CMS
+  useEffect(() => {
+    const loadData = async () => {
+      try {
+        const [allJobs, slidesData] = await Promise.all([
+          fetchJobs(),
+          fetchJoinUsItems(),
+        ]);
+        const interns = allJobs.filter((j) => j.type === "intern");
+        const jobsOnly = allJobs.filter((j) => j.type === "job");
+        setInternships(interns);
+        setJobs(jobsOnly);
+        setSlides(slidesData?.length ? slidesData : FALLBACK_SLIDES);
+        console.log(`[CareerPage] Fetched ${interns.length} internships, ${jobsOnly.length} jobs, and ${slidesData?.length || 0} carousel slides from Cockpit CMS`);
+      } catch (error) {
+        console.error("[CareerPage] Failed to fetch data from Cockpit:", error);
+        setSlides(FALLBACK_SLIDES);
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadData();
   }, []);
 
   // Auto-open from ?job= query param (runs after data loads)
@@ -504,13 +559,26 @@ export default function CareerPage() {
     window.history.replaceState({}, "", `${window.location.pathname}?${params.toString()}`);
   }, [selectedJob, showApplyForm]);
 
+  const videoSlides = testimonialVideos;
+  const activeLeftVideo = videoSlides.length > 0 ? videoSlides[videoIndex] : null;
+  const activeRightVideo =
+    videoSlides.length > 0 ? videoSlides[(videoIndex + 1) % videoSlides.length] : null;
+
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || testimonials.length <= 1) return;
     const timer = setInterval(() => {
-      setAutoMoveIndex((prev) => (prev + 1) % TESTIMONIALS.length);
-    }, 3000);
+      setTestimonialIndex((prev) => (prev + 1) % testimonials.length);
+    }, 4000);
     return () => clearInterval(timer);
-  }, [isPaused]);
+  }, [isPaused, testimonials.length]);
+
+  useEffect(() => {
+    if (isPaused || videoSlides.length <= 1) return;
+    const timer = setInterval(() => {
+      setVideoIndex((prev) => (prev + 1) % videoSlides.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, [isPaused, videoSlides.length]);
 
   useEffect(() => {
     if (!slides.length) return;
@@ -830,65 +898,97 @@ export default function CareerPage() {
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
       >
-        {/* Left gallery */}
-        <div className="rounded-3xl overflow-hidden shadow-xl relative min-h-[250px] transition-transform duration-300 hover:scale-[1.02]">
-          {GALLERY_LEFT.map((src, idx) => (
-            <div
-              key={`left-${idx}`}
-              className={`absolute inset-0 transition-all duration-700 ${
-                idx === autoMoveIndex % GALLERY_LEFT.length ? "opacity-100" : "opacity-0"
-              }`}
-            >
-              <Image src={src} alt="doStartup workplace" fill className="object-cover" />
+        {/* Left video carousel */}
+        <div className="rounded-3xl overflow-hidden shadow-xl relative min-h-[250px] transition-transform duration-300 hover:scale-[1.02] bg-black">
+          {activeLeftVideo ? (
+            <div className="absolute inset-0 transition-all duration-700 opacity-100">
+              <iframe
+                key={`left-video-${activeLeftVideo.id}`}
+                src={`https://www.youtube.com/embed/${extractYoutubeVideoId(activeLeftVideo.videolink)}`}
+                title={`Video carousel left ${videoIndex + 1}`}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="w-full h-full"
+              />
             </div>
-          ))}
-        </div>
-
-        {/* Middle testimonial */}
-        <div className="bg-orange-50 rounded-3xl p-8 shadow-inner relative overflow-hidden flex flex-col justify-between border border-orange-100 min-h-[300px] transition-transform duration-300 hover:scale-[1.02]">
-          <div className="relative z-10 flex-1">
-            {TESTIMONIALS.map((t, idx) => (
+          ) : (
+            GALLERY_LEFT.map((src, idx) => (
               <div
-                key={`test-${idx}`}
-                className={`absolute inset-0 p-8 transition-all duration-700 flex flex-col ${
-                  idx === autoMoveIndex % TESTIMONIALS.length
-                    ? "opacity-100 translate-y-0"
-                    : "opacity-0 translate-y-8 pointer-events-none"
+                key={`left-${idx}`}
+                className={`absolute inset-0 transition-all duration-700 ${
+                  idx === 0 ? "opacity-100" : "opacity-0"
                 }`}
               >
-                <div className="text-orange-200 absolute -top-4 -left-4 text-7xl font-serif leading-none">&ldquo;</div>
-                <p className="text-gray-700 text-lg font-medium leading-relaxed italic mb-8 relative z-10 pt-4">
-                  {t.text}
-                </p>
-                <div className="mt-auto flex items-center gap-4">
-                  <div className="relative w-14 h-14 rounded-2xl overflow-hidden shadow-lg border-2 border-white flex-shrink-0">
-                    <Image src={t.image} alt={t.author} fill className="object-cover" />
-                  </div>
-                  <div>
-                    <div className="font-bold text-gray-900 leading-tight">{t.author}</div>
-                    <div className="text-[#C15F3C] text-sm font-semibold">{t.role}</div>
+                <Image src={src} alt="doStartup workplace" fill className="object-cover" />
+              </div>
+            ))
+          )}
+        </div>
+
+        {/* Middle testimonial section */}
+        <div className="bg-orange-50 rounded-3xl p-8 shadow-inner relative overflow-hidden flex flex-col justify-between border border-orange-100 min-h-[300px] transition-transform duration-300 hover:scale-[1.02]">
+          <div className="relative z-10 flex-1">
+            {testimonials.length > 0 ? (
+              testimonials.map((t, idx) => (
+                <div
+                  key={`test-${t.id}-${idx}`}
+                  className={`absolute inset-0 p-8 transition-all duration-700 flex flex-col ${
+                    idx === testimonialIndex ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8 pointer-events-none"
+                  }`}
+                >
+                  <div className="text-orange-200 absolute -top-4 -left-4 text-7xl font-serif leading-none">&ldquo;</div>
+                  <p className="text-gray-700 text-lg font-medium leading-relaxed italic mb-8 relative z-10 pt-4">
+                    {t.message}
+                  </p>
+                  <div className="mt-auto flex items-center gap-4">
+                    {t.image && (
+                      <div className="relative w-14 h-14 rounded-2xl overflow-hidden shadow-lg border-2 border-white flex-shrink-0">
+                        <Image src={t.image} alt={t.name} fill className="object-cover" />
+                      </div>
+                    )}
+                    <div>
+                      <div className="font-bold text-gray-900 leading-tight">{t.name}</div>
+                      <div className="text-[#C15F3C] text-sm font-semibold">{t.role}</div>
+                    </div>
                   </div>
                 </div>
+              ))
+            ) : (
+              <div className="absolute inset-0 p-8 flex items-center justify-center text-center text-gray-500">
+                <p>No testimonials available at the moment.</p>
               </div>
-            ))}
+            )}
           </div>
           <div className="absolute bottom-4 left-4 w-12 h-12 bg-white/50 backdrop-blur-sm rounded-xl flex items-center justify-center p-2 opacity-50 pointer-events-none">
             <Image src="/favicon.png" alt="doStartup" width={24} height={24} className="grayscale" />
           </div>
         </div>
 
-        {/* Right gallery */}
-        <div className="rounded-3xl overflow-hidden shadow-xl relative min-h-[250px] transition-transform duration-300 hover:scale-[1.02]">
-          {GALLERY_RIGHT.map((src, idx) => (
-            <div
-              key={`right-${idx}`}
-              className={`absolute inset-0 transition-all duration-700 ${
-                idx === autoMoveIndex % GALLERY_RIGHT.length ? "opacity-100" : "opacity-0"
-              }`}
-            >
-              <Image src={src} alt="doStartup compliance" fill className="object-cover" />
+        {/* Right video carousel */}
+        <div className="rounded-3xl overflow-hidden shadow-xl relative min-h-[250px] transition-transform duration-300 hover:scale-[1.02] bg-black">
+          {activeRightVideo ? (
+            <div className="absolute inset-0 transition-all duration-700 opacity-100">
+              <iframe
+                key={`right-video-${activeRightVideo.id}`}
+                src={`https://www.youtube.com/embed/${extractYoutubeVideoId(activeRightVideo.videolink)}`}
+                title={`Video carousel right ${((videoIndex + 1) % videoSlides.length) + 1}`}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className="w-full h-full"
+              />
             </div>
-          ))}
+          ) : (
+            GALLERY_RIGHT.map((src, idx) => (
+              <div
+                key={`right-${idx}`}
+                className={`absolute inset-0 transition-all duration-700 ${
+                  idx === 0 ? "opacity-100" : "opacity-0"
+                }`}
+              >
+                <Image src={src} alt="doStartup compliance" fill className="object-cover" />
+              </div>
+            ))
+          )}
         </div>
       </div>
 
