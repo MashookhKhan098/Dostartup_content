@@ -11,8 +11,8 @@ import {
 
 export default function CareersPage() {
  return (
- <>
- <Navbar />
+    <main className="min-h-screen bg-[#F4F3EE]">
+      <Navbar />
 
  {/* Hero Section */}
  <section className="bg-[#F4F3EE] pt-12 pb-16">
@@ -502,8 +502,8 @@ export default function CareersPage() {
  </section>
 
  <Footer />
- </>
- );
+    </main>
+  );
 }
 
 // Lock icon component

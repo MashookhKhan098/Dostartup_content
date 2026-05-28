@@ -21,7 +21,7 @@ export default function Home() {
   };
 
   return (
-    <>
+    <main className="min-h-screen bg-[#F4F3EE]">
       <Navbar />
       <ImportExportHero {...heroProps} />
       <DynamicTabContent category="E-Invoice" />
@@ -31,7 +31,7 @@ export default function Home() {
       <FAQAccordion category="import-export-code" />
       <Popularsearches />
       <Footer />
-    </>
+    </main>
   );
 }
 

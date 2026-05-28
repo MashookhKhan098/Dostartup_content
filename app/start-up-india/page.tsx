@@ -35,16 +35,16 @@ export default function Home() {
 };
 
  return (
- <>
- <Navbar />
- <Hero {...heroProps}/>
- <DynamicTabContent category="startup-india" />
- <div className="bg-[#F4F3EE] py-8">
-   <DynamicPricingSection category="start-up-india" />
- </div>
- <FAQAccordion category="start-up-india" />
- <Popularsearches />
- <Footer />
- </>
+  <main className="min-h-screen bg-[#F4F3EE]">
+  <Navbar />
+  <Hero {...heroProps}/>
+  <DynamicTabContent category="startup-india" />
+  <div className="bg-[#F4F3EE] py-8">
+    <DynamicPricingSection category="start-up-india" />
+  </div>
+  <FAQAccordion category="start-up-india" />
+  <Popularsearches />
+  <Footer />
+  </main>
  );
 }

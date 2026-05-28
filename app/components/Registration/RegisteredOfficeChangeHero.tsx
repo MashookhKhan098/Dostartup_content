@@ -220,7 +220,7 @@ export default function RegisteredOfficeChangeHero({
           email: formData.email,
           contact: formData.phone,
         },
-        theme: { color: "#b45309" },
+        theme: { color: "#C15F3C" },
         modal: { ondismiss: () => setLoading(false) },
       };
 
@@ -279,37 +279,37 @@ export default function RegisteredOfficeChangeHero({
           <div className="flex-1 bg-white rounded-2xl shadow-sm border border-[#E5E2DA] p-6">
             <div className="flex flex-col md:flex-row gap-8">
               <div className="w-full md:w-64 flex-shrink-0">
-                <div className="w-full h-48 bg-gradient-to-br from-amber-700 to-amber-800 rounded-xl border border-[#E5E2DA] flex items-center justify-center p-4 text-center shadow-inner">
+                <div className="w-full h-48 bg-gradient-to-br from-[#C15F3C] to-[#C15F3C] rounded-xl border border-[#E5E2DA] flex items-center justify-center p-4 text-center shadow-inner">
                   <span className="text-white font-semibold text-xl">Registered<br/>Office Change</span>
                 </div>
                 <div className="mt-4 space-y-2">
                   {["Fast & Compliant", "End-to-end ROC filing", "Expert Guidance"].map((item) => (
-                    <p key={item} className="text-sm text-[#6F6B63] hover:text-amber-700 cursor-pointer">{item}</p>
+                    <p key={item} className="text-sm text-[#6F6B63] hover:text-[#C15F3C] cursor-pointer">{item}</p>
                   ))}
-                  <button className="text-sm text-amber-700 font-medium hover:underline">Learn More →</button>
+                  <button className="text-sm text-[#C15F3C] font-medium hover:underline">Learn More →</button>
                 </div>
               </div>
 
               <div className="flex-1 space-y-6">
                 <div className="inline-flex items-center gap-2 bg-white border border-[#E5E2DA] rounded-full px-3 py-1 shadow-sm">
-                  <div className="w-2 h-2 bg-amber-600 rounded-full" />
-                  <span className="text-[10px] font-medium text-amber-700 tracking-widest uppercase">MCA COMPLIANCE</span>
+                  <div className="w-2 h-2 bg-[#C15F3C] rounded-full" />
+                  <span className="text-[10px] font-medium text-[#C15F3C] tracking-widest uppercase">MCA COMPLIANCE</span>
                 </div>
 
                 <div>
                   <h1 className="text-2xl sm:text-3xl font-semibold text-[#2F2E2B] leading-tight">
                     {heading}<br />
-                    <span className="text-amber-700">{headingHighlight}</span>
+                    <span className="text-[#C15F3C]">{headingHighlight}</span>
                   </h1>
                   <p className="text-sm text-[#6F6B63] leading-relaxed mt-3 max-w-md">{description}</p>
                 </div>
 
-                <div className="bg-amber-50/50 border border-amber-100 rounded-2xl p-6">
-                  <span className="inline-block bg-amber-700 text-white text-[10px] font-medium px-3 py-1.5 rounded-full mb-6 uppercase tracking-wider">What We Provide</span>
+                <div className="bg-[#C15F3C]/5 border border-[#C15F3C]/20 rounded-2xl p-6">
+                  <span className="inline-block bg-[#C15F3C] text-white text-[10px] font-medium px-3 py-1.5 rounded-full mb-6 uppercase tracking-wider">What We Provide</span>
                   <div className="space-y-3">
                     {features?.map((f, i) => (
                       <div key={i} className="flex items-center gap-3">
-                        <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center text-amber-600 border border-amber-100 shadow-sm">
+                        <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center text-[#C15F3C] border border-[#C15F3C]/20 shadow-sm">
                           <CheckCircle2 className="w-4 h-4" />
                         </div>
                         <span className="text-sm font-medium text-[#2F2E2B]">{f.text}</span>
@@ -319,8 +319,8 @@ export default function RegisteredOfficeChangeHero({
                 </div>
 
                 <div className="flex justify-between text-sm">
-                  <button className="text-amber-700 hover:text-amber-800 transition-colors">Terms and conditions</button>
-                  <button onClick={() => handleNeedHelpWhatsApp(headingHighlight || heading || "Registered Office Change")} className="text-amber-700 hover:text-amber-800 transition-colors">Need Help?</button>
+                  <button className="text-[#C15F3C] hover:text-[#C15F3C]/90 transition-colors">Terms and conditions</button>
+                  <button onClick={() => handleNeedHelpWhatsApp(headingHighlight || heading || "Registered Office Change")} className="text-[#C15F3C] hover:text-[#C15F3C]/90 transition-colors">Need Help?</button>
                 </div>
               </div>
             </div>
@@ -328,9 +328,9 @@ export default function RegisteredOfficeChangeHero({
 
           {/* RIGHT SIDEBAR – FORM */}
           <div id="registration-form" className="lg:w-[400px] bg-white rounded-2xl shadow-sm border border-[#E5E2DA] overflow-hidden self-start">
-            <div className="bg-gradient-to-r from-amber-700 to-amber-800 px-6 py-4">
+            <div className="bg-gradient-to-r from-[#C15F3C] to-[#C15F3C] px-6 py-4">
               <h2 className="text-lg font-semibold text-white">Registered Office Change</h2>
-              <p className="text-sm text-amber-100">Complete MCA filing</p>
+              <p className="text-sm text-[#C15F3C]/80">Complete MCA filing</p>
             </div>
 
             <div className="p-6">
@@ -340,13 +340,13 @@ export default function RegisteredOfficeChangeHero({
                     <div>
                       <label className="block text-xs text-[#6F6B63] mb-1">Your Name *</label>
                       <input type="text" name="name" value={formData.name} onChange={handleInputChange} required placeholder="Full Name"
-                        className="w-full border border-[#E5E2DA] rounded-lg px-4 py-3 text-sm text-[#2F2E2B] placeholder-[#B1ADA1] focus:outline-none focus:ring-1 focus:ring-amber-600 bg-white" />
+                        className="w-full border border-[#E5E2DA] rounded-lg px-4 py-3 text-sm text-[#2F2E2B] placeholder-[#B1ADA1] focus:outline-none focus:ring-1 focus:ring-[#C15F3C] bg-white" />
                     </div>
                     {!isLoggedIn && (
                       <div>
                         <label className="block text-xs text-[#6F6B63] mb-1">Email *</label>
                         <input type="email" name="email" value={formData.email} onChange={handleInputChange} required placeholder="Email Address"
-                          className="w-full border border-[#E5E2DA] rounded-lg px-4 py-3 text-sm text-[#2F2E2B] placeholder-[#B1ADA1] focus:outline-none focus:ring-1 focus:ring-amber-600 bg-white" />
+                          className="w-full border border-[#E5E2DA] rounded-lg px-4 py-3 text-sm text-[#2F2E2B] placeholder-[#B1ADA1] focus:outline-none focus:ring-1 focus:ring-[#C15F3C] bg-white" />
                       </div>
                     )}
                     <div>
@@ -354,7 +354,7 @@ export default function RegisteredOfficeChangeHero({
                       <input type="tel" name="phone" value={formData.phone} onChange={handleInputChange} required maxLength={10}
                         onInput={(e: React.FormEvent<HTMLInputElement>) => { e.currentTarget.value = e.currentTarget.value.replace(/[^0-9]/g, ""); }}
                         placeholder="10-digit mobile number"
-                        className="w-full border border-[#E5E2DA] rounded-lg px-4 py-3 text-sm text-[#2F2E2B] placeholder-[#B1ADA1] focus:outline-none focus:ring-1 focus:ring-amber-600 bg-white" />
+                        className="w-full border border-[#E5E2DA] rounded-lg px-4 py-3 text-sm text-[#2F2E2B] placeholder-[#B1ADA1] focus:outline-none focus:ring-1 focus:ring-[#C15F3C] bg-white" />
                     </div>
                     <button type="submit" className="w-full bg-[#C15F3C] text-white font-medium py-3 rounded-lg text-sm hover:bg-[#A94E30] transition shadow-sm">
                       Continue →
@@ -369,13 +369,13 @@ export default function RegisteredOfficeChangeHero({
                         <label className="block text-xs text-[#6F6B63] mb-1">Company PAN *</label>
                         <input type="text" name="company_pan" value={formData.company_pan} onChange={handleInputChange} required maxLength={15}
                           placeholder="ABCDE1234F"
-                          className="w-full border border-[#E5E2DA] rounded-lg px-4 py-3 text-sm text-[#2F2E2B] placeholder-[#B1ADA1] focus:outline-none focus:ring-1 focus:ring-amber-600 bg-white uppercase" />
+                          className="w-full border border-[#E5E2DA] rounded-lg px-4 py-3 text-sm text-[#2F2E2B] placeholder-[#B1ADA1] focus:outline-none focus:ring-1 focus:ring-[#C15F3C] bg-white uppercase" />
                       </div>
                       <div>
                         <label className="block text-xs text-[#6F6B63] mb-1">Company Name *</label>
                         <input type="text" name="company_name" value={formData.company_name} onChange={handleInputChange} required
                           placeholder="Name"
-                          className="w-full border border-[#E5E2DA] rounded-lg px-4 py-3 text-sm text-[#2F2E2B] placeholder-[#B1ADA1] focus:outline-none focus:ring-1 focus:ring-amber-600 bg-white" />
+                          className="w-full border border-[#E5E2DA] rounded-lg px-4 py-3 text-sm text-[#2F2E2B] placeholder-[#B1ADA1] focus:outline-none focus:ring-1 focus:ring-[#C15F3C] bg-white" />
                       </div>
                     </div>
                     
@@ -383,14 +383,14 @@ export default function RegisteredOfficeChangeHero({
                       <label className="block text-xs text-[#6F6B63] mb-1">Current Registered Office (Optional)</label>
                       <textarea name="company_registered_office_address" value={formData.company_registered_office_address} onChange={handleInputChange} rows={2}
                         placeholder="Old Address"
-                        className="w-full border border-[#E5E2DA] rounded-lg px-4 py-3 text-sm text-[#2F2E2B] placeholder-[#B1ADA1] focus:outline-none focus:ring-1 focus:ring-amber-600 bg-white resize-none" />
+                        className="w-full border border-[#E5E2DA] rounded-lg px-4 py-3 text-sm text-[#2F2E2B] placeholder-[#B1ADA1] focus:outline-none focus:ring-1 focus:ring-[#C15F3C] bg-white resize-none" />
                     </div>
 
                     <div>
                       <label className="block text-xs text-[#6F6B63] mb-1">New Registered Office (Optional)</label>
                       <textarea name="new_registered_office_address" value={formData.new_registered_office_address} onChange={handleInputChange} rows={2}
                         placeholder="New Address"
-                        className="w-full border border-[#E5E2DA] rounded-lg px-4 py-3 text-sm text-[#2F2E2B] placeholder-[#B1ADA1] focus:outline-none focus:ring-1 focus:ring-amber-600 bg-white resize-none" />
+                        className="w-full border border-[#E5E2DA] rounded-lg px-4 py-3 text-sm text-[#2F2E2B] placeholder-[#B1ADA1] focus:outline-none focus:ring-1 focus:ring-[#C15F3C] bg-white resize-none" />
                     </div>
 
                     <div className="flex gap-2">
@@ -420,7 +420,7 @@ export default function RegisteredOfficeChangeHero({
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
             <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }}
               className="bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden">
-              <div className="bg-gradient-to-r from-amber-700 to-amber-800 px-8 py-6 flex justify-between items-center">
+              <div className="bg-gradient-to-r from-[#C15F3C] to-[#C15F3C] px-8 py-6 flex justify-between items-center">
                 <div>
                   <h3 className="text-xl font-bold text-white">Review Your Details</h3>
                   <p className="text-white/80 text-xs font-bold">Final check before ROC filing</p>
@@ -447,7 +447,7 @@ export default function RegisteredOfficeChangeHero({
                   </div>
                 </div>
 
-                <div className="bg-amber-50/50 rounded-2xl p-6 border border-amber-100 flex justify-between items-center">
+                <div className="bg-[#C15F3C]/5 rounded-2xl p-6 border border-[#C15F3C]/20 flex justify-between items-center">
                   <div>
                     <span className="text-[#6F6B63] text-sm font-bold">Package Amount</span>
                     <p className="text-2xl font-extrabold text-[#2F2E2B]">₹{selectedPackage.amount.toLocaleString()} <span className="text-xs font-bold text-[#B1ADA1]">incl. taxes</span></p>
@@ -457,7 +457,7 @@ export default function RegisteredOfficeChangeHero({
                 <div className="flex gap-4">
                   <button onClick={() => setStep(2)} className="flex-1 border border-[#E5E2DA] hover:bg-[#F9F8F6] text-[#6F6B63] font-bold py-4 rounded-2xl transition uppercase tracking-wide text-sm">Edit</button>
                   <button onClick={handlePayment} disabled={loading}
-                    className="flex-[2] bg-amber-700 hover:bg-amber-800 text-white font-bold py-4 rounded-2xl transition shadow-lg hover:shadow-xl active:scale-95 flex items-center justify-center gap-2 uppercase tracking-wide text-sm">
+                    className="flex-[2] bg-[#C15F3C] hover:bg-[#C15F3C]/90 text-white font-bold py-4 rounded-2xl transition shadow-lg hover:shadow-xl active:scale-95 flex items-center justify-center gap-2 uppercase tracking-wide text-sm">
                     {loading ? (
                       <span className="flex items-center gap-2">
                         <svg className="animate-spin h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
@@ -485,10 +485,10 @@ export default function RegisteredOfficeChangeHero({
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
             <motion.div initial={{ scale: 0.9, opacity: 0, y: 20 }} animate={{ scale: 1, opacity: 1, y: 0 }} exit={{ scale: 0.9, opacity: 0, y: 20 }}
               className="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden">
-              <div className="bg-gradient-to-r from-amber-700 to-amber-800 p-8 text-center relative">
+              <div className="bg-gradient-to-r from-[#C15F3C] to-[#C15F3C] p-8 text-center relative">
                 <button onClick={() => setShowSuccessModal(false)} className="absolute top-4 right-4 text-white/80 hover:text-white transition"><X className="w-6 h-6" /></button>
                 <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
-                  <CheckCircle2 className="w-12 h-12 text-amber-600" />
+                  <CheckCircle2 className="w-12 h-12 text-[#C15F3C]" />
                 </div>
                 <h3 className="text-2xl font-bold text-white mb-1">Payment Successful!</h3>
               </div>
@@ -496,10 +496,10 @@ export default function RegisteredOfficeChangeHero({
                 <div className="space-y-3 text-center">
                   <p className="text-[#2F2E2B] font-extrabold text-lg">Thank you, {formData.name}!</p>
                   <p className="text-[#6F6B63] text-sm leading-relaxed font-bold">
-                    Your payment of <span className="font-extrabold text-amber-700">₹{selectedPackage.amount.toLocaleString()}</span> has been received successfully.
+                    Your payment of <span className="font-extrabold text-[#C15F3C]">₹{selectedPackage.amount.toLocaleString()}</span> has been received successfully.
                   </p>
                 </div>
-                <div className="bg-amber-50/50 rounded-2xl p-4 border border-amber-100 space-y-2">
+                <div className="bg-[#C15F3C]/5 rounded-2xl p-4 border border-[#C15F3C]/20 space-y-2">
                   <div className="flex justify-between text-xs font-bold">
                     <span className="text-[#6F6B63]">Service</span>
                     <span className="font-extrabold text-[#2F2E2B]">Registered Office Change</span>
@@ -520,7 +520,7 @@ export default function RegisteredOfficeChangeHero({
                   <div className="mt-4 text-center">
                     <p className="text-xs text-[#6F6B63] font-bold flex items-center justify-center gap-2">
                       <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-                      Redirecting to WhatsApp in <span className="font-extrabold text-amber-700">{countdown}s</span>...
+                      Redirecting to WhatsApp in <span className="font-extrabold text-[#C15F3C]">{countdown}s</span>...
                     </p>
                   </div>
                 </div>

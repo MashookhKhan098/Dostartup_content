@@ -189,7 +189,7 @@ export default function PatentRegistrationHero({
   }, [countdown, showSuccessModal, whatsappUrl]);
 
   return (
-    <section className="relative pt-32 pb-20 px-6 overflow-hidden bg-[#F4F3EE]">
+    <section className="relative pt-8 pb-20 px-6 overflow-hidden bg-[#F4F3EE]">
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
 
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">

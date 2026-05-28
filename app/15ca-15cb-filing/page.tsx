@@ -45,7 +45,7 @@ export default function FifteenCa15CbPage() {
             
             {/* Introduction */}
             <div className="mb-16">
-              <h2 className="text-3xl font-bold text-amber-800 mb-6">15CA-15CB Filing - Compliance for Foreign Remittances</h2>
+              <h2 className="text-3xl font-bold text-[#C15F3C] mb-6">15CA-15CB Filing - Compliance for Foreign Remittances</h2>
               <p className="text-slate-600 mb-6 leading-relaxed">
                 Suppose you are an Indian resident making payments to a foreign entity or receiving payments from a foreign entity. In that case, it is mandatory to comply with the legal provisions of the Income Tax Act 1961. According to the Act, you must file Form 15CA and Form 15CB with the tax authorities before remitting funds to a foreign entity.
               </p>
@@ -54,8 +54,8 @@ export default function FifteenCa15CbPage() {
               </p>
               
               <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm flex gap-6 items-start">
-                <div className="w-12 h-12 bg-amber-50 rounded-2xl flex items-center justify-center shrink-0">
-                  <Info className="text-amber-600" />
+                <div className="w-12 h-12 bg-[#C15F3C]/5 rounded-2xl flex items-center justify-center shrink-0">
+                  <Info className="text-[#C15F3C]" />
                 </div>
                 <div>
                   <h3 className="font-bold text-slate-900 mb-2">Section 195 of the Income-tax Act, 1961</h3>
@@ -69,11 +69,11 @@ export default function FifteenCa15CbPage() {
             {/* Forms Importance */}
             <div className="grid md:grid-cols-2 gap-8 mb-16">
               <div className="p-8 bg-white border border-slate-200 rounded-3xl shadow-sm">
-                <h3 className="text-xl font-bold text-amber-800 mb-4">Importance of Form 15CA & 15CB</h3>
+                <h3 className="text-xl font-bold text-[#C15F3C] mb-4">Importance of Form 15CA & 15CB</h3>
                 <p className="text-slate-600 text-sm leading-relaxed mb-4">
                   These forms are necessary for any payments made by a resident to a non-resident. <strong>Form 15CA</strong> is a declaration made by the person making the payment, while <strong>Form 15CB</strong> is a certificate issued by a Chartered Accountant (CA).
                 </p>
-                <div className="flex items-center gap-2 text-xs font-bold text-amber-600 uppercase tracking-widest">
+                <div className="flex items-center gap-2 text-xs font-bold text-[#C15F3C] uppercase tracking-widest">
                   <ShieldCheck size={16} /> DTAA Compliance Guaranteed
                 </div>
               </div>
@@ -87,13 +87,13 @@ export default function FifteenCa15CbPage() {
 
             {/* Deep Dive into Forms */}
             <div className="grid md:grid-cols-2 gap-8 mb-16">
-              <div className="p-8 bg-white border border-slate-200 rounded-3xl shadow-sm hover:border-amber-200 transition-colors">
+              <div className="p-8 bg-white border border-slate-200 rounded-3xl shadow-sm hover:border-[#C15F3C] transition-colors">
                 <h4 className="text-2xl font-bold text-slate-900 mb-4">Form 15CA</h4>
                 <p className="text-slate-600 text-sm leading-relaxed">
                   A mandatory online declaration to be submitted on the income tax department's website before remitting to a non-resident. It serves as a record of the transaction and tax treatment.
                 </p>
               </div>
-              <div className="p-8 bg-white border border-slate-200 rounded-3xl shadow-sm hover:border-amber-200 transition-colors">
+              <div className="p-8 bg-white border border-slate-200 rounded-3xl shadow-sm hover:border-[#C15F3C] transition-colors">
                 <h4 className="text-2xl font-bold text-slate-900 mb-4">Form 15CB</h4>
                 <p className="text-slate-600 text-sm leading-relaxed">
                   A certificate issued by a CA under Section 195(6). It verifies that the payment complies with the Income Tax Act and DTAA (Double Taxation Avoidance Agreement) between India and the foreign country.
@@ -106,7 +106,7 @@ export default function FifteenCa15CbPage() {
               <h3 className="text-2xl font-bold text-slate-900 mb-8">Applicability of Forms</h3>
               <div className="grid md:grid-cols-2 gap-8">
                 <div className="space-y-6">
-                  <h4 className="font-bold text-amber-800 uppercase tracking-widest text-xs flex items-center gap-2">
+                  <h4 className="font-bold text-[#C15F3C] uppercase tracking-widest text-xs flex items-center gap-2">
                     <CheckCircle size={14} /> When to file 15CA
                   </h4>
                   <ul className="space-y-4">
@@ -117,13 +117,13 @@ export default function FifteenCa15CbPage() {
                       "Required when income accrues or is received in India"
                     ].map((item, i) => (
                       <li key={i} className="flex gap-3 text-slate-600 text-sm font-medium">
-                        <div className="w-1.5 h-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0" /> {item}
+                        <div className="w-1.5 h-1.5 rounded-full bg-[#C15F3C] mt-1.5 shrink-0" /> {item}
                       </li>
                     ))}
                   </ul>
                 </div>
                 <div className="space-y-6">
-                  <h4 className="font-bold text-amber-800 uppercase tracking-widest text-xs flex items-center gap-2">
+                  <h4 className="font-bold text-[#C15F3C] uppercase tracking-widest text-xs flex items-center gap-2">
                     <CheckCircle size={14} /> When to file 15CB
                   </h4>
                   <ul className="space-y-4">
@@ -134,7 +134,7 @@ export default function FifteenCa15CbPage() {
                       "Mandatory for verifying DTAA benefits"
                     ].map((item, i) => (
                       <li key={i} className="flex gap-3 text-slate-600 text-sm font-medium">
-                        <div className="w-1.5 h-1.5 rounded-full bg-amber-500 mt-1.5 shrink-0" /> {item}
+                        <div className="w-1.5 h-1.5 rounded-full bg-[#C15F3C] mt-1.5 shrink-0" /> {item}
                       </li>
                     ))}
                   </ul>
@@ -171,7 +171,7 @@ export default function FifteenCa15CbPage() {
               <h3 className="text-2xl font-bold text-slate-900 mb-8">Contents of the Forms</h3>
               <div className="grid md:grid-cols-2 gap-10">
                 <div className="space-y-4">
-                  <h4 className="font-bold text-amber-800 text-lg mb-4">Parts of Form 15CA</h4>
+                  <h4 className="font-bold text-[#C15F3C] text-lg mb-4">Parts of Form 15CA</h4>
                   {[
                     { p: "Part A", d: "Remittances up to ₹5 Lakhs (Taxable)" },
                     { p: "Part B", d: "Exceeding ₹5 Lakhs with AO Certificate" },
@@ -179,13 +179,13 @@ export default function FifteenCa15CbPage() {
                     { p: "Part D", d: "Remittances not chargeable to tax" }
                   ].map((item, i) => (
                     <div key={i} className="flex items-center gap-4 p-3 bg-white border border-slate-100 rounded-xl shadow-sm">
-                      <div className="text-xs font-black text-amber-600 w-12">{item.p}</div>
+                      <div className="text-xs font-black text-[#C15F3C] w-12">{item.p}</div>
                       <div className="text-sm text-slate-600 font-medium">{item.d}</div>
                     </div>
                   ))}
                 </div>
                 <div className="space-y-4">
-                  <h4 className="font-bold text-amber-800 text-lg mb-4">Structure of Form 15CB</h4>
+                  <h4 className="font-bold text-[#C15F3C] text-lg mb-4">Structure of Form 15CB</h4>
                   {[
                     { p: "Part A", d: "Remitter & Beneficiary details" },
                     { p: "Part B", d: "Income Tax & DTAA Compliance" },
@@ -193,7 +193,7 @@ export default function FifteenCa15CbPage() {
                     { p: "Annex", d: "Optional additional disclosures" }
                   ].map((item, i) => (
                     <div key={i} className="flex items-center gap-4 p-3 bg-white border border-slate-100 rounded-xl shadow-sm">
-                      <div className="text-xs font-black text-amber-600 w-12">{item.p}</div>
+                      <div className="text-xs font-black text-[#C15F3C] w-12">{item.p}</div>
                       <div className="text-sm text-slate-600 font-medium">{item.d}</div>
                     </div>
                   ))}
@@ -203,22 +203,22 @@ export default function FifteenCa15CbPage() {
 
             {/* Penalty & Requirements */}
             <div className="grid md:grid-cols-2 gap-8 mb-16">
-              <div className="p-8 bg-red-50 rounded-3xl border border-red-100 shadow-sm">
-                <h4 className="text-xl font-bold text-red-900 mb-4 flex items-center gap-2">
+              <div className="p-8 bg-[#C15F3C]/5 rounded-3xl border border-[#C15F3C]/20 shadow-sm">
+                <h4 className="text-xl font-bold text-[#C15F3C] mb-4 flex items-center gap-2">
                   <AlertCircle className="w-5 h-5" /> Penalty for Non-Filing
                 </h4>
-                <p className="text-red-700 text-sm leading-relaxed font-bold">
+                <p className="text-[#C15F3C] text-sm leading-relaxed font-bold">
                   The penalty for not filing or late filing of 15 CA and CB form may be ₹10,000 per instance.
                 </p>
-                <div className="mt-4 text-xs text-red-600/60 font-bold uppercase tracking-widest">Check current laws for updates</div>
+                <div className="mt-4 text-xs text-[#C15F3C]/60 font-bold uppercase tracking-widest">Check current laws for updates</div>
               </div>
               <div className="p-8 bg-white rounded-3xl border border-slate-200 shadow-sm">
                 <h4 className="text-xl font-bold text-slate-900 mb-4">Details Required</h4>
                 <ul className="grid grid-cols-1 gap-2 text-xs text-slate-500 font-bold">
-                  <li className="flex items-center gap-2"><CheckCircle size={12} className="text-amber-500" /> PAN of Remitter & Beneficiary</li>
-                  <li className="flex items-center gap-2"><CheckCircle size={12} className="text-amber-500" /> Amount in INR</li>
-                  <li className="flex items-center gap-2"><CheckCircle size={12} className="text-amber-500" /> Nature & Purpose</li>
-                  <li className="flex items-center gap-2"><CheckCircle size={12} className="text-amber-500" /> Bank Account Details</li>
+                  <li className="flex items-center gap-2"><CheckCircle size={12} className="text-[#C15F3C]" /> PAN of Remitter & Beneficiary</li>
+                  <li className="flex items-center gap-2"><CheckCircle size={12} className="text-[#C15F3C]" /> Amount in INR</li>
+                  <li className="flex items-center gap-2"><CheckCircle size={12} className="text-[#C15F3C]" /> Nature & Purpose</li>
+                  <li className="flex items-center gap-2"><CheckCircle size={12} className="text-[#C15F3C]" /> Bank Account Details</li>
                 </ul>
               </div>
             </div>
@@ -231,7 +231,7 @@ export default function FifteenCa15CbPage() {
                   "Obtain valid PAN", "Check if 15CB required", "Fill 15CA online", "Get CA-Certified 15CB", "Submit & Acknowledge"
                 ].map((step, i) => (
                   <div key={i} className="text-center">
-                    <div className="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center text-amber-800 font-bold mx-auto mb-3 border-2 border-amber-200">
+                    <div className="w-12 h-12 bg-[#C15F3C]/10 rounded-full flex items-center justify-center text-[#C15F3C] font-bold mx-auto mb-3 border-2 border-[#C15F3C]/30">
                       {i + 1}
                     </div>
                     <div className="text-[10px] font-bold text-slate-700 uppercase tracking-tight leading-tight px-2">{step}</div>

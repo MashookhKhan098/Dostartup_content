@@ -11,25 +11,25 @@ export default function Home() {
 
  const features = [
  {
- icon: <Rocket className="w-8 h-8 text-blue-600" />,
+ icon: <Rocket className="w-8 h-8 text-[#C15F3C]" />,
  title: "Scale Smarter, Grow Faster",
  description: "Designed specifically for CA, Tax Practitioners & Consultants professionals, LEDGERS Pro CRM streamlines client management and operations, empowering you to scale your business seamlessly."
  },
  {
- icon: <Zap className="w-8 h-8 text-blue-600" />,
+ icon: <Zap className="w-8 h-8 text-[#C15F3C]" />,
  title: "Productivity, Powered by AI",
  description: "Stay ahead in a competitive market. Our AI tools equip your in-house team to manage client demands efficiently while maintaining quality and compliance."
  },
  {
- icon: <Users className="w-8 h-8 text-blue-600" />,
+ icon: <Users className="w-8 h-8 text-[#C15F3C]" />,
  title: "Dedicated Customer Experience",
  description: "Our team is committed to providing personalized support at every step-onboarding, troubleshooting, and optimizing your use of LEDGERS."
  }
  ];
  
  return (
- <>
- <Navbar />
+    <main className="min-h-screen bg-[#F4F3EE]">
+      <Navbar />
  
  {/* Hero Section - Virtual Office + GSTIN */}
  <div className="bg-[#F4F3EE] py-6 px-4">
@@ -71,15 +71,15 @@ export default function Home() {
  </h2>
  
  <div className="flex gap-3 mb-6">
- <div className="flex items-center gap-2 text-sm text-blue-600">
+ <div className="flex items-center gap-2 text-sm text-[#C15F3C]">
  <MapPin className="w-4 h-4" />
  <span>Virtual Address</span>
  </div>
- <div className="flex items-center gap-2 text-sm text-blue-600">
+ <div className="flex items-center gap-2 text-sm text-[#C15F3C]">
  <FileText className="w-4 h-4" />
  <span>Document Handling</span>
  </div>
- <div className="flex items-center gap-2 text-sm text-blue-600">
+ <div className="flex items-center gap-2 text-sm text-[#C15F3C]">
  <ZapIcon className="w-4 h-4" />
  <span>Fast Compliance</span>
  </div>
@@ -89,12 +89,12 @@ export default function Home() {
  <input
  type="text"
  placeholder="PAN / GSTIN"
- className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none bg-[#F9F8F6]"
+ className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#C15F3C] focus:border-transparent outline-none bg-[#F9F8F6]"
  />
  
  <div className="relative">
  <select
- className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none appearance-none bg-[#F9F8F6]"
+ className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#C15F3C] focus:border-transparent outline-none appearance-none bg-[#F9F8F6]"
  >
  <option>Virtual Office Location</option>
  <option>Delhi</option>
@@ -108,17 +108,17 @@ export default function Home() {
 
  <button
  type="submit"
- className="w-full bg-black text-white py-4 rounded-lg font-semibold hover:bg-gray-800 transition-colors flex items-center justify-center gap-2"
+ className="w-full bg-[#C15F3C] text-white py-4 rounded-lg font-semibold hover:bg-[#A94E30] transition-colors flex items-center justify-center gap-2 shadow-lg hover:shadow-xl active:scale-95"
  >
  Buy Virtual Office + GSTIN
- <span className="bg-[#F4F3EE] text-black rounded-full w-6 h-6 flex items-center justify-center text-sm">→</span>
+ <span className="bg-[#F4F3EE] text-[#C15F3C] rounded-full w-6 h-6 flex items-center justify-center text-sm">→</span>
  </button>
 
  <p className="text-xs text-gray-500 text-center">
  By submitting this form, you agree to our{' '}
- <a href="#" className="text-blue-600 hover:underline">Privacy Policy</a>
+ <a href="#" className="text-[#C15F3C] hover:underline">Privacy Policy</a>
  {' '}and{' '}
- <a href="#" className="text-blue-600 hover:underline">Terms of Service</a>
+ <a href="#" className="text-[#C15F3C] hover:underline">Terms of Service</a>
  </p>
  </form>
  </div>
@@ -184,7 +184,7 @@ export default function Home() {
  className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-lg transition-all duration-300 border border-[#E5E2DA]"
  >
  <div className="flex justify-center mb-6">
- <div className="p-4 bg-blue-50 rounded-2xl shadow-inner">
+ <div className="p-4 bg-[#FDF1EC] rounded-2xl shadow-inner">
  {feature.icon}
  </div>
  </div>
@@ -201,10 +201,12 @@ export default function Home() {
  </div>
 
  <DynamicTabContent category="virtual-office" />
- <DynamicPricingSection category="virtual-office" />
+ <div className="bg-[#F4F3EE] py-8">
+   <DynamicPricingSection category="virtual-office" />
+ </div>
  <FAQAccordion />
  <Popularsearches />
  <Footer />
- </>
+ </main>
  );
 }

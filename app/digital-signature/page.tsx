@@ -23,7 +23,7 @@ export default function Home() {
   };
 
   return (
-    <>
+    <main className="min-h-screen bg-[#F4F3EE]">
       <Navbar />
       <Hero {...heroProps} />
       <DynamicTabContent category="digital-signature" />
@@ -33,6 +33,6 @@ export default function Home() {
       <FAQAccordion category="digital-signature" />
       <Popularsearches />
       <Footer />
-    </>
+    </main>
   );
 }

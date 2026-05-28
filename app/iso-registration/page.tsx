@@ -43,7 +43,7 @@ export default function Home() {
   };
 
   return (
-    <>
+    <main className="min-h-screen bg-[#F4F3EE]">
       <Navbar />
       <IsoRegistrationHero {...heroProps}/>
       <DynamicTabContent category="Proprietorship" />
@@ -53,6 +53,6 @@ export default function Home() {
       <FAQAccordion category="iso-registration" />
       <Popularsearches />
       <Footer />
-    </>
+    </main>
   );
 }

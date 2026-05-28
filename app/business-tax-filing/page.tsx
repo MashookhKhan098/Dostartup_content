@@ -152,9 +152,7 @@ export default function BusinessTaxFilingPage() {
               </div>
             </article>
 
-            <div className="bg-white p-1 rounded-[2.5rem] border border-gray-100 shadow-sm overflow-hidden">
-               <DynamicPricingSection category="business-tax-filing" />
-            </div>
+
           </div>
 
           {/* Sidebar */}
@@ -173,7 +171,7 @@ export default function BusinessTaxFilingPage() {
                   "Tax Audit Threshold Guide",
                   "Deductions for SMEs"
                 ].map((item) => (
-                  <li key={item} className="flex items-center justify-between group cursor-pointer border-b border-gray-50 pb-3 hover:border-amber-200 transition-colors">
+                  <li key={item} className="flex items-center justify-between group cursor-pointer border-b border-gray-50 pb-3 hover:border-[#C15F3C]/40 transition-colors">
                     <span className="text-[13px] text-gray-500 font-bold group-hover:text-[#C15F3C] transition-colors">{item}</span>
                     <ChevronRight className="w-4 h-4 text-gray-300 group-hover:text-[#C15F3C] group-hover:translate-x-1 transition-all" />
                   </li>
@@ -183,7 +181,7 @@ export default function BusinessTaxFilingPage() {
 
             <div 
               onClick={() => window.open(`https://wa.me/919999644807`, "_blank")}
-              className="bg-[#C15F3C] p-8 rounded-3xl text-white shadow-xl text-center cursor-pointer hover:bg-amber-800 transition-all"
+              className="bg-[#C15F3C] p-8 rounded-3xl text-white shadow-xl text-center cursor-pointer hover:bg-[#A94E30] transition-all"
             >
               <div className="flex justify-center mb-4">
                 <MessageCircle size={32} />
@@ -194,15 +192,13 @@ export default function BusinessTaxFilingPage() {
           </aside>
         </div>
 
-        <div className="mt-12">
-          <FAQAccordion category="business-tax-return-filing" title="FAQs on Business Tax Filing" />
-        </div>
-
-        <div className="mt-4 pb-16">
-          <PopularSearches />
-        </div>
       </main>
 
+      <div className="bg-[#F4F3EE] py-8">
+        <DynamicPricingSection category="business-tax-filing" />
+      </div>
+      <FAQAccordion category="business-tax-return-filing" title="FAQs on Business Tax Filing" />
+      <PopularSearches />
       <Footer />
     </div>
   );

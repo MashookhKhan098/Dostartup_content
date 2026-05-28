@@ -23,7 +23,7 @@ export default function Home() {
   };
 
   return (
-    <>
+    <main className="min-h-screen bg-[#F4F3EE]">
       <Navbar />
       <ReraRegistrationHero {...heroProps}/>
       <DynamicTabContent category="Proprietorship" />
@@ -33,6 +33,6 @@ export default function Home() {
       <FAQAccordion category="rera-registration-agents" />
       <Popularsearches />
       <Footer />
-    </>
+    </main>
   );
 }

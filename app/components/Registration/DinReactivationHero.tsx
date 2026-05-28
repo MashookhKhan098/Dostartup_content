@@ -205,7 +205,7 @@ export default function DinReactivationHero({
           email: formData.email,
           contact: formData.phone,
         },
-        theme: { color: "#9e4a2d" },
+        theme: { color: "#C15F3C" },
         modal: { ondismiss: () => setLoading(false) },
       };
 
@@ -258,37 +258,37 @@ export default function DinReactivationHero({
           <div className="flex-1 bg-white rounded-2xl shadow-sm border border-[#E5E2DA] p-6">
             <div className="flex flex-col md:flex-row gap-8">
               <div className="w-full md:w-64 flex-shrink-0">
-                <div className="w-full h-48 bg-gradient-to-br from-[#9e4a2d] to-[#7f3b24] rounded-xl border border-[#E5E2DA] flex items-center justify-center p-4 text-center">
+                <div className="w-full h-48 bg-gradient-to-br from-[#C15F3C] to-[#C15F3C] rounded-xl border border-[#E5E2DA] flex items-center justify-center p-4 text-center">
                   <span className="text-white font-bold text-xl uppercase tracking-tight">DIN<br/>Reactivation</span>
                 </div>
                 <div className="mt-4 space-y-2">
                   {["DIR-3 KYC Filing", "Penalty Reduction", "MCA Approval"].map((item) => (
-                    <p key={item} className="text-sm text-[#6F6B63] hover:text-[#9e4a2d] cursor-pointer">{item}</p>
+                    <p key={item} className="text-sm text-[#6F6B63] hover:text-[#C15F3C] cursor-pointer">{item}</p>
                   ))}
-                  <button className="text-sm text-[#9e4a2d] font-medium hover:underline">Learn More →</button>
+                  <button className="text-sm text-[#C15F3C] font-medium hover:underline">Learn More →</button>
                 </div>
               </div>
 
               <div className="flex-1 space-y-6">
                 <div className="inline-flex items-center gap-2 bg-white border border-[#E5E2DA] rounded-full px-3 py-1">
-                  <div className="w-2 h-2 bg-[#9e4a2d] rounded-full" />
-                  <span className="text-xs font-medium text-[#9e4a2d] uppercase tracking-widest">MCA COMPLIANCE</span>
+                  <div className="w-2 h-2 bg-[#C15F3C] rounded-full" />
+                  <span className="text-xs font-medium text-[#C15F3C] uppercase tracking-widest">MCA COMPLIANCE</span>
                 </div>
 
                 <div>
                   <h1 className="text-2xl sm:text-3xl font-semibold text-[#2F2E2B] leading-tight">
                     {heading}<br />
-                    <span className="text-[#9e4a2d]">{headingHighlight}</span>
+                    <span className="text-[#C15F3C]">{headingHighlight}</span>
                   </h1>
                   <p className="text-sm text-[#6F6B63] leading-relaxed mt-3">{description}</p>
                 </div>
 
                 <div className="bg-[#F9F8F6] border border-[#E5E2DA] rounded-2xl p-6">
-                  <span className="inline-block bg-[#9e4a2d] text-white text-[10px] font-bold px-3 py-1.5 rounded-full mb-6 uppercase tracking-wider">What We Provide</span>
+                  <span className="inline-block bg-[#C15F3C] text-white text-[10px] font-bold px-3 py-1.5 rounded-full mb-6 uppercase tracking-wider">What We Provide</span>
                   <div className="space-y-3">
                     {features?.map((f, i) => (
                       <div key={i} className="flex items-center gap-3">
-                        <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center text-[#9e4a2d] border border-[#E5E2DA]">
+                        <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center text-[#C15F3C] border border-[#E5E2DA]">
                           <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                             <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                           </svg>
@@ -300,8 +300,8 @@ export default function DinReactivationHero({
                 </div>
 
                 <div className="flex justify-between text-sm">
-                  <button className="text-[#9e4a2d] hover:underline">Terms and conditions</button>
-                  <button onClick={() => handleNeedHelpWhatsApp(headingHighlight || heading || "DIN Reactivation")} className="text-[#9e4a2d] hover:underline">Need Help?</button>
+                  <button className="text-[#C15F3C] hover:underline">Terms and conditions</button>
+                  <button onClick={() => handleNeedHelpWhatsApp(headingHighlight || heading || "DIN Reactivation")} className="text-[#C15F3C] hover:underline">Need Help?</button>
                 </div>
               </div>
             </div>
@@ -309,7 +309,7 @@ export default function DinReactivationHero({
 
           {/* RIGHT SIDEBAR – FORM */}
           <div id="registration-form" className="lg:w-96 bg-white rounded-2xl shadow-sm border border-[#E5E2DA] overflow-hidden self-start">
-            <div className="bg-gradient-to-r from-[#9e4a2d] to-[#7f3b24] px-6 py-4">
+            <div className="bg-gradient-to-r from-[#C15F3C] to-[#C15F3C] px-6 py-4">
               <h2 className="text-lg font-semibold text-white">DIN Reactivation</h2>
               <p className="text-sm text-[#F4F3EE]">Quick and hassle-free.</p>
             </div>
@@ -321,13 +321,13 @@ export default function DinReactivationHero({
                     <div>
                       <label className="block text-xs text-[#6F6B63] mb-1">Your Name *</label>
                       <input type="text" name="name" value={formData.name} onChange={handleInputChange} required placeholder="Full Name"
-                        className="w-full border border-[#E5E2DA] rounded-lg px-4 py-3 text-sm text-[#2F2E2B] placeholder-[#B1ADA1] focus:outline-none focus:ring-1 focus:ring-[#9e4a2d] bg-white" />
+                        className="w-full border border-[#E5E2DA] rounded-lg px-4 py-3 text-sm text-[#2F2E2B] placeholder-[#B1ADA1] focus:outline-none focus:ring-1 focus:ring-[#C15F3C] bg-white" />
                     </div>
                     {!isLoggedIn && (
                       <div>
                         <label className="block text-xs text-[#6F6B63] mb-1">Email *</label>
                         <input type="email" name="email" value={formData.email} onChange={handleInputChange} required placeholder="Email Address"
-                          className="w-full border border-[#E5E2DA] rounded-lg px-4 py-3 text-sm text-[#2F2E2B] placeholder-[#B1ADA1] focus:outline-none focus:ring-1 focus:ring-[#9e4a2d] bg-white" />
+                          className="w-full border border-[#E5E2DA] rounded-lg px-4 py-3 text-sm text-[#2F2E2B] placeholder-[#B1ADA1] focus:outline-none focus:ring-1 focus:ring-[#C15F3C] bg-white" />
                       </div>
                     )}
                     <div>
@@ -335,16 +335,16 @@ export default function DinReactivationHero({
                       <input type="tel" name="phone" value={formData.phone} onChange={handleInputChange} required maxLength={10}
                         onInput={(e: React.FormEvent<HTMLInputElement>) => { e.currentTarget.value = e.currentTarget.value.replace(/[^0-9]/g, ""); }}
                         placeholder="10-digit mobile number"
-                        className="w-full border border-[#E5E2DA] rounded-lg px-4 py-3 text-sm text-[#2F2E2B] placeholder-[#B1ADA1] focus:outline-none focus:ring-1 focus:ring-[#9e4a2d] bg-white" />
+                        className="w-full border border-[#E5E2DA] rounded-lg px-4 py-3 text-sm text-[#2F2E2B] placeholder-[#B1ADA1] focus:outline-none focus:ring-1 focus:ring-[#C15F3C] bg-white" />
                     </div>
-                    <button type="submit" className="w-full bg-[#9e4a2d] text-white font-semibold py-3 rounded-lg text-sm hover:bg-[#7f3b24] transition shadow-sm hover:shadow-md">
+                    <button type="submit" className="w-full bg-[#C15F3C] text-white font-semibold py-3 rounded-lg text-sm hover:bg-[#C15F3C]/90 transition shadow-sm hover:shadow-md">
                       Review & Pay →
                     </button>
                   </div>
                 )}
 
                 <div className="flex items-center justify-center gap-2 text-xs text-[#B1ADA1] pt-2">
-                  <svg className="w-4 h-4 text-[#9e4a2d]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-4 h-4 text-[#C15F3C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                   </svg>
                   <span>Secure Gateway · Instant access</span>
@@ -361,7 +361,7 @@ export default function DinReactivationHero({
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
             <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.9, opacity: 0 }}
               className="bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden">
-              <div className="bg-gradient-to-r from-[#9e4a2d] to-[#7f3b24] px-8 py-6 flex justify-between items-center">
+              <div className="bg-gradient-to-r from-[#C15F3C] to-[#C15F3C] px-8 py-6 flex justify-between items-center">
                 <div>
                   <h3 className="text-xl font-bold text-white">Review Your Details</h3>
                   <p className="text-white/80 text-xs">Final check before DIN Reactivation</p>
@@ -391,7 +391,7 @@ export default function DinReactivationHero({
                 <div className="flex gap-4">
                   <button onClick={() => setStep(1)} className="flex-1 border border-[#E5E2DA] hover:bg-[#F9F8F6] text-[#6F6B63] font-bold py-4 rounded-2xl transition">Edit Details</button>
                   <button onClick={handlePayment} disabled={loading}
-                    className="flex-[2] bg-[#9e4a2d] hover:bg-[#7f3b24] text-white font-bold py-4 rounded-2xl transition shadow-lg hover:shadow-xl active:scale-95 flex items-center justify-center gap-2">
+                    className="flex-[2] bg-[#C15F3C] hover:bg-[#C15F3C]/90 text-white font-bold py-4 rounded-2xl transition shadow-lg hover:shadow-xl active:scale-95 flex items-center justify-center gap-2">
                     {loading ? (
                       <span className="flex items-center gap-2">
                         <svg className="animate-spin h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
@@ -419,10 +419,10 @@ export default function DinReactivationHero({
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
             <motion.div initial={{ scale: 0.9, opacity: 0, y: 20 }} animate={{ scale: 1, opacity: 1, y: 0 }} exit={{ scale: 0.9, opacity: 0, y: 20 }}
               className="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden">
-              <div className="bg-gradient-to-r from-[#9e4a2d] to-[#7f3b24] p-8 text-center relative">
+              <div className="bg-gradient-to-r from-[#C15F3C] to-[#C15F3C] p-8 text-center relative">
                 <button onClick={() => setShowSuccessModal(false)} className="absolute top-4 right-4 text-white/80 hover:text-white transition"><X className="w-6 h-6" /></button>
                 <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
-                  <CheckCircle2 className="w-12 h-12 text-[#9e4a2d]" />
+                  <CheckCircle2 className="w-12 h-12 text-[#C15F3C]" />
                 </div>
                 <h3 className="text-2xl font-bold text-white mb-1">Payment Successful!</h3>
               </div>
@@ -430,7 +430,7 @@ export default function DinReactivationHero({
                 <div className="space-y-3 text-center">
                   <p className="text-[#2F2E2B] font-medium text-lg">Thank you, {formData.name}!</p>
                   <p className="text-[#6F6B63] text-sm leading-relaxed">
-                    Your payment of <span className="font-bold text-[#9e4a2d]">₹{selectedPackage.amount.toLocaleString()}</span> has been received successfully.
+                    Your payment of <span className="font-bold text-[#C15F3C]">₹{selectedPackage.amount.toLocaleString()}</span> has been received successfully.
                   </p>
                 </div>
                 <div className="bg-[#F9F8F6] rounded-2xl p-4 border border-[#E5E2DA] space-y-2">
@@ -454,7 +454,7 @@ export default function DinReactivationHero({
                   <div className="mt-4 text-center">
                     <p className="text-xs text-[#6F6B63] flex items-center justify-center gap-2">
                       <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-                      Redirecting to WhatsApp in <span className="font-bold text-[#9e4a2d]">{countdown}s</span>...
+                      Redirecting to WhatsApp in <span className="font-bold text-[#C15F3C]">{countdown}s</span>...
                     </p>
                   </div>
                 </div>

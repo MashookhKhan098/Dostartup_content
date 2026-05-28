@@ -42,14 +42,14 @@ const heroProps = {
 
 
  return (
- <>
- <Navbar />
+    <main className="min-h-screen bg-[#F4F3EE]">
+      <Navbar />
  <ProfessionalTaxRegistrationHero {...heroProps}/>
  <DynamicTabContent category="Proprietorship" />
  <DynamicPricingSection />
       <FAQAccordion />
  <Popularsearches />
  <Footer />
- </>
- );
+    </main>
+  );
 }

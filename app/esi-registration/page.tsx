@@ -42,14 +42,14 @@ const heroProps = {
 
 
  return (
- <>
- <Navbar />
+    <main className="min-h-screen bg-[#F4F3EE]">
+      <Navbar />
  <EsiRegistrationHero {...heroProps}/>
  <DynamicTabContent category="Trademark" />
  <DynamicPricingSection />
       <FAQAccordion />
  <Popularsearches />
  <Footer />
- </>
- );
+    </main>
+  );
 }

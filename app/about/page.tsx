@@ -6,8 +6,8 @@ import { Star, Shield, Clock, ThumbsUp, Award, Users, CheckCircle, ArrowRight } 
 
 export default function AboutPage() {
  return (
- <>
- <Navbar />
+    <main className="min-h-screen bg-[#F4F3EE]">
+      <Navbar />
 
  {/* Hero Section */}
  <section className="bg-[#F4F3EE] pt-12 pb-16">
@@ -299,6 +299,6 @@ export default function AboutPage() {
  </section>
 
  <Footer />
- </>
- );
+    </main>
+  );
 }

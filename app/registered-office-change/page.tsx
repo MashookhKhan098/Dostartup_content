@@ -222,15 +222,15 @@ export default function RegisteredOfficeChange() {
               </h3>
               <ul className="space-y-3 text-gray-600 font-medium">
                 <li className="flex gap-3 items-start">
-                  <CheckCircle className="w-5 h-5 text-amber-600 mt-1 flex-shrink-0" />
+                  <CheckCircle className="w-5 h-5 text-[#C15F3C] mt-1 flex-shrink-0" />
                   <span>Certified true copies of board resolution</span>
                 </li>
                 <li className="flex gap-3 items-start">
-                  <CheckCircle className="w-5 h-5 text-amber-600 mt-1 flex-shrink-0" />
+                  <CheckCircle className="w-5 h-5 text-[#C15F3C] mt-1 flex-shrink-0" />
                   <span>Proof of new registered office address (utility bill not older than 2 months)</span>
                 </li>
                 <li className="flex gap-3 items-start">
-                  <CheckCircle className="w-5 h-5 text-amber-600 mt-1 flex-shrink-0" />
+                  <CheckCircle className="w-5 h-5 text-[#C15F3C] mt-1 flex-shrink-0" />
                   <span>Minutes of general meeting (if required)</span>
                 </li>
               </ul>
@@ -249,22 +249,22 @@ export default function RegisteredOfficeChange() {
               </h4>
               <ul className="text-sm space-y-3 font-medium">
                 <li>
-                  <a className="text-amber-700 hover:text-amber-800 hover:underline cursor-pointer">
+                  <a className="text-[#C15F3C] hover:text-[#C15F3C]/90 hover:underline cursor-pointer">
                     Registered Office of a Company
                   </a>
                 </li>
                 <li>
-                  <a className="text-amber-700 hover:text-amber-800 hover:underline cursor-pointer">
+                  <a className="text-[#C15F3C] hover:text-[#C15F3C]/90 hover:underline cursor-pointer">
                     Documents Required for Company Registration
                   </a>
                 </li>
                 <li>
-                  <a className="text-amber-700 hover:text-amber-800 hover:underline cursor-pointer">
+                  <a className="text-[#C15F3C] hover:text-[#C15F3C]/90 hover:underline cursor-pointer">
                     Advantages of Registering a Company
                   </a>
                 </li>
                 <li>
-                  <a className="text-amber-700 hover:text-amber-800 hover:underline cursor-pointer">
+                  <a className="text-[#C15F3C] hover:text-[#C15F3C]/90 hover:underline cursor-pointer">
                     Features of a Company
                   </a>
                 </li>
@@ -296,9 +296,13 @@ export default function RegisteredOfficeChange() {
           </aside>
         </div>
 
-        <div className="mt-12">
-          <DynamicPricingSection category="registered-office-change" />
-        </div>
+      </main>
+
+      <section className="bg-[#F4F3EE] py-8">
+        <DynamicPricingSection category="registered-office-change" />
+      </section>
+
+      <main className="max-w-[1180px] mx-auto px-6 pb-12">
         <div className="mt-6">
           <FAQAccordion category="registered-office-change" />
         </div>
@@ -308,7 +312,7 @@ export default function RegisteredOfficeChange() {
       <Footer />
 
       {/* WhatsApp CTA */}
-      <div className="fixed right-6 bottom-6 bg-gradient-to-r from-amber-600 to-amber-700 text-white px-4 py-3 rounded-full shadow-2xl flex items-center gap-3 z-50 hover:from-amber-700 hover:to-amber-800 transition-all cursor-pointer">
+      <div className="fixed right-6 bottom-6 bg-gradient-to-r from-[#C15F3C] to-[#C15F3C] text-white px-4 py-3 rounded-full shadow-2xl flex items-center gap-3 z-50 hover:from-[#C15F3C]/90 hover:to-[#C15F3C]/90 transition-all cursor-pointer">
         <img src={ASSETS.whatsapp} alt="wa" className="w-5 h-5" />
         <span className="font-semibold text-sm">Live Chat with Experts</span>
       </div>

@@ -15,8 +15,8 @@ export default function BusinessSearchPage() {
  };
 
  return (
- <>
- <Navbar />
+    <main className="min-h-screen bg-[#F4F3EE]">
+      <Navbar />
 
  <section className="bg-[#F4F3EE] py-5 min-h-screen">
  <div className="max-w-6xl mx-auto px-4 sm:px-6">
@@ -94,6 +94,6 @@ export default function BusinessSearchPage() {
  </section>
 
  <Footer />
- </>
- );
+    </main>
+  );
 }

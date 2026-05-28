@@ -41,8 +41,8 @@ const heroProps = {
 
 
  return (
- <>
- <Navbar />
+    <main className="min-h-screen bg-[#F4F3EE]">
+      <Navbar />
  <RcmcRegistrationHero {...heroProps}/>
  <DynamicTabContent category="E-Invoice" />
  <div className="bg-[#F4F3EE] py-8">
@@ -51,6 +51,6 @@ const heroProps = {
  <FAQAccordion category="rcmc-registration" />
  <Popularsearches />
  <Footer />
- </>
- );
+    </main>
+  );
 }

@@ -11,7 +11,7 @@ import Faq from '../components/Faq';
 
 export default function Home() {
  return (
- <>
+ <main className="min-h-screen bg-[#F4F3EE]">
  <Navbar />
  <Hero defaultEntity="Indian Subs." />
  <DynamicTabContent category="Indian Subs." />
@@ -19,6 +19,6 @@ export default function Home() {
       <FAQAccordion category="indian-subsidiary" title="FAQs for Indian Subsidiary Registration" />
  <Popularsearches />
  <Footer />
- </>
+ </main>
  );
 }

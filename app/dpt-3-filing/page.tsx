@@ -53,7 +53,7 @@ export default function DPT3FilingPage() {
         <div className="max-w-[1240px] mx-auto px-6 py-12 flex flex-col gap-12">
           {/* LONG-FORM CONTENT */}
           <article className="bg-white rounded-3xl border border-gray-100 p-10 shadow-sm leading-relaxed font-bold">
-             <h2 className="text-2xl font-bold text-[#9e4a2d] mb-8 border-b border-gray-100 pb-5 text-center uppercase tracking-wide">
+             <h2 className="text-2xl font-bold text-[#C15F3C] mb-8 border-b border-gray-100 pb-5 text-center uppercase tracking-wide">
                 Guide to Form DPT-3 Filing (Return of Deposits)
              </h2>
 
@@ -66,7 +66,7 @@ export default function DPT3FilingPage() {
                 <p>Form DPT-3 is used by companies in India to report details of deposits and receipts of money that are not classified as deposits under the Companies Act 2013.</p>
 
                 <h3 className="text-lg font-bold text-slate-900 pt-6 uppercase">Applicability of DPT-3</h3>
-                <div className="border-l-4 border-amber-600 pl-6 py-2 bg-white rounded-r-2xl font-bold text-slate-700 shadow-sm border border-gray-50 mb-6">
+                <div className="border-l-4 border-[#C15F3C] pl-6 py-2 bg-white rounded-r-2xl font-bold text-slate-700 shadow-sm border border-gray-50 mb-6">
                   All companies including private limited, public limited, and OPCs must file DPT-3 if they have outstanding loans. Government companies and banking companies are generally exempt.
                 </div>
 
@@ -79,7 +79,7 @@ export default function DPT3FilingPage() {
                      "Both Return of Deposit and Particulars of transactions not considered as deposit"
                    ].map((item, idx) => (
                      <div key={idx} className="flex items-center gap-3 p-4 bg-white rounded-2xl border border-gray-100 text-[13px] font-bold text-slate-700 shadow-sm">
-                        <div className="w-1.5 h-1.5 bg-amber-600 rounded-full" /> {item}
+                        <div className="w-1.5 h-1.5 bg-[#C15F3C] rounded-full" /> {item}
                      </div>
                    ))}
                 </div>
@@ -88,11 +88,11 @@ export default function DPT3FilingPage() {
 
           {/* Documents Section */}
           <div className="bg-white rounded-3xl border border-gray-100 p-10 shadow-sm">
-              <h3 className="text-xl font-bold text-[#9e4a2d] mb-8 border-b border-gray-100 pb-4 uppercase text-[16px] tracking-tight">Documents Required For DPT-3 Filing</h3>
+              <h3 className="text-xl font-bold text-[#C15F3C] mb-8 border-b border-gray-100 pb-4 uppercase text-[16px] tracking-tight">Documents Required For DPT-3 Filing</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
               {DOCUMENTS_REQUIRED.map((doc, idx) => (
-                  <div key={idx} className="flex items-center gap-3 p-5 bg-white rounded-2xl border border-gray-100 font-bold group hover:border-amber-200 transition-colors shadow-sm">
-                      <CheckCircle className="w-4 h-4 text-amber-600 shrink-0" />
+                  <div key={idx} className="flex items-center gap-3 p-5 bg-white rounded-2xl border border-gray-100 font-bold group hover:border-[#C15F3C] transition-colors shadow-sm">
+                      <CheckCircle className="w-4 h-4 text-[#C15F3C] shrink-0" />
                       <span className="text-sm text-slate-700 leading-tight">{doc}</span>
                   </div>
               ))}
@@ -105,15 +105,15 @@ export default function DPT3FilingPage() {
         <FAQAccordion category="dpt-3-filing" title="FAQs on DPT-3 Filing" />
       </div>
 
-      <div className="max-w-[1240px] mx-auto px-6 mb-4">
+      <section className="bg-[#F4F3EE] py-8">
         <DynamicPricingSection category="dpt-3-filing" />
-      </div>
+      </section>
 
       <PopularSearches />
       <Footer />
 
       {/* WhatsApp CTA */}
-      <div className="fixed right-4 sm:right-6 bottom-4 sm:bottom-6 bg-gradient-to-r from-[#9e4a2d] to-[#7f3b24] text-white px-4 py-3 rounded-full shadow-2xl flex items-center gap-3 z-50 hover:from-[#7f3b24] hover:to-[#5c2a1a] transition-all cursor-pointer">
+      <div className="fixed right-4 sm:right-6 bottom-4 sm:bottom-6 bg-gradient-to-r from-[#C15F3C] to-[#C15F3C] text-white px-4 py-3 rounded-full shadow-2xl flex items-center gap-3 z-50 hover:from-[#C15F3C]/90 hover:to-[#C15F3C]/90 transition-all cursor-pointer">
         <img src={ASSETS.whatsapp} alt="wa" className="w-5 h-5" />
         <span className="font-semibold text-sm">Live Chat with Experts</span>
       </div>

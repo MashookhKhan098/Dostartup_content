@@ -21,7 +21,7 @@ export default function Home() {
   };
 
   return (
-    <>
+    <main className="min-h-screen bg-[#F4F3EE]">
       <Navbar />
       <HalalHero {...heroProps} />
       <DynamicTabContent category="halal-certificate" />
@@ -31,6 +31,6 @@ export default function Home() {
       <FAQAccordion category="halal-certificate" />
       <Popularsearches />
       <Footer />
-    </>
+    </main>
   );
 }

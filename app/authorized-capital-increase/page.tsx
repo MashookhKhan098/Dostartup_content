@@ -248,15 +248,15 @@ export default function AuthorizedCapitalIncrease() {
               </h3>
               <ul className="space-y-3 text-gray-600 font-medium">
                 <li className="flex gap-3 items-start">
-                  <CheckCircle className="w-5 h-5 text-amber-600 mt-1 flex-shrink-0" />
+                  <CheckCircle className="w-5 h-5 text-[#C15F3C] mt-1 flex-shrink-0" />
                   <span>Certified true copy of resolution (EGM)</span>
                 </li>
                 <li className="flex gap-3 items-start">
-                  <CheckCircle className="w-5 h-5 text-amber-600 mt-1 flex-shrink-0" />
+                  <CheckCircle className="w-5 h-5 text-[#C15F3C] mt-1 flex-shrink-0" />
                   <span>Updated MOA with altered capital clause</span>
                 </li>
                 <li className="flex gap-3 items-start">
-                  <CheckCircle className="w-5 h-5 text-amber-600 mt-1 flex-shrink-0" />
+                  <CheckCircle className="w-5 h-5 text-[#C15F3C] mt-1 flex-shrink-0" />
                   <span>Form SH-7 and payment of stamp duty and ROC fees</span>
                 </li>
               </ul>
@@ -273,22 +273,22 @@ export default function AuthorizedCapitalIncrease() {
  </h4>
  <ul className="text-sm space-y-2">
  <li>
- <a className="text-amber-700 hover:text-amber-800 hover:underline cursor-pointer">
+ <a className="text-[#C15F3C] hover:text-[#C15F3C]/90 hover:underline cursor-pointer">
  Private Limited Company Registration in India
  </a>
  </li>
  <li>
- <a className="text-amber-700 hover:text-amber-800 hover:underline cursor-pointer">
+ <a className="text-[#C15F3C] hover:text-[#C15F3C]/90 hover:underline cursor-pointer">
  Articles of Association (AOA)
  </a>
  </li>
  <li>
- <a className="text-amber-700 hover:text-amber-800 hover:underline cursor-pointer">
+ <a className="text-[#C15F3C] hover:text-[#C15F3C]/90 hover:underline cursor-pointer">
  Authorised Capital vs Paid Up Capital
  </a>
  </li>
  <li>
- <a className="text-amber-700 hover:text-amber-800 hover:underline cursor-pointer">
+ <a className="text-[#C15F3C] hover:text-[#C15F3C]/90 hover:underline cursor-pointer">
  FAQ's on Authorized Capital Increase
  </a>
  </li>
@@ -325,7 +325,7 @@ export default function AuthorizedCapitalIncrease() {
  {POPULAR_SEARCHES.slice(0, 18).map((t) => (
  <span
  key={t}
- className="text-xs px-2 py-1 border border-gray-200 rounded bg-[#F4F3EE] text-gray-700 hover:border-amber-300 hover:text-amber-700 cursor-pointer transition-colors"
+ className="text-xs px-2 py-1 border border-gray-200 rounded bg-[#F4F3EE] text-gray-700 hover:border-[#C15F3C] hover:text-[#C15F3C] cursor-pointer transition-colors"
  >
  {t}
  </span>
@@ -334,9 +334,13 @@ export default function AuthorizedCapitalIncrease() {
  </div>
  </aside>
  </div>
- <DynamicPricingSection category="authorized-capital-increase" />
- <FAQAccordion category="authorized-capital-increase" />
  </main>
+ <section className="bg-[#F4F3EE] py-8">
+   <DynamicPricingSection category="authorized-capital-increase" />
+ </section>
+ <div className="max-w-[1180px] mx-auto px-6 pb-12">
+   <FAQAccordion category="authorized-capital-increase" />
+ </div>
 
   <PopularSearches />
   <Footer />

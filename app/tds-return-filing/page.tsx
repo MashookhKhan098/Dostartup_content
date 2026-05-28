@@ -50,7 +50,7 @@ export default function TdsReturnFilingPage() {
             
             {/* Services Offered */}
             <div className="mb-16">
-              <h2 className="text-3xl font-bold text-amber-800 mb-6 text-center">Services Offered</h2>
+              <h2 className="text-3xl font-bold text-[#C15F3C] mb-6 text-center">Services Offered</h2>
               <p className="text-slate-600 mb-10 text-center max-w-2xl mx-auto">
                 We provide comprehensive accounting support tailored to meet the day-to-day financial needs of your business.
               </p>
@@ -58,28 +58,28 @@ export default function TdsReturnFilingPage() {
               <div className="grid md:grid-cols-2 gap-6">
                 {[
                   { 
-                    icon: <Layout className="text-amber-600" />, 
+                    icon: <Layout className="text-[#C15F3C]" />, 
                     title: "Access to LEDGERS", 
                     desc: "Record and review TDS deductions, challans, and payments in real time with automated calculation, PAN validation, and a clear audit trail—inside one shared workspace." 
                   },
                   { 
-                    icon: <FileText className="text-amber-600" />, 
+                    icon: <FileText className="text-[#C15F3C]" />, 
                     title: "TDS Return Filing", 
                     desc: "Preparation and filing of all TDS returns (Form 24Q, 26Q, 27Q), reconciliation with challans, automated due-date tracking, and timely submission to avoid penalties." 
                   },
                   { 
-                    icon: <PieChart className="text-amber-600" />, 
+                    icon: <PieChart className="text-[#C15F3C]" />, 
                     title: "Summary & Reports", 
                     desc: "Monthly and quarterly TDS summaries, deduction statements, mismatch reports, and year-end Form 16/16A generation—ensuring full visibility." 
                   },
                   { 
-                    icon: <ShieldCheck className="text-amber-600" />, 
+                    icon: <ShieldCheck className="text-[#C15F3C]" />, 
                     title: "Deductor–Deductee Reconciliation", 
                     desc: "Matching TDS deducted and deposited with TDS credit appearing in Form 26AS/AIS to avoid mismatches and notices." 
                   }
                 ].map((service, i) => (
-                  <div key={i} className="p-8 bg-white border border-slate-100 rounded-3xl shadow-sm hover:border-amber-200 transition-colors">
-                    <div className="w-12 h-12 bg-amber-50 rounded-2xl flex items-center justify-center mb-6">
+                  <div key={i} className="p-8 bg-white border border-slate-100 rounded-3xl shadow-sm hover:border-[#C15F3C] transition-colors">
+                    <div className="w-12 h-12 bg-[#C15F3C]/5 rounded-2xl flex items-center justify-center mb-6">
                       {service.icon}
                     </div>
                     <h3 className="text-xl font-bold text-slate-900 mb-4">{service.title}</h3>
@@ -99,7 +99,7 @@ export default function TdsReturnFilingPage() {
                   { icon: <Calendar />, title: "Monthly Close", desc: "Reconciliations, TDS tracking, challan mapping, quarterly returns, and MIS reports." }
                 ].map((step, i) => (
                   <div key={i} className="text-center group">
-                    <div className="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center text-amber-600 mx-auto mb-6 border-4 border-white shadow-md group-hover:bg-amber-600 group-hover:text-white transition-all">
+                    <div className="w-20 h-20 bg-[#C15F3C]/10 rounded-full flex items-center justify-center text-[#C15F3C] mx-auto mb-6 border-4 border-white shadow-md group-hover:bg-amber-600 group-hover:text-white transition-all">
                       {step.icon}
                     </div>
                     <h4 className="text-lg font-bold text-slate-800 mb-3">{step.title}</h4>
@@ -112,7 +112,7 @@ export default function TdsReturnFilingPage() {
             {/* TDS Deep Dive */}
             <div className="mb-16">
               <div className="bg-white p-8 rounded-[2.5rem] border border-slate-200 shadow-sm">
-                <h3 className="text-2xl font-bold text-amber-800 mb-6">TDS Return Filing</h3>
+                <h3 className="text-2xl font-bold text-[#C15F3C] mb-6">TDS Return Filing</h3>
                 <p className="text-slate-600 leading-relaxed mb-6">
                   Tax Deduction at Source refers to deducting tax from income at the point of payment. Entities and individuals who engage in tax deductions at the source are legally required to file TDS returns quarterly before the TDS due date, detailing the specifics of these deductions.
                 </p>
@@ -136,15 +136,15 @@ export default function TdsReturnFilingPage() {
               </div>
               <div className="p-8 bg-white border border-slate-200 rounded-3xl shadow-sm relative overflow-hidden">
                 <div className="absolute top-0 right-0 p-6 opacity-10">
-                  <Calendar size={80} className="text-amber-600" />
+                  <Calendar size={80} className="text-[#C15F3C]" />
                 </div>
-                <h4 className="text-xl font-bold text-amber-800 mb-4">TDS Due Date</h4>
+                <h4 className="text-xl font-bold text-[#C15F3C] mb-4">TDS Due Date</h4>
                 <p className="text-slate-600 text-sm leading-relaxed mb-6">
                   Usually by the 7th of the subsequent month. For TDS deducted in March, the deposit rules may have special provisions for some government deductors.
                 </p>
-                <div className="bg-red-50 p-4 rounded-xl border border-red-100">
-                  <h5 className="text-red-900 font-bold text-sm mb-2 flex items-center gap-2"><AlertCircle size={14} /> Penalty for Non-Compliance</h5>
-                  <p className="text-red-700 text-xs leading-relaxed font-medium">Interest and penalties apply for late deduction, late remittance, and late filing. Fees for late filing and penalties may be imposed by the assessing officer.</p>
+                <div className="bg-[#C15F3C]/5 p-4 rounded-xl border border-[#C15F3C]/20">
+                  <h5 className="text-[#C15F3C] font-bold text-sm mb-2 flex items-center gap-2"><AlertCircle size={14} /> Penalty for Non-Compliance</h5>
+                  <p className="text-[#C15F3C] text-xs leading-relaxed font-medium">Interest and penalties apply for late deduction, late remittance, and late filing. Fees for late filing and penalties may be imposed by the assessing officer.</p>
                 </div>
               </div>
             </div>
@@ -157,8 +157,8 @@ export default function TdsReturnFilingPage() {
                   "TDS Acknowledgement", "PAN Card", "Bank Statement / Challan", "Previous TDS Records"
                 ].map((doc, i) => (
                   <div key={i} className="text-center">
-                    <div className="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center mx-auto mb-4">
-                      <FileText size={20} className="text-amber-600" />
+                    <div className="w-12 h-12 bg-[#C15F3C]/10 rounded-xl flex items-center justify-center mx-auto mb-4">
+                      <FileText size={20} className="text-[#C15F3C]" />
                     </div>
                     <div className="text-sm font-bold text-slate-700">{doc}</div>
                   </div>
@@ -177,9 +177,9 @@ export default function TdsReturnFilingPage() {
                   { title: "Professional Tax Registration", href: "/professional-tax-registration" },
                   { title: "Company Annual Compliance", href: "/company-compliance" }
                 ].map((guide, i) => (
-                  <Link key={i} href={guide.href} className="group flex items-center justify-between p-4 bg-white border border-slate-100 rounded-xl shadow-sm hover:border-amber-200 transition-all">
-                    <span className="text-sm font-medium text-slate-600 group-hover:text-amber-800 transition-colors">{guide.title}</span>
-                    <ChevronRight size={16} className="text-slate-300 group-hover:text-amber-600 group-hover:translate-x-1 transition-all" />
+                  <Link key={i} href={guide.href} className="group flex items-center justify-between p-4 bg-white border border-slate-100 rounded-xl shadow-sm hover:border-[#C15F3C] transition-all">
+                    <span className="text-sm font-medium text-slate-600 group-hover:text-[#C15F3C] transition-colors">{guide.title}</span>
+                    <ChevronRight size={16} className="text-slate-300 group-hover:text-[#C15F3C] group-hover:translate-x-1 transition-all" />
                   </Link>
                 ))}
               </div>

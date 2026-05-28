@@ -48,7 +48,7 @@ export default function TanRegistrationPage() {
             
             {/* Introduction */}
             <div className="mb-16">
-              <h2 className="text-3xl font-bold text-amber-800 mb-6">TAN Registration</h2>
+              <h2 className="text-3xl font-bold text-[#C15F3C] mb-6">TAN Registration</h2>
               <p className="text-slate-600 mb-6 leading-relaxed">
                 In India, it is mandatory for businesses to have a Tax Deduction Account Number (TAN). This number is issued by the Income Tax Department and is used as a unique identifier for individuals or entities responsible for deducting or collecting Tax at source. It is compulsory to mention the TAN in all TDS returns and on other documents related to income tax procedures. Non-compliance may lead to penalties.
               </p>
@@ -57,8 +57,8 @@ export default function TanRegistrationPage() {
               </p>
               
               <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm flex gap-6 items-start">
-                <div className="w-12 h-12 bg-amber-50 rounded-2xl flex items-center justify-center shrink-0">
-                  <Fingerprint className="text-amber-600" />
+                <div className="w-12 h-12 bg-[#C15F3C]/5 rounded-2xl flex items-center justify-center shrink-0">
+                  <Fingerprint className="text-[#C15F3C]" />
                 </div>
                 <div>
                   <h3 className="font-bold text-slate-900 mb-2">What is TAN Registration Number?</h3>
@@ -79,7 +79,7 @@ export default function TanRegistrationPage() {
                   { title: "Final Character", desc: "The concluding character is a system-generated unique letter.", type: "Alphabetic" }
                 ].map((item, i) => (
                   <div key={i} className="p-6 bg-white border border-slate-100 rounded-2xl shadow-sm">
-                    <div className="text-amber-600 font-black text-xs mb-2 uppercase tracking-widest">{item.type}</div>
+                    <div className="text-[#C15F3C] font-black text-xs mb-2 uppercase tracking-widest">{item.type}</div>
                     <h4 className="font-bold text-slate-800 mb-2">{item.title}</h4>
                     <p className="text-slate-500 text-xs leading-relaxed">{item.desc}</p>
                   </div>
@@ -102,7 +102,7 @@ export default function TanRegistrationPage() {
                     "Branch offices making taxable payments"
                   ].map((item, i) => (
                     <li key={i} className="flex gap-3 text-slate-600 text-sm font-medium">
-                      <CheckCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" /> {item}
+                      <CheckCircle className="w-5 h-5 text-[#C15F3C] shrink-0 mt-0.5" /> {item}
                     </li>
                   ))}
                 </ul>
@@ -127,7 +127,7 @@ export default function TanRegistrationPage() {
                   "Collect Documents", "Fill Form 49B", "Submit to Portal", "Pay Processing Fee", "Receive Allotment"
                 ].map((step, i) => (
                   <div key={i} className="text-center">
-                    <div className="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center text-amber-800 font-bold mx-auto mb-3 border-2 border-amber-200">
+                    <div className="w-12 h-12 bg-[#C15F3C]/10 rounded-full flex items-center justify-center text-[#C15F3C] font-bold mx-auto mb-3 border-2 border-[#C15F3C]/30">
                       {i + 1}
                     </div>
                     <div className="text-[10px] font-bold text-slate-700 uppercase tracking-tight leading-tight px-2">{step}</div>
@@ -140,7 +140,7 @@ export default function TanRegistrationPage() {
             <div className="grid md:grid-cols-2 gap-8 mb-16">
               <div className="p-8 bg-white border border-slate-200 rounded-3xl shadow-sm">
                 <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
-                  <Info className="w-5 h-5 text-amber-600" /> Practical Tips
+                  <Info className="w-5 h-5 text-[#C15F3C]" /> Practical Tips
                 </h3>
                 <p className="text-slate-600 text-sm leading-relaxed">
                   Always double-check your PAN and registered office address before submitting. Keep scanned copies of supporting documents ready for faster online submission. Ensure the form is filled legibly to avoid delays.
@@ -148,7 +148,7 @@ export default function TanRegistrationPage() {
               </div>
               <div className="p-8 bg-white border border-slate-200 rounded-3xl shadow-sm">
                 <h3 className="text-xl font-bold text-slate-900 mb-4 flex items-center gap-2">
-                  <ShieldCheck className="w-5 h-5 text-amber-600" /> Features & Advantages
+                  <ShieldCheck className="w-5 h-5 text-[#C15F3C]" /> Features & Advantages
                 </h3>
                 <ul className="space-y-2 text-xs text-slate-500 font-bold">
                   <li className="flex items-center gap-2">• Lifetime validity once issued</li>
@@ -169,7 +169,7 @@ export default function TanRegistrationPage() {
                   { q: "Bank refuses TDS deposit", a: "Always ensure TAN is quoted; banks may reject deposits without it." }
                 ].map((item, i) => (
                   <div key={i} className="p-6 bg-white border border-slate-100 rounded-2xl shadow-sm">
-                    <h4 className="font-bold text-amber-800 text-sm mb-2">{item.q}</h4>
+                    <h4 className="font-bold text-[#C15F3C] text-sm mb-2">{item.q}</h4>
                     <p className="text-slate-500 text-xs leading-relaxed">{item.a}</p>
                   </div>
                 ))}
@@ -189,8 +189,8 @@ export default function TanRegistrationPage() {
                   { title: "Branch Offices", desc: "Branch offices making taxable payments where individual TAN quoting is required." }
                 ].map((item, i) => (
                   <div key={i} className="p-6 bg-white border border-slate-200 rounded-2xl shadow-sm">
-                    <div className="w-10 h-10 bg-amber-50 rounded-full flex items-center justify-center mb-4">
-                      <Briefcase size={18} className="text-amber-600" />
+                    <div className="w-10 h-10 bg-[#C15F3C]/5 rounded-full flex items-center justify-center mb-4">
+                      <Briefcase size={18} className="text-[#C15F3C]" />
                     </div>
                     <h4 className="font-bold text-slate-800 mb-2">{item.title}</h4>
                     <p className="text-slate-500 text-xs leading-relaxed">{item.desc}</p>
@@ -207,8 +207,8 @@ export default function TanRegistrationPage() {
                   "Form 49B Application", "PAN Card copy", "Proof of Office Address", "Passport Photo (if individual)"
                 ].map((doc, i) => (
                   <div key={i} className="bg-white p-4 rounded-2xl border border-slate-200 text-center shadow-sm">
-                    <div className="w-8 h-8 bg-amber-100 rounded-lg flex items-center justify-center mx-auto mb-3">
-                      <FileText size={16} className="text-amber-600" />
+                    <div className="w-8 h-8 bg-[#C15F3C]/10 rounded-lg flex items-center justify-center mx-auto mb-3">
+                      <FileText size={16} className="text-[#C15F3C]" />
                     </div>
                     <div className="text-xs font-bold text-slate-700">{doc}</div>
                   </div>
@@ -227,9 +227,9 @@ export default function TanRegistrationPage() {
                   { title: "How to apply for PAN online", href: "/pan-registration" },
                   { title: "GST registration for businesses", href: "/gst-registration" }
                 ].map((guide, i) => (
-                  <Link key={i} href={guide.href} className="group flex items-center justify-between p-4 bg-white border border-slate-100 rounded-xl shadow-sm hover:border-amber-200 transition-all">
-                    <span className="text-sm font-medium text-slate-600 group-hover:text-amber-800 transition-colors">{guide.title}</span>
-                    <ChevronRight size={16} className="text-slate-300 group-hover:text-amber-600 group-hover:translate-x-1 transition-all" />
+                  <Link key={i} href={guide.href} className="group flex items-center justify-between p-4 bg-white border border-slate-100 rounded-xl shadow-sm hover:border-[#C15F3C] transition-all">
+                    <span className="text-sm font-medium text-slate-600 group-hover:text-[#C15F3C] transition-colors">{guide.title}</span>
+                    <ChevronRight size={16} className="text-slate-300 group-hover:text-[#C15F3C] group-hover:translate-x-1 transition-all" />
                   </Link>
                 ))}
               </div>

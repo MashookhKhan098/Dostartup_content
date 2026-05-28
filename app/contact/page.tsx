@@ -51,7 +51,7 @@ export default function ContactPage() {
   };
 
   return (
-    <>
+    <main className="min-h-screen bg-[#F4F3EE]">
       <Navbar />
 
       <section className="bg-[#F4F3EE] py-5">
@@ -198,7 +198,7 @@ export default function ContactPage() {
         </div>
       </section>
       <Footer />
-    </>
+    </main>
   );
 }
 

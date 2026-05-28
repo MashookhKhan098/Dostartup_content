@@ -23,7 +23,7 @@ export default function Home() {
   };
 
   return (
-    <>
+    <main className="min-h-screen bg-[#F4F3EE]">
       <Navbar />
       <Hero {...heroProps} />
       <DynamicTabContent category="trademark-infringement-notice" />
@@ -33,6 +33,6 @@ export default function Home() {
       <FAQAccordion category="trademark-infringement-notice" />
       <Popularsearches />
       <Footer />
-    </>
+    </main>
   );
 }

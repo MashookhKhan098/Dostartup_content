@@ -46,8 +46,8 @@ const heroProps = {
 
 
   return (
-  <>
-  <Navbar />
+    <main className="min-h-screen bg-[#F4F3EE]">
+      <Navbar />
   <BarcodeRegistrationHero {...heroProps}/>
  <DynamicTabContent category="E-Invoice" />
  <div className="bg-[#F4F3EE] py-8">
@@ -56,7 +56,7 @@ const heroProps = {
  <FAQAccordion category="barcode-registration" />
  <Popularsearches />
  <Footer />
- </>
- );
+    </main>
+  );
 }
 

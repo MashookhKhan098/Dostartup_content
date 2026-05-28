@@ -5,8 +5,8 @@ import Footer from "../components/Footer";
 
 export default function ConfidentialityPolicyPage() {
  return (
- <>
- <Navbar />
+    <main className="min-h-screen bg-[#F4F3EE]">
+      <Navbar />
 
  <section className="bg-[#F4F3EE] py-5">
  <div className="max-w-6xl mx-auto px-4 sm:px-6">
@@ -88,6 +88,6 @@ export default function ConfidentialityPolicyPage() {
  </section>
 
  <Footer />
- </>
- );
+    </main>
+  );
 }

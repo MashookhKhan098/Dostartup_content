@@ -49,7 +49,7 @@ export default function IncomeTaxNoticePage() {
             
             {/* Introduction */}
             <div className="mb-16">
-              <h2 className="text-3xl font-bold text-amber-800 mb-6">Income Tax Notice: Check & Authenticate ITR Notices Online</h2>
+              <h2 className="text-3xl font-bold text-[#C15F3C] mb-6">Income Tax Notice: Check & Authenticate ITR Notices Online</h2>
               <p className="text-slate-600 mb-6 leading-relaxed">
                 Even after filing your Income Tax Return (ITR) on time, you may still receive notices from the Income Tax Department (ITD). While this can be concerning, it is often a routine part of the tax process. Some notices request additional information or clarifications that require timely responses, while others are simply for your information.
               </p>
@@ -58,8 +58,8 @@ export default function IncomeTaxNoticePage() {
               </p>
               
               <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-sm flex gap-6 items-start">
-                <div className="w-12 h-12 bg-amber-50 rounded-2xl flex items-center justify-center shrink-0">
-                  <Search className="text-amber-600" />
+                <div className="w-12 h-12 bg-[#C15F3C]/5 rounded-2xl flex items-center justify-center shrink-0">
+                  <Search className="text-[#C15F3C]" />
                 </div>
                 <div>
                   <h3 className="font-bold text-slate-900 mb-2">What is an Income Tax Notice?</h3>
@@ -74,33 +74,33 @@ export default function IncomeTaxNoticePage() {
             <div className="mb-16">
               <h3 className="text-2xl font-bold text-slate-900 mb-8 text-center">Our Specialized Support</h3>
               <div className="grid md:grid-cols-2 gap-8">
-                <div className="p-8 bg-white border border-slate-200 rounded-3xl shadow-sm hover:border-amber-200 transition-all">
+                <div className="p-8 bg-white border border-slate-200 rounded-3xl shadow-sm hover:border-[#C15F3C] transition-all">
                   <div className="flex justify-between items-start mb-6">
-                    <div className="w-12 h-12 bg-amber-100 rounded-2xl flex items-center justify-center">
-                      <Clock className="text-amber-600" />
+                    <div className="w-12 h-12 bg-[#C15F3C]/10 rounded-2xl flex items-center justify-center">
+                      <Clock className="text-[#C15F3C]" />
                     </div>
-                    <span className="text-[10px] font-black text-amber-600 bg-amber-50 px-3 py-1 rounded-full uppercase">Consultation</span>
+                    <span className="text-[10px] font-black text-[#C15F3C] bg-[#C15F3C]/5 px-3 py-1 rounded-full uppercase">Consultation</span>
                   </div>
                   <h4 className="text-xl font-bold text-slate-900 mb-2">30 Minutes - Tax Consultation</h4>
                   <p className="text-slate-500 text-xs mb-4 uppercase tracking-widest font-bold">Online • Preferred language Selection</p>
                   <ul className="space-y-2 mb-6">
-                    <li className="flex items-center gap-2 text-sm text-slate-600"><CheckCircle size={14} className="text-amber-500" /> Corporate Financial Consultation</li>
-                    <li className="flex items-center gap-2 text-sm text-slate-600"><CheckCircle size={14} className="text-amber-500" /> Detailed Consultation Report</li>
+                    <li className="flex items-center gap-2 text-sm text-slate-600"><CheckCircle size={14} className="text-[#C15F3C]" /> Corporate Financial Consultation</li>
+                    <li className="flex items-center gap-2 text-sm text-slate-600"><CheckCircle size={14} className="text-[#C15F3C]" /> Detailed Consultation Report</li>
                   </ul>
                   <button className="w-full py-3 bg-[#C15F3C] text-white rounded-xl font-bold hover:shadow-lg transition-all">Book Session</button>
                 </div>
-                <div className="p-8 bg-white border border-slate-200 rounded-3xl shadow-sm hover:border-amber-200 transition-all">
+                <div className="p-8 bg-white border border-slate-200 rounded-3xl shadow-sm hover:border-[#C15F3C] transition-all">
                   <div className="flex justify-between items-start mb-6">
-                    <div className="w-12 h-12 bg-amber-100 rounded-2xl flex items-center justify-center">
-                      <BookOpen className="text-amber-600" />
+                    <div className="w-12 h-12 bg-[#C15F3C]/10 rounded-2xl flex items-center justify-center">
+                      <BookOpen className="text-[#C15F3C]" />
                     </div>
-                    <span className="text-[10px] font-black text-amber-600 bg-amber-50 px-3 py-1 rounded-full uppercase">Legal Drafting</span>
+                    <span className="text-[10px] font-black text-[#C15F3C] bg-[#C15F3C]/5 px-3 py-1 rounded-full uppercase">Legal Drafting</span>
                   </div>
                   <h4 className="text-xl font-bold text-slate-900 mb-2">Professional Services</h4>
                   <p className="text-slate-500 text-xs mb-4 uppercase tracking-widest font-bold">Section 139 • Reply Submission</p>
                   <ul className="space-y-2 mb-6">
-                    <li className="flex items-center gap-2 text-sm text-slate-600"><CheckCircle size={14} className="text-amber-500" /> Professional Consultation</li>
-                    <li className="flex items-center gap-2 text-sm text-slate-600"><CheckCircle size={14} className="text-amber-500" /> Expert Reply Drafting</li>
+                    <li className="flex items-center gap-2 text-sm text-slate-600"><CheckCircle size={14} className="text-[#C15F3C]" /> Professional Consultation</li>
+                    <li className="flex items-center gap-2 text-sm text-slate-600"><CheckCircle size={14} className="text-[#C15F3C]" /> Expert Reply Drafting</li>
                   </ul>
                   <button className="w-full py-3 bg-slate-900 text-white rounded-xl font-bold hover:shadow-lg transition-all">Request Quote</button>
                 </div>
@@ -120,7 +120,7 @@ export default function IncomeTaxNoticePage() {
                   { section: "148", desc: "Reassessment notice if income is believed to have escaped assessment." }
                 ].map((item, i) => (
                   <div key={i} className="p-6 bg-white border border-slate-100 rounded-2xl shadow-sm">
-                    <div className="text-amber-600 font-black text-xs mb-2 uppercase tracking-widest">Section {item.section}</div>
+                    <div className="text-[#C15F3C] font-black text-xs mb-2 uppercase tracking-widest">Section {item.section}</div>
                     <p className="text-slate-600 text-xs leading-relaxed">{item.desc}</p>
                   </div>
                 ))}
@@ -137,8 +137,8 @@ export default function IncomeTaxNoticePage() {
                   { t: "Notice Copy", s: "With Authenticated DIN" }
                 ].map((doc, i) => (
                   <div key={i} className="max-w-[200px]">
-                    <div className="w-16 h-16 bg-amber-50 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-amber-100">
-                      <FileText className="text-amber-600" />
+                    <div className="w-16 h-16 bg-[#C15F3C]/5 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-amber-100">
+                      <FileText className="text-[#C15F3C]" />
                     </div>
                     <div className="font-bold text-slate-800 text-sm">{doc.t}</div>
                     <div className="text-xs text-slate-400 font-medium">{doc.s}</div>
@@ -158,9 +158,9 @@ export default function IncomeTaxNoticePage() {
                   { title: "Penalty for Late Filing", href: "/blog/itr-late-filing-penalty" },
                   { title: "How to check ITR Status", href: "/blog/check-itr-status" }
                 ].map((guide, i) => (
-                  <Link key={i} href={guide.href} className="group flex items-center justify-between p-4 bg-white border border-slate-100 rounded-xl shadow-sm hover:border-amber-200 transition-all">
-                    <span className="text-sm font-medium text-slate-600 group-hover:text-amber-800 transition-colors">{guide.title}</span>
-                    <ChevronRight size={16} className="text-slate-300 group-hover:text-amber-600 group-hover:translate-x-1 transition-all" />
+                  <Link key={i} href={guide.href} className="group flex items-center justify-between p-4 bg-white border border-slate-100 rounded-xl shadow-sm hover:border-[#C15F3C] transition-all">
+                    <span className="text-sm font-medium text-slate-600 group-hover:text-[#C15F3C] transition-colors">{guide.title}</span>
+                    <ChevronRight size={16} className="text-slate-300 group-hover:text-[#C15F3C] group-hover:translate-x-1 transition-all" />
                   </Link>
                 ))}
               </div>

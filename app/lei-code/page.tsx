@@ -23,7 +23,7 @@ const heroProps = {
 };
 
   return (
-    <>
+    <main className="min-h-screen bg-[#F4F3EE]">
       <Navbar />
       <LeiCodeHero {...heroProps}/>
       <DynamicTabContent category="Proprietorship" />
@@ -33,7 +33,7 @@ const heroProps = {
       <FAQAccordion category="lei-code" />
       <Popularsearches />
       <Footer />
-    </>
+    </main>
   );
 }
 

@@ -121,7 +121,7 @@ export default function Home() {
   };
 
   return (
-    <>
+    <main className="min-h-screen bg-[#F4F3EE]">
       <Navbar />
       <Hero {...heroProps} onSubmit={handleSubmit} />
 
@@ -155,7 +155,7 @@ export default function Home() {
       <FAQAccordion />
       <Popularsearches />
       <Footer />
-    </>
+    </main>
   );
 }
 

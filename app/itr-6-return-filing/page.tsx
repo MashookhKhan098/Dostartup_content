@@ -237,7 +237,7 @@ function InputField({ label, value, onChange, prefix = "₹", note, max }: {
  <input
  type="number" min={0} max={max} value={value}
  onChange={(e) => onChange(Math.max(0, Number(e.target.value)))}
- className="w-full pl-7 pr-3 py-3 border-2 border-gray-200 rounded-xl text-sm font-medium text-black focus:outline-none focus:border-orange-500 focus:ring-2 focus:ring-orange-100 transition-colors bg-white"
+ className="w-full pl-7 pr-3 py-3 border-2 border-gray-200 rounded-xl text-sm font-medium text-black focus:outline-none focus:border-[#C15F3C] focus:ring-2 focus:ring-[#C15F3C]/20 transition-colors bg-white"
  />
  </div>
  </div>
@@ -247,7 +247,7 @@ function InputField({ label, value, onChange, prefix = "₹", note, max }: {
 function SectionTitle({ icon, title }: { icon: React.ReactNode; title: string }) {
  return (
  <div className="flex items-center gap-2 mb-5 pb-3 border-b border-gray-100">
- <div className="w-8 h-8 rounded-lg bg-orange-50 flex items-center justify-center text-orange-500">{icon}</div>
+ <div className="w-8 h-8 rounded-lg bg-[#C15F3C]/5 flex items-center justify-center text-[#C15F3C]">{icon}</div>
  <h3 className="font-display font-bold text-black text-base">{title}</h3>
  </div>
  );
@@ -278,15 +278,15 @@ function StepIndicator({ current, total }: { current: number; total: number }) {
  return (
  <div key={label} className="flex items-center">
  <div className="flex flex-col items-center">
- <div className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold border-2 transition-all ${done ? "bg-orange-500 border-orange-500 text-white" : active ? "bg-white border-orange-500 text-orange-500" : "bg-white border-gray-200 text-gray-400"}`}>
+ <div className={`w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold border-2 transition-all ${done ? "bg-[#C15F3C] border-[#C15F3C] text-white" : active ? "bg-white border-[#C15F3C] text-[#C15F3C]" : "bg-white border-gray-200 text-gray-400"}`}>
  {done ? <CheckCircle size={16} /> : stepNum}
  </div>
- <span className={`text-[10px] font-semibold mt-1 hidden sm:block ${active ? "text-orange-500" : done ? "text-orange-400" : "text-gray-400"}`}>
+ <span className={`text-[10px] font-semibold mt-1 hidden sm:block ${active ? "text-[#C15F3C]" : done ? "text-[#C15F3C]/70" : "text-gray-400"}`}>
  {label}
  </span>
  </div>
  {i < steps.length - 1 && (
- <div className={`w-12 sm:w-20 h-0.5 mx-1 mb-4 ${stepNum < current ? "bg-orange-500" : "bg-gray-200"}`} />
+ <div className={`w-12 sm:w-20 h-0.5 mx-1 mb-4 ${stepNum < current ? "bg-[#C15F3C]" : "bg-gray-200"}`} />
  )}
  </div>
  );
@@ -741,23 +741,23 @@ export default function ITR6Page() {
  {/* Live Summary Card */}
  <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-5">
  <h3 className="font-display font-bold text-black text-sm mb-4 flex items-center gap-2">
- <Brain size={15} className="text-orange-500" /> Live Tax Summary
+ <Brain size={15} className="text-[#C15F3C]" /> Live Tax Summary
  </h3>
  <div className="grid grid-cols-2 gap-3 mb-4">
- <div className={`rounded-xl p-3 text-center border-2 ${result.recommendation === "old" ? "border-orange-500 bg-orange-500" : "border-gray-200 bg-white"}`}>
- <div className={`text-[10px] font-bold uppercase ${result.recommendation === "old" ? "text-orange-100" : "text-gray-400"}`}>Old Regime</div>
+ <div className={`rounded-xl p-3 text-center border-2 ${result.recommendation === "old" ? "border-[#C15F3C] bg-[#C15F3C]" : "border-gray-200 bg-white"}`}>
+ <div className={`text-[10px] font-bold uppercase ${result.recommendation === "old" ? "text-white/80" : "text-gray-400"}`}>Old Regime</div>
  <div className={`font-extrabold text-lg mt-0.5 ${result.recommendation === "old" ? "text-white" : "text-black"}`}>{fmtK(result.oldTotalTax)}</div>
  {result.recommendation === "old" && <div className="text-[10px] text-white font-bold">✓ BETTER</div>}
  </div>
- <div className={`rounded-xl p-3 text-center border-2 ${result.recommendation === "new" ? "border-orange-500 bg-orange-500" : "border-gray-200 bg-white"}`}>
- <div className={`text-[10px] font-bold uppercase ${result.recommendation === "new" ? "text-orange-100" : "text-gray-400"}`}>New Regime</div>
+ <div className={`rounded-xl p-3 text-center border-2 ${result.recommendation === "new" ? "border-[#C15F3C] bg-[#C15F3C]" : "border-gray-200 bg-white"}`}>
+ <div className={`text-[10px] font-bold uppercase ${result.recommendation === "new" ? "text-white/80" : "text-gray-400"}`}>New Regime</div>
  <div className={`font-extrabold text-lg mt-0.5 ${result.recommendation === "new" ? "text-white" : "text-black"}`}>{fmtK(result.newTotalTax)}</div>
  {result.recommendation === "new" && <div className="text-[10px] text-white font-bold">✓ BETTER</div>}
  </div>
  </div>
- <div className="text-center py-2 bg-orange-50 rounded-xl border border-orange-100">
+ <div className="text-center py-2 bg-[#C15F3C]/5 rounded-xl border border-[#C15F3C]/20">
  <p className="text-xs text-gray-500">You save</p>
- <p className="font-display font-extrabold text-xl text-orange-500">{fmt(result.savings)}</p>
+ <p className="font-display font-extrabold text-xl text-[#C15F3C]">{fmt(result.savings)}</p>
  <p className="text-xs text-gray-500">by choosing {result.recommendation === "new" ? "New" : "Old"} Regime</p>
  </div>
  </div>
@@ -780,14 +780,14 @@ export default function ITR6Page() {
  </div>
 
  {/* File Now CTA */}
- <div className="bg-orange-500 rounded-2xl p-5 text-center">
+ <div className="bg-[#C15F3C] rounded-2xl p-5 text-center">
  <div className="flex justify-center gap-0.5 mb-2">
  {[...Array(5)].map((_, i) => <Star key={i} size={13} className="fill-white text-white" />)}
  </div>
  <h3 className="font-display font-bold text-white text-base mb-1">Ready to File?</h3>
- <p className="text-orange-100 text-xs mb-3">Use this calculation to file your ITR in 5 m</p>
+ <p className="text-white/80 text-xs mb-3">Use this calculation to file your ITR in 5 m</p>
  <Link href="/itr-1-return-filing"
- className="block bg-white text-orange-500 font-bold text-sm py-2.5 rounded-xl hover:bg-orange-50 transition-colors">
+ className="block bg-white text-[#C15F3C] font-bold text-sm py-2.5 rounded-xl hover:bg-[#C15F3C]/5 transition-colors">
  File ITR Now →
  </Link>
  </div>
@@ -798,10 +798,10 @@ export default function ITR6Page() {
  <div className="mt-8 grid md:grid-cols-2 gap-5">
  <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-5">
  <h3 className="font-display font-bold text-black text-base mb-4 flex items-center gap-2">
- <TrendingUp size={16} className="text-orange-500" /> New Regime Tax Slabs FY 2025-26
+ <TrendingUp size={16} className="text-[#C15F3C]" /> New Regime Tax Slabs FY 2025-26
  </h3>
  <table className="w-full text-xs">
- <thead><tr className="bg-orange-500 text-white"><th className="px-3 py-2 text-left rounded-tl-lg">Income Range</th><th className="px-3 py-2 text-right rounded-tr-lg">Rate</th></tr></thead>
+ <thead><tr className="bg-[#C15F3C] text-white"><th className="px-3 py-2 text-left rounded-tl-lg">Income Range</th><th className="px-3 py-2 text-right rounded-tr-lg">Rate</th></tr></thead>
  <tbody>
  {[["Up to ₹3,00,000", "NIL", true], ["₹3L – ₹7L", "5%", false], ["₹7L – ₹10L", "10%", false], ["₹10L – ₹12L", "15%", false], ["₹12L – ₹15L", "20%", false], ["Above ₹15L", "30%", false]].map(([r, t, nil], i) => (
  <tr key={String(r)} className={i % 2 === 0 ? "bg-white" : "bg-white"}>
@@ -811,17 +811,17 @@ export default function ITR6Page() {
  ))}
  </tbody>
  </table>
- <p className="text-xs text-gray-500 mt-2 bg-orange-50 p-2 rounded-lg">
- ✅ <strong>87A Rebate:</strong> If taxable income ≤ ₹7L — <strong className="text-orange-500">Zero tax</strong> under New Regime.
+ <p className="text-xs text-gray-500 mt-2 bg-[#C15F3C]/5 p-2 rounded-lg">
+ ✅ <strong>87A Rebate:</strong> If taxable income ≤ ₹7L — <strong className="text-[#C15F3C]">Zero tax</strong> under New Regime.
  </p>
  </div>
 
  <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-5">
  <h3 className="font-display font-bold text-black text-base mb-4 flex items-center gap-2">
- <Shield size={16} className="text-orange-500" /> Old Regime Tax Slabs FY 2025-26
+ <Shield size={16} className="text-[#C15F3C]" /> Old Regime Tax Slabs FY 2025-26
  </h3>
  <table className="w-full text-xs">
- <thead><tr className="bg-gray-700 text-white"><th className="px-3 py-2 text-left rounded-tl-lg">Income Range</th><th className="px-3 py-2 text-center">Below 60</th><th className="px-3 py-2 text-right rounded-tr-lg">Senior</th></tr></thead>
+ <thead><tr className="bg-[#C15F3C] text-white"><th className="px-3 py-2 text-left rounded-tl-lg">Income Range</th><th className="px-3 py-2 text-center">Below 60</th><th className="px-3 py-2 text-right rounded-tr-lg">Senior</th></tr></thead>
  <tbody>
  {[["Up to ₹2.5L", "NIL", "NIL", true], ["₹2.5L – ₹5L", "5%", "5%", false], ["₹5L – ₹10L", "20%", "20%", false], ["Above ₹10L", "30%", "30%", false]].map(([r, b, s, nil], i) => (
  <tr key={String(r)} className={i % 2 === 0 ? "bg-white" : "bg-white"}>
@@ -832,8 +832,8 @@ export default function ITR6Page() {
  ))}
  </tbody>
  </table>
- <p className="text-xs text-gray-500 mt-2 bg-orange-50 p-2 rounded-lg">
- ✅ <strong>87A Rebate:</strong> If taxable income ≤ ₹5L — <strong className="text-orange-500">Zero tax</strong> under Old Regime.
+ <p className="text-xs text-gray-500 mt-2 bg-[#C15F3C]/5 p-2 rounded-lg">
+ ✅ <strong>87A Rebate:</strong> If taxable income ≤ ₹5L — <strong className="text-[#C15F3C]">Zero tax</strong> under Old Regime.
  </p>
  </div>
  </div>

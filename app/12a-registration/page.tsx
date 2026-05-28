@@ -23,7 +23,7 @@ const heroProps = {
 };
 
   return (
-    <>
+    <main className="min-h-screen bg-[#F4F3EE]">
       <Navbar />
       <Hero {...heroProps}/>
       <DynamicTabContent category="trust" />
@@ -33,6 +33,6 @@ const heroProps = {
       <FAQAccordion category="12a-registration" />
       <Popularsearches />
       <Footer />
-    </>
+    </main>
   );
 }

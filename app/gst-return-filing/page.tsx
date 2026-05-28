@@ -96,7 +96,7 @@ export default function Home() {
   };
 
   return (
-    <>
+    <main className="min-h-screen bg-[#F4F3EE]">
       <Navbar />
       <Hero {...heroProps} />
       <Suspense fallback={<div className="py-8 text-center text-[#B1ADA1] text-sm">Loading content...</div>}>
@@ -115,6 +115,6 @@ export default function Home() {
         serviceName="GST Return Filing"
         tableName="gst_returns"
       />
-    </>
+    </main>
   );
 }

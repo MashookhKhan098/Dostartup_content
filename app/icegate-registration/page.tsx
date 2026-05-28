@@ -21,7 +21,7 @@ export default function Home() {
   };
 
   return (
-    <>
+    <main className="min-h-screen bg-[#F4F3EE]">
       <Navbar />
       <IcegateHero {...heroProps} />
       <DynamicTabContent category="icegate-registration" />
@@ -31,6 +31,6 @@ export default function Home() {
       <FAQAccordion category="icegate-registration" />
       <Popularsearches />
       <Footer />
-    </>
+    </main>
   );
 }

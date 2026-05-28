@@ -5,8 +5,8 @@ import Footer from "../components/Footer";
 
 export default function TermsPage() {
  return (
- <>
- <Navbar />
+    <main className="min-h-screen bg-[#F4F3EE]">
+      <Navbar />
 
  <section className="bg-[#F4F3EE] py-5">
  <div className="max-w-4xl mx-auto px-4 sm:px-6">
@@ -117,6 +117,6 @@ export default function TermsPage() {
  </section>
 
  <Footer />
- </>
- );
+    </main>
+  );
 }

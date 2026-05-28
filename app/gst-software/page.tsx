@@ -8,8 +8,8 @@ import DynamicTabContent from '../components/DynamicTabContent';
 
 export default function Home() {
  return (
- <>
- <Navbar />
+    <main className="min-h-screen bg-[#F4F3EE]">
+      <Navbar />
 <Hero
  imageUrl="https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=400&h=300&fit=crop"
  title="GST Invoicing & Filing Software"
@@ -30,6 +30,6 @@ export default function Home() {
  <FAQAccordion />
  <Popularsearches />
  <Footer />
- </>
- );
+    </main>
+  );
 }

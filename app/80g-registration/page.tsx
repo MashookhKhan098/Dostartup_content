@@ -23,8 +23,8 @@ const heroProps = {
 };
 
  return (
- <>
- <Navbar />
+    <main className="min-h-screen bg-[#F4F3EE]">
+      <Navbar />
  <Hero {...heroProps}/>
  <DynamicTabContent category="Startup India Registration" />
  <div className="bg-[#F4F3EE] py-8">
@@ -33,6 +33,6 @@ const heroProps = {
  <FAQAccordion category="80g-registration" />
  <Popularsearches />
  <Footer />
- </>
- );
+    </main>
+  );
 }

@@ -21,7 +21,7 @@ export default function Home() {
   };
 
   return (
-    <>
+    <main className="min-h-screen bg-[#F4F3EE]">
       <Navbar />
       <FssaiHero {...heroProps} tableName="fssai_license" />
       <DynamicTabContent category="Trademark" />
@@ -31,7 +31,7 @@ export default function Home() {
       <FAQAccordion category="fssai-license" />
       <Popularsearches />
       <Footer />
-    </>
+    </main>
   );
 }
 

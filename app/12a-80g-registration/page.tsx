@@ -24,7 +24,7 @@ export default function Home() {
   };
 
   return (
-    <>
+    <main className="min-h-screen bg-[#F4F3EE]">
       <Navbar />
       <A1280GRegistrationHero {...heroProps} />
       <DynamicTabContent category="Startup" />
@@ -34,6 +34,6 @@ export default function Home() {
       <FAQAccordion category="12a-80g-registration" />
       <Popularsearches />
       <Footer />
-    </>
+    </main>
   );
 }

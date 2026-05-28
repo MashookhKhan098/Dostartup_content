@@ -35,7 +35,7 @@ export default function Home() {
 };
 
  return (
- <>
+ <main className="min-h-screen bg-[#F4F3EE]">
  <Navbar />
  <Hero {...heroProps}/>
  <DynamicTabContent category="fssai" />
@@ -45,6 +45,6 @@ export default function Home() {
  <FAQAccordion category="fssai" />
  <Popularsearches />
  <Footer />
- </>
+ </main>
  );
 }

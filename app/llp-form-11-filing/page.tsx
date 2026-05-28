@@ -76,8 +76,8 @@ export default function LLPForm11Filing(): React.ReactElement {
                       { title: "Contribution Details", desc: "Capital contribution of partners." },
                       { title: "Registered Office", desc: "Confirmation of address as per records." }
                     ].map((item, idx) => (
-                      <div key={idx} className="flex gap-4 p-6 bg-white rounded-2xl border border-gray-100 hover:border-amber-200 transition-all shadow-sm">
-                        <div className="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center shrink-0 text-[#C15F3C] font-bold">
+                      <div key={idx} className="flex gap-4 p-6 bg-white rounded-2xl border border-gray-100 hover:border-[#C15F3C] transition-all shadow-sm">
+                        <div className="w-10 h-10 rounded-xl bg-[#C15F3C]/5 flex items-center justify-center shrink-0 text-[#C15F3C] font-bold">
                           {idx + 1}
                         </div>
                         <div>
@@ -107,9 +107,7 @@ export default function LLPForm11Filing(): React.ReactElement {
               </div>
             </article>
 
-            <div className="bg-white p-1 rounded-[2.5rem] border border-gray-100 shadow-sm overflow-hidden">
-               <DynamicPricingSection category="llp-form-11-filing" />
-            </div>
+
           </div>
 
           {/* Sidebar */}
@@ -128,7 +126,7 @@ export default function LLPForm11Filing(): React.ReactElement {
                   "LLP Agreement Drafting",
                   "Compliances for LLP"
                 ].map((item) => (
-                  <li key={item} className="flex items-center justify-between group cursor-pointer border-b border-gray-50 pb-3 hover:border-amber-200 transition-colors">
+                  <li key={item} className="flex items-center justify-between group cursor-pointer border-b border-gray-50 pb-3 hover:border-[#C15F3C] transition-colors">
                     <span className="text-[13px] text-gray-500 font-bold group-hover:text-[#C15F3C] transition-colors">{item}</span>
                     <ChevronRight className="w-4 h-4 text-gray-300 group-hover:text-[#C15F3C] group-hover:translate-x-1 transition-all" />
                   </li>
@@ -138,7 +136,7 @@ export default function LLPForm11Filing(): React.ReactElement {
 
             <div 
               onClick={() => window.open(`https://wa.me/919999644807`, "_blank")}
-              className="bg-[#C15F3C] p-8 rounded-3xl text-white shadow-xl text-center cursor-pointer hover:bg-amber-800 transition-all"
+              className="bg-[#C15F3C] p-8 rounded-3xl text-white shadow-xl text-center cursor-pointer hover:bg-[#C15F3C]/90 transition-all"
             >
               <div className="flex justify-center mb-4">
                 <MessageCircle size={32} />
@@ -148,6 +146,10 @@ export default function LLPForm11Filing(): React.ReactElement {
             </div>
           </aside>
         </div>
+
+        <section className="bg-[#F4F3EE] py-8">
+          <DynamicPricingSection category="llp-form-11-filing" />
+        </section>
 
         <div className="mt-12">
           <FAQAccordion category="llp-form-11-filing" title="FAQs for LLP Form 11" />

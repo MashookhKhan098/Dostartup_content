@@ -22,7 +22,7 @@ export default function Home() {
   };
 
   return (
-    <>
+    <main className="min-h-screen bg-[#F4F3EE]">
       <Navbar />
       <DarpanRegistrationHero {...heroProps} />
       <DynamicTabContent category="Trademark" />
@@ -32,6 +32,6 @@ export default function Home() {
       <FAQAccordion category="darpan-registration" />
       <Popularsearches />
       <Footer />
-    </>
+    </main>
   );
 }
